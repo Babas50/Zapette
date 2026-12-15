@@ -4,8 +4,9 @@
 Produit data/actus.json :
 - en_salles      films sortis en salles en France cette semaine (TMDB) ;
 - prochainement  sorties en salles en France dans les 8 semaines (TMDB) ;
-- articles       titre, lien, date et extrait publiés par les sites dans leurs
-                 flux RSS. Jamais l'article lui-même, ni ses images.
+- articles       titre, lien et date publiés par les sites dans leurs flux RSS.
+                 Ni extrait, ni article, ni images : Télérama interdit toute
+                 rediffusion, même partielle, et le dépôt est public.
 
 Si un flux échoue, ses articles de la veille restent en place.
 Uniquement la bibliothèque standard de Python (3.10 ou plus).
@@ -43,9 +44,10 @@ FLUX = [
     {"source": "AlloCiné", "url": "https://www.allocine.fr/rss/news-series.xml", "rubrique": "series"},
     {"source": "AlloCiné", "url": "https://www.allocine.fr/rss/news.xml", "rubrique": None},
     {"source": "Télérama", "url": "https://www.telerama.fr/rss/cinema.xml", "rubrique": "cinema"},
+    {"source": "Télérama", "url": "https://www.telerama.fr/rss/television.xml", "rubrique": "tv"},
+    {"source": "Télérama", "url": "https://www.telerama.fr/rss/series-tv.xml", "rubrique": "series"},
 ]
 ARTICLES_MAX = 80
-EXTRAIT_MAX = 320
 
 
 def sans_html(texte: str | None) -> str:
@@ -104,7 +106,6 @@ def lire_flux(contenu: bytes, flux: dict) -> list[dict]:
                 "titre": titre,
                 "lien": lien,
                 "date": date,
-                "extrait": couper(sans_html(item.findtext("description")), EXTRAIT_MAX),
             }
         )
     return articles
@@ -124,7 +125,7 @@ def articles(precedents: list[dict]) -> tuple[list[dict], list[str]]:
         except Exception as e:  # un flux en panne ne bloque pas les autres
             print(f"Avertissement : flux {flux['url']} illisible ({type(e).__name__}).", file=sys.stderr)
             en_echec.append(flux["url"])
-            tous += [a for a in precedents if a.get("flux") == flux["url"]]
+            tous += [{k: v for k, v in a.items() if k != "extrait"} for a in precedents if a.get("flux") == flux["url"]]
     vus, uniques = set(), []
     for a in sorted(tous, key=lambda a: a.get("date") or "", reverse=True):
         if a["lien"] in vus:
@@ -209,7 +210,7 @@ def main(argv: list[str] | None = None) -> int:
                 "version": 1,
                 "genere_le": maintenant.isoformat(timespec="seconds"),
                 "attribution": [
-                    "Articles : titres et extraits publiés par " + ", ".join(sources or ["les sites"]) + " dans leurs flux RSS. Lire l'article sur le site d'origine.",
+                    "Articles : titres publiés par " + ", ".join(sources or ["les sites"]) + " dans leurs flux RSS. Lire l'article sur le site d'origine.",
                     "Sorties en salles : TMDB (themoviedb.org). Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB.",
                 ],
                 "en_salles": en_salles,

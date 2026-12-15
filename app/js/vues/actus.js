@@ -1,4 +1,4 @@
-// Onglet « Actus » : sorties en salles en France et articles (titre, extrait du flux, lien).
+// Onglet « Actus » : sorties en salles en France et articles (titre et lien vers le site d'origine).
 import { donnees, local, sauverLocal } from "../etat.js";
 import { dateFr, heureParis, ilYa, jourParis } from "../logique.js";
 import { chargement, e, erreurDonnees, feuille, html, icone, image, pied } from "../ui.js";
@@ -9,7 +9,6 @@ const RUBRIQUES = [
   { cle: "tv", nom: "TV" },
   { cle: "series", nom: "Séries" },
 ];
-const NOM_RUBRIQUE = { cinema: "Cinéma", tv: "TV", series: "Séries" };
 
 function ficheFilm(f) {
   const annee = new Date().getFullYear();
@@ -21,16 +20,6 @@ function ficheFilm(f) {
     <div class="actions"><a class="bouton" href="https://www.themoviedb.org/movie/${f.id}" target="_blank" rel="noopener">${icone("externe", 16)} Fiche TMDB</a></div>
   </div>`);
   feuille(f.titre, contenu);
-}
-
-function ficheArticle(a) {
-  const maintenant = new Date();
-  const contenu = html(`<div style="display:flex;flex-direction:column;gap:12px">
-    <div class="meta" style="margin:0">${e(a.source)} · ${e(ilYa(a.date, maintenant))} · ${e(NOM_RUBRIQUE[a.rubrique] || "")}</div>
-    <div class="encadre"><p class="note">Extrait du flux</p><p class="resume">${e(a.extrait || "Le site ne publie pas d'extrait pour cet article.")}</p></div>
-    <a class="bouton plein large" href="${e(a.lien)}" target="_blank" rel="noopener">${icone("externe", 16)} Lire l'article sur ${e(a.source)}</a>
-  </div>`);
-  feuille(a.titre, contenu);
 }
 
 export async function actus(page) {
@@ -90,10 +79,9 @@ export async function actus(page) {
   const articles = d.articles.filter((a) => rubrique === "tout" || (a.rubriques || [a.rubrique]).includes(rubrique));
   if (!articles.length) zone.innerHTML = `<div class="vide">Aucun article dans cette rubrique.</div>`;
   for (const a of articles) {
-    const b = html(`<button class="carte"><div class="corps">
+    if (!/^https:\/\//.test(a.lien || "")) continue;
+    zone.append(html(`<a class="carte" href="${e(a.lien)}" target="_blank" rel="noopener" aria-label="${e(a.titre)}, lire sur ${e(a.source)}"><div class="corps">
       <div class="meta" style="margin:0 0 3px;color:var(--menthe)">${e(a.source)} · ${e(ilYa(a.date, maintenant))}</div>
-      <div class="titre">${e(a.titre)}</div></div>${icone("droite", 18)}</button>`);
-    b.addEventListener("click", () => ficheArticle(a));
-    zone.append(b);
+      <div class="titre">${e(a.titre)}</div></div>${icone("externe", 18)}</a>`));
   }
 }

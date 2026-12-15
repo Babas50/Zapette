@@ -114,7 +114,7 @@ class Actus(unittest.TestCase):
         a = actus.lire_flux(RSS, {"source": "AlloCiné", "url": "u", "rubrique": None})
         self.assertEqual([x["rubrique"] for x in a], ["cinema", "series", "tv"])
         self.assertEqual(a[0]["titre"], "Film & co")
-        self.assertEqual(a[0]["extrait"], "Un extrait court .")
+        self.assertNotIn("extrait", a[0])
         self.assertEqual(a[0]["date"], "2026-12-15T19:30+01:00")
 
     def test_rubrique_tv_en_plus(self):
