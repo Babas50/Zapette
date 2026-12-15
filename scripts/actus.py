@@ -64,6 +64,22 @@ def rubrique(categorie: str | None, defaut: str | None) -> str:
     return "tv"
 
 
+# Un article de cinéma ou de séries qui parle d'une diffusion à la télé
+# apparaît aussi dans la rubrique TV.
+DIFFUSION_TV = re.compile(
+    r"(à la télé|à la tv|\bsur (TF1|France ?[2-5]|M6|Arte|W9|TMC|TFX|6ter|Gulli|Canal\+|LCP|RMC Story|France\.tv|TF1\+|M6\+)\b"
+    r"|\baudiences?\b|\btéléfilm)",
+    re.IGNORECASE,
+)
+
+
+def rubriques(principale: str, titre: str) -> list[str]:
+    liste = [principale]
+    if principale != "tv" and DIFFUSION_TV.search(titre):
+        liste.append("tv")
+    return liste
+
+
 def lire_flux(contenu: bytes, flux: dict) -> list[dict]:
     racine = ET.fromstring(contenu)
     articles = []
@@ -78,11 +94,13 @@ def lire_flux(contenu: bytes, flux: dict) -> list[dict]:
                 date = email.utils.parsedate_to_datetime(item.findtext("pubDate")).astimezone(PARIS).isoformat(timespec="minutes")
             except (TypeError, ValueError):
                 date = None
+        principale = rubrique(item.findtext("category"), flux["rubrique"])
         articles.append(
             {
                 "source": flux["source"],
                 "flux": flux["url"],
-                "rubrique": rubrique(item.findtext("category"), flux["rubrique"]),
+                "rubrique": principale,
+                "rubriques": rubriques(principale, titre),
                 "titre": titre,
                 "lien": lien,
                 "date": date,

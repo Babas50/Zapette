@@ -117,6 +117,12 @@ class Actus(unittest.TestCase):
         self.assertEqual(a[0]["extrait"], "Un extrait court .")
         self.assertEqual(a[0]["date"], "2026-12-15T19:30+01:00")
 
+    def test_rubrique_tv_en_plus(self):
+        self.assertEqual(actus.rubriques("cinema", "Avengers Infinity War sur TF1 : on ne dit pas merci"), ["cinema", "tv"])
+        self.assertEqual(actus.rubriques("cinema", "Ce soir à la télé : le meilleur film de 2018"), ["cinema", "tv"])
+        self.assertEqual(actus.rubriques("series", "Ce soir sur Netflix : la série française"), ["series"])
+        self.assertEqual(actus.rubriques("tv", "Audiences"), ["tv"])
+
     def test_flux_en_panne_garde_la_veille(self):
         ancien = [{"flux": actus.FLUX[0]["url"], "lien": "https://x/1", "titre": "Hier", "date": "2026-12-14T10:00+01:00"}]
 
