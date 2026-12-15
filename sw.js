@@ -1,5 +1,5 @@
 // Service worker de Zapette : l'appli s'ouvre hors ligne avec les dernières données reçues.
-const VERSION = "zapette-v5";
+const VERSION = "zapette-v6";
 const COQUILLE = [
   "./", "index.html", "manifest.webmanifest", "app/style.css",
   "app/fonts/bebas-neue-latin.woff2", "app/fonts/inter-latin.woff2",
@@ -12,7 +12,11 @@ const IMAGES = `${VERSION}-images`;
 const MAX_IMAGES = 400;
 
 self.addEventListener("install", (ev) => {
-  ev.waitUntil(caches.open(VERSION).then((c) => c.addAll(COQUILLE)).then(() => self.skipWaiting()));
+  // cache: "no-cache" : jamais la copie du cache HTTP du navigateur (GitHub Pages
+  // la garde 10 minutes), sinon une nouvelle version peut mêler anciens et nouveaux fichiers.
+  ev.waitUntil(caches.open(VERSION)
+    .then((c) => c.addAll(COQUILLE.map((u) => new Request(u, { cache: "no-cache" }))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (ev) => {
@@ -26,7 +30,8 @@ self.addEventListener("activate", (ev) => {
 async function reseauDabord(requete, cache) {
   const c = await caches.open(cache);
   try {
-    const reponse = await fetch(requete);
+    // Revalide auprès du serveur (réponse 304 légère si rien n'a changé).
+    const reponse = await fetch(requete, { cache: "no-cache" });
     if (reponse.ok) c.put(requete, reponse.clone());
     return reponse;
   } catch (err) {
