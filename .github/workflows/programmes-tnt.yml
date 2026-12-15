@@ -120,7 +120,13 @@ jobs:
           python scripts/programmes_tnt.py construire --source "$source" --origine "$ORIGINE" \
             --sortie data/programmes-tnt.json --cache-tmdb data/cache-tmdb.json
       - name: Enregistrer si changement
+        env:
+          BRANCHE: ${{ github.ref_name }}
         run: |
+          # Repartir de la dernière version de la branche : une autre
+          # exécution a pu publier entre-temps. Seul data/ est enregistré.
+          git fetch --quiet origin "$BRANCHE"
+          git reset --quiet --mixed "origin/$BRANCHE"
           git add data/
           if git diff --cached --quiet; then
             echo "Aucun changement."
@@ -129,4 +135,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Programmes TNT du $(TZ=Europe/Paris date +%d/%m/%Y)"
-          git push
+          git push origin "HEAD:$BRANCHE"
