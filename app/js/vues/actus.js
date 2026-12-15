@@ -87,7 +87,7 @@ export async function actus(page) {
     pastilles.append(b);
   }
   const zone = page.querySelector(".articles");
-  const articles = d.articles.filter((a) => rubrique === "tout" || a.rubrique === rubrique);
+  const articles = d.articles.filter((a) => rubrique === "tout" || (a.rubriques || [a.rubrique]).includes(rubrique));
   if (!articles.length) zone.innerHTML = `<div class="vide">Aucun article dans cette rubrique.</div>`;
   for (const a of articles) {
     const b = html(`<button class="carte"><div class="corps">
