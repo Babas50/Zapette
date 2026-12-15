@@ -113,7 +113,7 @@ export function exclusions(page) {
     <select data-r="duree_max"><option value="0">Pas de maximum</option><option value="105">1 h 45</option><option value="120">2 h</option><option value="150">2 h 30</option><option value="180">3 h</option></select>
     <h2>Vos listes</h2>
     <div class="groupe">
-      ${[["pas_pour_nous", "jamais proposés"], ["deja_vus", "masqués des résultats"], ["a_revoir", "gardés, filtre « À revoir » dans Recherche"]].map(([l, aide]) =>
+      ${[["pas_pour_nous", "jamais proposés"], ["deja_vus", "masqués des résultats"], ["a_revoir", "masqués, filtre « À revoir » dans Recherche"]].map(([l, aide]) =>
         `<div class="reglage"><button class="corps" data-liste="${l}" style="all:unset;flex:1;cursor:pointer"><span class="titre">${NOMS_LISTES[l]}</span><small style="display:block;color:var(--doux);font-size:12px">${m[l].length} titre${m[l].length > 1 ? "s" : ""} : ${aide}</small></button>${icone("droite", 18)}</div>`).join("")}
     </div>
     <p class="note">Le catalogue ne contient que des titres en abonnement : la location et l'achat sont toujours écartés.</p>`;
