@@ -1,0 +1,59 @@
+name: Catalogue et séries
+
+# Chaque nuit, et quand la liste des plateformes (config/zapette.json)
+# change : interroge TMDB (clé en secret) et publie data/catalogue.json,
+# data/series.json et data/fournisseurs.json. Aucune donnée personnelle :
+# les séries suivies restent sur les téléphones.
+
+on:
+  schedule:
+    # 5 h 15 UTC = 6 h 15 à Paris en hiver, après les programmes TNT.
+    - cron: "15 5 * * *"
+  push:
+    branches: [main]
+    paths: ["config/zapette.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalogue
+  cancel-in-progress: false
+
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Construire le catalogue et l'état des séries
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python scripts/catalogue.py
+      - name: Enregistrer si changement
+        env:
+          BRANCHE: ${{ github.ref_name }}
+        run: |
+          # Repartir de la dernière version de la branche (une autre tâche a pu
+          # publier entre-temps), seul data/ est enregistré. 3 essais.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for essai in 1 2 3; do
+            git fetch --quiet origin "$BRANCHE"
+            git reset --quiet --mixed "origin/$BRANCHE"
+            git add data/catalogue.json data/series.json data/fournisseurs.json data/cache-catalogue.json
+            if git diff --cached --quiet; then
+              echo "Aucun changement."
+              exit 0
+            fi
+            git commit --quiet -m "Catalogue et séries du $(TZ=Europe/Paris date +%d/%m/%Y)"
+            if git push origin "HEAD:$BRANCHE"; then
+              exit 0
+            fi
+            sleep $((essai * 15))
+          done
+          exit 1

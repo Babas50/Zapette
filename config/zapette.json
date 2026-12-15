@@ -1,0 +1,12 @@
+{
+  "_commentaire": "Plateformes couvertes par le catalogue (noms TMDB pour la France). Aucune donnée personnelle ici : les séries suivies et les goûts restent sur chaque téléphone.",
+  "plateformes": [
+    "Netflix",
+    "Amazon Prime Video",
+    "Canal+",
+    "HBO Max",
+    "Paramount Plus",
+    "Disney Plus",
+    "Apple TV"
+  ]
+}
