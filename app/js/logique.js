@@ -297,6 +297,9 @@ export function filtrerCatalogue(items, criteres, reglages, masques) {
   for (const item of items) {
     const cle = cleItem(item);
     if (masques.pas_pour_nous.has(cle) || masques.deja_vus.has(cle)) continue;
+    const aRevoir = Boolean(masques.a_revoir?.has(cle));
+    // « À revoir » sort des résultats comme les autres listes ; le filtre « À revoir » ne montre qu'elle.
+    if (!criteres.revoir && aRevoir) continue;
     if (criteres.revoir) {
       if (!masques.a_revoir?.has(cle)) continue;
       if (criteres.type !== "tous" && item.type !== criteres.type) continue;
