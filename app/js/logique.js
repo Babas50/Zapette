@@ -287,8 +287,9 @@ export function raisonExclusion(item, reglages) {
 /**
  * Filtre et trie le catalogue.
  * criteres : { texte, plateformes:Set, genres:Set de clés, origines:Set, type:'tous'|'movie'|'tv', tri, revoir }
- * masques : { pas_pour_nous:Set de clés, deja_vus:Set de clés, a_revoir:Set de clés }
- * revoir : seulement les titres « À revoir », sans genres ni exclusions (choisis à la main).
+ * masques : { pas_pour_nous, deja_vus, a_voir, a_revoir : Set de clés }
+ * revoir : false, ou "a_voir" / "a_revoir" pour ne montrer que cette liste, sans genres
+ * ni exclusions (titres choisis à la main). true vaut "a_revoir" (anciens réglages).
  */
 export function filtrerCatalogue(items, criteres, reglages, masques) {
   const cible = normaliser(criteres.texte);
@@ -297,11 +298,11 @@ export function filtrerCatalogue(items, criteres, reglages, masques) {
   for (const item of items) {
     const cle = cleItem(item);
     if (masques.pas_pour_nous.has(cle) || masques.deja_vus.has(cle)) continue;
-    const aRevoir = Boolean(masques.a_revoir?.has(cle));
-    // « À revoir » sort des résultats comme les autres listes ; le filtre « À revoir » ne montre qu'elle.
-    if (!criteres.revoir && aRevoir) continue;
-    if (criteres.revoir) {
-      if (!masques.a_revoir?.has(cle)) continue;
+    // Toute liste sort le titre des résultats ; une pastille ne montre que sa liste.
+    const liste = criteres.revoir === true ? "a_revoir" : criteres.revoir;
+    if (!liste && (masques.a_voir?.has(cle) || masques.a_revoir?.has(cle))) continue;
+    if (liste) {
+      if (!masques[liste]?.has(cle)) continue;
       if (criteres.type !== "tous" && item.type !== criteres.type) continue;
       resultat.push(item);
       continue;

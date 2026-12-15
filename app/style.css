@@ -104,8 +104,8 @@ img.affiche, .vignette img { color: transparent; font-size: 0; }
 }
 .bouton.plein { background: var(--accent); border-color: var(--accent); color: var(--fond); font-weight: 600; }
 .bouton.large { width: 100%; }
-.actions.compactes { gap: 6px; flex-wrap: nowrap; }
-.actions.compactes .bouton { padding: 8px 9px; flex: 1 1 auto; white-space: nowrap; }
+.actions.compactes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.actions.compactes .bouton { padding: 8px 9px; white-space: nowrap; }
 .bouton:disabled { opacity: .5; }
 
 /* ------------------------------------------------------- filtres repliés */
