@@ -34,7 +34,7 @@ Pas de notification poussée : elle demanderait que le serveur connaisse vos sé
 - **Catalogue des plateformes** : TMDB `discover`, disponibilité en abonnement (`flatrate`) en France, fournie à TMDB par JustWatch. Location et achat écartés. Les 200 titres les plus populaires et les 60 plus récents par plateforme et par type.
 - **Exclusions** (recherche plateformes seulement) : animation (genre 16), jeunesse (10751, 10762), ados (mots-clés TMDB, imparfait), asiatiques (langue d'origine), genres choisis, note minimum, durée maximum des films.
 - **Séries** : environ 2 000 séries connues, celles des plateformes plus les séries populaires, très notées ou en cours de diffusion (TMDB). Une série hors de cette base ne peut pas être suivie. Statut et dates TMDB, donc dates du pays d'origine, rafraîchis chaque nuit. États : en cours, annoncée, en attente, annulée, terminée. La date d'une saison est cherchée dans « prochain épisode », puis dans la liste des saisons.
-- **Actus** : flux RSS d'AlloCiné (vérifiés le 15/12/2026) et de Télérama (non vérifié). Seuls le titre, le lien, la date et l'extrait publié dans le flux sont gardés, jamais l'article ni les images. Sorties en salles : TMDB, région FR.
+- **Actus** : flux RSS d'AlloCiné et de Télérama (cinéma, télévision, séries), vérifiés le 15/12/2026. Seuls le titre, le lien et la date sont gardés : pas d'extrait, car les mentions légales de Télérama interdisent toute rediffusion même partielle et le dépôt est public. Toucher un article ouvre le site d'origine. Sorties en salles : TMDB, région FR.
 - **Replay** : déduit de la chaîne (TF1+, M6+, France.tv, Arte.tv). Le lien ouvre le service, sans garantie que le programme y soit.
 
 ## Développement
