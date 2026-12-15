@@ -1,11 +1,10 @@
 // Point d'entrée : navigation par onglets (#/cesoir, #/guide, #/recherche…).
-import { chargerPartage, surErreur } from "./etat.js";
-import { icone, toast, fermerFeuille } from "./ui.js";
+import { icone, fermerFeuille } from "./ui.js";
 import { ceSoir, guide } from "./vues/tele.js";
 import { recherche } from "./vues/recherche.js";
 import { actus } from "./vues/actus.js";
-import { seriesVue } from "./vues/series.js";
-import { alertes, apropos, exclusions, gouts, synchro } from "./vues/gouts.js";
+import { pastilleNouveautes, seriesVue } from "./vues/series.js";
+import { apropos, exclusions, gouts } from "./vues/gouts.js";
 
 const ONGLETS = [
   { route: "cesoir", nom: "Ce soir", icone: "tv" },
@@ -23,8 +22,6 @@ const VUES = {
   series: { vue: seriesVue, onglet: "series" },
   gouts: { vue: gouts, onglet: "gouts" },
   "gouts/exclusions": { vue: exclusions, onglet: "gouts" },
-  "gouts/alertes": { vue: alertes, onglet: "gouts" },
-  "gouts/synchro": { vue: synchro, onglet: "gouts" },
   "gouts/apropos": { vue: apropos, onglet: "gouts" },
 };
 
@@ -57,10 +54,8 @@ async function afficher() {
 }
 
 addEventListener("hashchange", afficher);
-surErreur((message) => toast(message));
-
-await chargerPartage();
 afficher();
+pastilleNouveautes();
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});

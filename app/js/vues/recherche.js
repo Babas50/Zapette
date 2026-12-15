@@ -1,5 +1,5 @@
 // Onglet « Recherche » : plateformes de streaming, avec les exclusions.
-import { basculerMasque, basculerSuivi, config, donnees, local, masques, modifier, preferences, sauverLocal, suivie } from "../etat.js";
+import { basculerMasque, basculerSuivi, donnees, local, masques, preferences, sauverLocal, suivie } from "../etat.js";
 import {
   cleItem, dateFr, filtrerCatalogue, GENRES, heureParis, jourParis, libelleEtat, NOMS_GENRES, ORIGINES, PAYS_COURTS, raisonExclusion,
 } from "../logique.js";
@@ -66,7 +66,7 @@ export function ficheTitre(item, catalogue, apres = () => {}) {
     const b = ev.target.closest("[data-a]");
     if (!b) return;
     if (b.dataset.a === "suivre") {
-      const ajoute = basculerSuivi(item.id, item.titre);
+      const ajoute = basculerSuivi(item);
       b.innerHTML = `${icone("cloche", 16)} ${ajoute ? "Ne plus suivre" : "Suivre la série"}`;
       toast(ajoute ? `${item.titre} ajoutée à vos séries.` : `${item.titre} n'est plus suivie.`);
     } else {
@@ -110,7 +110,7 @@ export async function recherche(page) {
     {
       cle: "plateformes", nom: "Plateformes",
       options: catalogue.plateformes.map((p) => ({ v: p.id, nom: p.nom })),
-      ensemble: c.plateformes, ajout: true,
+      ensemble: c.plateformes, note: true,
     },
     { cle: "genres", nom: "Genres", options: GENRES.map((g) => ({ v: g.cle, nom: g.nom })), ensemble: c.genres },
     { cle: "origines", nom: "Origine", options: ORIGINES.map((o) => ({ v: o.cle, nom: o.nom })), ensemble: c.origines },
@@ -146,11 +146,7 @@ export async function recherche(page) {
         tout.children[0].addEventListener("click", () => { d.options.forEach((o) => d.ensemble.add(o.v)); sauverCriteres(c); dessinerFiltres(); dessinerResultats(); });
         tout.children[1].addEventListener("click", () => { d.ensemble.clear(); sauverCriteres(c); dessinerFiltres(); dessinerResultats(); });
         cases.append(tout);
-        if (d.ajout) {
-          const ajout = html(`<button class="bouton large" style="margin-top:8px">${icone("plus", 16)} Ajouter un service</button>`);
-          ajout.addEventListener("click", () => ajouterService(catalogue));
-          cases.append(ajout);
-        }
+        if (d.note) cases.append(html(`<p class="note" style="margin-top:8px">Cochez vos abonnements. Pour ajouter un service absent de la liste, il faut l'ajouter dans le fichier config/zapette.json du dépôt.</p>`));
         bloc.append(cases);
       }
       filtres.append(bloc);
@@ -225,34 +221,6 @@ export async function recherche(page) {
 
   dessinerFiltres();
   dessinerResultats();
-}
-
-async function ajouterService(catalogue) {
-  let liste;
-  try { liste = (await donnees("fournisseurs")).fournisseurs; } catch { toast("Liste des services indisponible."); return; }
-  const deja = new Set(config().plateformes.map((n) => n.toLowerCase()));
-  const contenu = html(`<div style="display:flex;flex-direction:column;gap:10px">
-    <p class="note">Services connus de TMDB pour la France. Le service choisi apparaît dans la recherche après la prochaine mise à jour du catalogue (quelques minutes si la synchronisation est active, sinon le lendemain).</p>
-    <label class="champ">${icone("loupe")}<input type="search" placeholder="Nom du service"></label>
-    <div class="cases" style="padding:0"></div></div>`);
-  const zone = contenu.querySelector(".cases");
-  const dessiner = (filtre = "") => {
-    zone.innerHTML = "";
-    for (const f of liste.filter((x) => x.nom.toLowerCase().includes(filtre.toLowerCase())).slice(0, 60)) {
-      const present = deja.has(f.nom.toLowerCase()) || catalogue.plateformes.some((p) => p.id === f.id);
-      const b = html(`<button class="carte" ${present ? "disabled" : ""}><span class="corps">${e(f.nom)}</span>${present ? '<span class="meta">déjà là</span>' : icone("plus", 18)}</button>`);
-      b.addEventListener("click", () => {
-        modifier("zapette", (cfg) => { if (!cfg.plateformes.includes(f.nom)) cfg.plateformes.push(f.nom); });
-        deja.add(f.nom.toLowerCase());
-        toast(local.jeton ? `${f.nom} ajouté. Catalogue mis à jour d'ici quelques minutes.` : `${f.nom} ajouté sur ce téléphone. Activez la synchronisation dans Nos goûts pour l'inclure au catalogue.`);
-        dessiner(contenu.querySelector("input").value);
-      });
-      zone.append(b);
-    }
-  };
-  contenu.querySelector("input").addEventListener("input", (ev) => dessiner(ev.target.value));
-  dessiner();
-  feuille("Ajouter un service", contenu);
 }
 
 export { cleItem };

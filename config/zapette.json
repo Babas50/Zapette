@@ -1,6 +1,5 @@
 {
-  "version": 1,
-  "maj": "2026-12-15T20:00:00+01:00",
+  "_commentaire": "Plateformes couvertes par le catalogue (noms TMDB pour la France). Aucune donnée personnelle ici : les séries suivies et les goûts restent sur chaque téléphone.",
   "plateformes": [
     "Netflix",
     "Amazon Prime Video",
@@ -9,27 +8,5 @@
     "Paramount Plus",
     "Disney Plus",
     "Apple TV"
-  ],
-  "series_suivies": [
-    {
-      "id": 153312,
-      "nom": "Tulsa King"
-    },
-    {
-      "id": 79744,
-      "nom": "The Rookie"
-    },
-    {
-      "id": 106379,
-      "nom": "Fallout"
-    },
-    {
-      "id": 202555,
-      "nom": "Daredevil: Born Again"
-    },
-    {
-      "id": 82452,
-      "nom": "Avatar: The Last Airbender"
-    }
   ]
 }

@@ -1,9 +1,9 @@
 name: Catalogue et séries
 
-# Chaque nuit, et dès que l'appli modifie config/zapette.json :
-# interroge TMDB (clé en secret), publie data/catalogue.json,
-# data/series.json et data/fournisseurs.json, et prévient par ntfy
-# quand l'état d'une série suivie change.
+# Chaque nuit, et quand la liste des plateformes (config/zapette.json)
+# change : interroge TMDB (clé en secret) et publie data/catalogue.json,
+# data/series.json et data/fournisseurs.json. Aucune donnée personnelle :
+# les séries suivies restent sur les téléphones.
 
 on:
   schedule:
@@ -33,7 +33,6 @@ jobs:
       - name: Construire le catalogue et l'état des séries
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python scripts/catalogue.py
       - name: Enregistrer si changement
         env:

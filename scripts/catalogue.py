@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """Catalogue des plateformes et suivi des séries pour Zapette.
 
-Lit config/zapette.json (plateformes choisies, séries suivies) et produit :
+Lit config/zapette.json (plateformes couvertes) et produit :
 - data/catalogue.json   films et séries disponibles en abonnement en France
                         sur les plateformes choisies (source : TMDB, données
                         de disponibilité fournies à TMDB par JustWatch) ;
-- data/series.json      état de chaque série suivie (en cours, annoncée,
-                        en attente, annulée, terminée) ;
+- data/series.json      état de chaque série connue (en cours, annoncée,
+                        en attente, annulée, terminée) : séries des
+                        plateformes, plus les séries populaires, en cours
+                        de diffusion ou très notées. Chaque téléphone y
+                        retrouve ses séries suivies, qui ne quittent jamais
+                        le téléphone ;
 - data/fournisseurs.json liste des services connus de TMDB pour la France,
                         pour proposer d'en ajouter un dans l'appli ;
 - data/cache-catalogue.json cache des fiches TMDB.
-
-Envoie une notification ntfy quand l'état d'une série suivie change, si le
-secret NTFY_TOPIC est fourni.
 
 Le fichier précédent reste en place si TMDB échoue trop.
 Uniquement la bibliothèque standard de Python (3.10 ou plus).
@@ -31,8 +32,6 @@ import os
 import sys
 import tempfile
 import unicodedata
-import urllib.parse
-import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -46,10 +45,16 @@ RACINE = Path(__file__).resolve().parent.parent
 PAGES_POPULAIRES = 10
 PAGES_RECENTES = 3
 VOTES_MINIMUM = {"movie": 50, "tv": 20}
+# Séries suivies possibles hors plateformes : (chemin, paramètres, pages).
+SERIES_EN_PLUS = [
+    ("/discover/tv", {"sort_by": "popularity.desc", "vote_count.gte": 50}, 25),
+    ("/discover/tv", {"sort_by": "vote_count.desc"}, 15),
+    ("/tv/on_the_air", {}, 10),
+]
 
 # Durée de validité des fiches en cache (jours).
 CACHE_FILM = 14
-CACHE_SERIE = 3
+CACHE_SERIE = 1
 
 RESUME_MAX = 320
 WORKERS = 8
@@ -196,6 +201,27 @@ def decouvrir(client: tmdb_api.Client, plateformes: list[dict]) -> dict[str, set
             for i in ids:
                 trouves.setdefault(f"{genre}:{i}", set()).add(pid)
     return trouves
+
+
+def series_en_plus(client: tmdb_api.Client) -> set[str]:
+    """Séries populaires, très notées ou en cours de diffusion, toutes plateformes."""
+    taches = [(chemin, params, page) for chemin, params, pages in SERIES_EN_PLUS for page in range(1, pages + 1)]
+
+    def une(tache):
+        chemin, params, page = tache
+        r = client.get(chemin, language="fr-FR", page=page, include_adult="false", **params)
+        return [f"tv:{x['id']}" for x in r.get("results") or []]
+
+    cles: set[str] = set()
+    with cf.ThreadPoolExecutor(WORKERS) as pool:
+        for futur in cf.as_completed([pool.submit(une, t) for t in taches]):
+            try:
+                cles.update(futur.result())
+            except tmdb_api.CleRefusee:
+                raise
+            except RuntimeError as e:
+                print(f"Avertissement : {e}", file=sys.stderr)
+    return cles
 
 
 # ---------------------------------------------------------- fiches TMDB
@@ -348,45 +374,12 @@ def etat_serie(item: dict, aujourdhui: dt.date) -> dict:
     return {"code": "attente", "depuis": depuis}
 
 
-def message_changement(nom: str, avant: dict | None, apres: dict) -> str | None:
-    """Texte de la notification, ou None si rien d'important n'a changé."""
-    if avant is None:
-        return None
-    code = apres["code"]
-    if code == "annoncee":
-        if avant.get("code") == "annoncee" and avant.get("date") == apres.get("date") and avant.get("saison") == apres.get("saison"):
-            return None
-        quand = f"le {date_fr(apres['date'])}" if apres.get("date") else "date encore inconnue"
-        return f"{nom} : saison {apres.get('saison')} annoncée, {quand} (date internationale)."
-    if code in ("annulee", "terminee") and avant.get("code") != code:
-        return f"{nom} : série {'annulée' if code == 'annulee' else 'terminée'} selon TMDB."
-    if code == "en_cours" and avant.get("code") not in ("en_cours",):
-        return f"{nom} : la saison {apres.get('saison')} est en cours de diffusion."
-    return None
-
-
 MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 
 
 def date_fr(valeur: str) -> str:
     d = date_iso(valeur)
     return f"{d.day} {MOIS[d.month - 1]} {d.year}" if d else valeur
-
-
-def notifier(sujet: str, titre: str, message: str, lien: str) -> None:
-    """Notification ntfy (publication JSON, qui accepte les accents)."""
-    corps = {"topic": sujet, "title": titre, "message": message, "click": lien, "tags": ["tv"]}
-    requete = urllib.request.Request(
-        "https://ntfy.sh/",
-        data=json.dumps(corps).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(requete, timeout=15):
-            pass
-    except Exception as e:  # une notification ratée ne doit pas bloquer
-        print(f"Avertissement : notification non envoyée ({type(e).__name__}).", file=sys.stderr)
 
 
 def nettoyer(item: dict) -> dict:
@@ -405,49 +398,25 @@ def construire(config: dict, dossier: Path, client: tmdb_api.Client, maintenant:
         raise RuntimeError("aucune plateforme reconnue dans config/zapette.json")
 
     trouves = decouvrir(client, plateformes)
-    suivies = [s for s in config.get("series_suivies") or [] if isinstance(s.get("id"), int)]
-    cles_suivies = {f"tv:{s['id']}" for s in suivies}
-    for cle in cles_suivies:
+    for cle in series_en_plus(client):
         trouves.setdefault(cle, set())
 
     fiches = Fiches(client, lire_json(dossier / "cache-catalogue.json", {}), aujourdhui)
-    items = fiches.charger(sorted(trouves), fraiches=cles_suivies)
+    items = fiches.charger(sorted(trouves))
     if len(items) < 50:
         raise RuntimeError(f"seulement {len(items)} fiches TMDB obtenues, catalogue non remplacé")
 
-    catalogue = []
+    catalogue, series = [], []
     for cle, item in items.items():
-        if not trouves.get(cle):
-            continue  # série suivie absente des plateformes : seulement dans series.json
         entree = dict(item)
-        entree["plateformes"] = sorted(trouves[cle])
+        entree["plateformes"] = sorted(trouves.get(cle, set()))
         if entree["type"] == "tv":
             entree["etat"] = etat_serie(item, aujourdhui)
-        catalogue.append(nettoyer(entree))
+            series.append({k: entree[k] for k in ("id", "titre", "titre_original", "annee", "affiche", "genres", "plateformes", "etat", "nb_saisons") if k in entree})
+        if entree["plateformes"]:
+            catalogue.append(nettoyer(entree))
     catalogue.sort(key=lambda x: (-(x.get("votes") or 0)))
-
-    # Séries suivies et notifications
-    precedent = {s["id"]: s.get("etat") for s in lire_json(dossier / "series.json", {}).get("series", [])}
-    sujet = os.environ.get("NTFY_TOPIC", "").strip()
-    series = []
-    for s in suivies:
-        item = items.get(f"tv:{s['id']}")
-        if not item:
-            series.append({"id": s["id"], "titre": s.get("nom"), "introuvable": True})
-            continue
-        noms = {normaliser(item.get("titre", "")), normaliser(item.get("titre_original", ""))}
-        if s.get("nom") and normaliser(s["nom"]) not in noms:
-            print(f"Avertissement : la série {s['id']} s'appelle « {item.get('titre')} » sur TMDB, pas « {s['nom']} ».", file=sys.stderr)
-        etat = etat_serie(item, aujourdhui)
-        entree = nettoyer(item)
-        entree["etat"] = etat
-        entree["plateformes"] = sorted(trouves.get(f"tv:{s['id']}", set()))
-        series.append(entree)
-        message = message_changement(item.get("titre", ""), precedent.get(s["id"]), etat)
-        if message and sujet:
-            notifier(sujet, "Zapette", message, f"https://www.themoviedb.org/tv/{s['id']}")
-        if message:
-            print(f"Changement : {message}")
+    series.sort(key=lambda x: x["id"])
 
     genere = maintenant.astimezone(PARIS).isoformat(timespec="seconds")
     attribution = [
@@ -461,7 +430,7 @@ def construire(config: dict, dossier: Path, client: tmdb_api.Client, maintenant:
     )
     ecrire_atomique(
         dossier / "series.json",
-        compact({"version": 1, "genere_le": genere, "attribution": attribution, "series": series}),
+        compact({"version": 2, "genere_le": genere, "attribution": attribution, "series": series}),
     )
     ecrire_atomique(dossier / "fournisseurs.json", compact({"version": 1, "genere_le": genere, "fournisseurs": connus}))
     ecrire_atomique(dossier / "cache-catalogue.json", json.dumps(dict(sorted(fiches.cache.items())), ensure_ascii=False, indent=0))
@@ -488,7 +457,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Erreur : {e}. Les fichiers précédents sont conservés.", file=sys.stderr)
         return 1
     print(
-        f"Catalogue : {bilan['catalogue']} titres. Séries suivies : {bilan['series']}. "
+        f"Catalogue : {bilan['catalogue']} titres. Séries connues : {bilan['series']}. "
         f"TMDB : {bilan['requetes']} requêtes, {bilan['erreurs']} erreurs."
     )
     return 0

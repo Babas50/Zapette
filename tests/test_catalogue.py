@@ -62,24 +62,6 @@ class EtatSerie(unittest.TestCase):
         self.assertEqual(e, {"code": "attente", "depuis": "2026-04-15"})
 
 
-class Notifications(unittest.TestCase):
-    def test_pas_de_message_a_la_premiere_apparition(self):
-        self.assertIsNone(cat.message_changement("X", None, {"code": "annoncee", "saison": 2, "date": "2027-01-01"}))
-
-    def test_saison_annoncee(self):
-        m = cat.message_changement("Fallout", {"code": "attente"}, {"code": "annoncee", "saison": 3, "date": "2027-06-21"})
-        self.assertIn("saison 3 annoncée, le 21 juin 2027", m)
-
-    def test_date_changee(self):
-        avant = {"code": "annoncee", "saison": 3, "date": None}
-        self.assertIsNotNone(cat.message_changement("F", avant, {"code": "annoncee", "saison": 3, "date": "2027-06-21"}))
-        self.assertIsNone(cat.message_changement("F", {**avant, "date": "2027-06-21"}, {"code": "annoncee", "saison": 3, "date": "2027-06-21"}))
-
-    def test_annulee(self):
-        self.assertIn("annulée", cat.message_changement("M", {"code": "attente"}, {"code": "annulee"}))
-        self.assertIsNone(cat.message_changement("M", {"code": "annulee"}, {"code": "annulee"}))
-
-
 class Reduction(unittest.TestCase):
     def test_film(self):
         item = cat.reduire(
@@ -162,7 +144,7 @@ if __name__ == "__main__":
 
 
 class FauxClient:
-    """Imite TMDB : 60 films par plateforme, une série suivie."""
+    """Imite TMDB : 60 films sur une plateforme, des séries populaires hors plateformes."""
 
     requetes = 0
     erreurs = 0
@@ -171,13 +153,17 @@ class FauxClient:
         self.requetes += 1
         if chemin.startswith("/watch/providers/"):
             return {"results": [{"provider_id": 8, "provider_name": "Netflix", "display_priorities": {"FR": 1}}]}
-        if chemin.startswith("/discover/"):
-            if chemin.endswith("tv") or params["page"] > 3:
+        if chemin == "/discover/movie":
+            if params["page"] > 3:
                 return {"results": []}
             return {"results": [{"id": params["page"] * 100 + i} for i in range(20)]}
+        if chemin == "/discover/tv" and "with_watch_providers" in params:
+            return {"results": [{"id": 106379}] if params["page"] == 1 else []}
+        if chemin in ("/discover/tv", "/tv/on_the_air"):
+            return {"results": [{"id": 153312}] if params["page"] == 1 else []}
         genre, ident = chemin.strip("/").split("/")
         if genre == "tv":
-            return {"id": int(ident), "name": "Fallout", "status": "Returning Series",
+            return {"id": int(ident), "name": f"Série {ident}", "status": "Returning Series",
                     "last_episode_to_air": {"air_date": "2026-02-04", "season_number": 2, "episode_number": 8},
                     "seasons": [{"season_number": 3, "air_date": "2027-06-21"}]}
         return {"id": int(ident), "title": f"Film {ident}", "vote_count": int(ident), "release_date": "2020-01-01", "runtime": 100}
@@ -185,18 +171,17 @@ class FauxClient:
 
 class Construction(unittest.TestCase):
     def test_construire(self):
-        config = {"plateformes": ["Netflix"], "series_suivies": [{"id": 106379, "nom": "Fallout"}]}
         with tempfile.TemporaryDirectory() as d:
             dossier = Path(d)
-            (dossier / "series.json").write_text(json.dumps({"series": [{"id": 106379, "etat": {"code": "attente"}}]}))
             maintenant = dt.datetime(2026, 12, 15, 5, 0, tzinfo=dt.timezone.utc)
-            with mock.patch.object(cat, "notifier") as notif, mock.patch.dict("os.environ", {"NTFY_TOPIC": "sujet"}):
-                bilan = cat.construire(config, dossier, FauxClient(), maintenant)
-            self.assertEqual(bilan["catalogue"], 60)
-            series = json.loads((dossier / "series.json").read_text())["series"]
-            self.assertEqual(series[0]["etat"]["code"], "annoncee")
-            self.assertNotIn("_saisons", series[0])
-            notif.assert_called_once()
+            bilan = cat.construire({"plateformes": ["Netflix"]}, dossier, FauxClient(), maintenant)
+            self.assertEqual(bilan["catalogue"], 61)
+            series = {s["id"]: s for s in json.loads((dossier / "series.json").read_text())["series"]}
+            # Série d'une plateforme et série populaire hors plateformes, toutes deux suivables.
+            self.assertEqual(set(series), {106379, 153312})
+            self.assertEqual(series[153312]["plateformes"], [])
+            self.assertEqual(series[106379]["etat"]["code"], "annoncee")
             items = json.loads((dossier / "catalogue.json").read_text())["items"]
-            self.assertEqual(items[0]["plateformes"], [8])
+            self.assertNotIn(153312, [i["id"] for i in items])
+            self.assertNotIn("_saisons", items[0])
             self.assertTrue((dossier / "cache-catalogue.json").exists())
