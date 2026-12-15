@@ -1,5 +1,5 @@
 // Onglet « Recherche » : plateformes de streaming, avec les exclusions.
-import { basculerMasque, basculerSuivi, donnees, local, masques, preferences, sauverLocal, suivie } from "../etat.js";
+import { basculerMasque, basculerSuivi, donnees, listeDe, local, masques, preferences, sauverLocal, suivie } from "../etat.js";
 import {
   cleItem, dateFr, filtrerCatalogue, GENRES, heureParis, jourParis, libelleEtat, NOMS_GENRES, ORIGINES, PAYS_COURTS, raisonExclusion,
 } from "../logique.js";
@@ -37,6 +37,18 @@ export function ligneInfos(item) {
   return [item.type === "movie" ? "Film" : "Série", genre, pays, item.annee].filter(Boolean).join(" · ");
 }
 
+// Boutons des trois listes : « Pas pour moi », « Déjà vu », « À revoir ».
+function boutonsListes(item, icones = true) {
+  const l = listeDe(item);
+  const b = (cle, nom, ic) => `<button class="bouton" data-a="${cle}" aria-pressed="${l === cle}"${l === cle ? ' style="border-color:var(--accent);color:var(--accent)"' : ""}>${icones ? `${icone(ic, 16)} ` : ""}${nom}</button>`;
+  return b("pas_pour_nous", "Pas pour moi", "non") + b("deja_vus", "Déjà vu", "oeil") + b("a_revoir", "À revoir", "plus");
+}
+
+function messageListe(liste, ajoute, item) {
+  if (!ajoute) return liste === "a_revoir" ? `« ${item.titre} » retiré d'À revoir.` : `« ${item.titre} » remis dans les résultats.`;
+  return { pas_pour_nous: `« ${item.titre} » ne sera plus proposé.`, deja_vus: `« ${item.titre} » classé dans Déjà vus.`, a_revoir: `« ${item.titre} » ajouté à À revoir.` }[liste];
+}
+
 export function ficheTitre(item, catalogue, apres = () => {}) {
   const maintenant = new Date();
   const etat = item.type === "tv" && item.etat ? libelleEtat(item.etat, maintenant) : null;
@@ -56,10 +68,7 @@ export function ficheTitre(item, catalogue, apres = () => {}) {
       <a class="bouton" href="https://www.themoviedb.org/${item.type}/${item.id}" target="_blank" rel="noopener">${icone("externe", 16)} Fiche TMDB</a>
       ${item.type === "tv" ? `<button class="bouton" data-a="suivre">${icone("cloche", 16)} ${suivie(item.id) ? "Ne plus suivre" : "Suivre la série"}</button>` : ""}
     </div>
-    <div class="actions">
-      <button class="bouton" data-a="pas_pour_nous">${icone("non", 16)} Pas pour nous</button>
-      <button class="bouton" data-a="deja_vus">${icone("oeil", 16)} Déjà vu</button>
-    </div>
+    <div class="actions">${boutonsListes(item)}</div>
     <p class="note">Disponibilité en abonnement en France selon JustWatch, via TMDB. Elle peut être en retard de quelques jours.</p>
   </div>`);
   contenu.addEventListener("click", (ev) => {
@@ -70,8 +79,8 @@ export function ficheTitre(item, catalogue, apres = () => {}) {
       b.innerHTML = `${icone("cloche", 16)} ${ajoute ? "Ne plus suivre" : "Suivre la série"}`;
       toast(ajoute ? `${item.titre} ajoutée à vos séries.` : `${item.titre} n'est plus suivie.`);
     } else {
-      const ajoute = basculerMasque(b.dataset.a, item);
-      toast(ajoute ? (b.dataset.a === "deja_vus" ? "Classé dans « Déjà vus »." : "Ne sera plus proposé.") : "Remis dans les résultats.");
+      toast(messageListe(b.dataset.a, basculerMasque(b.dataset.a, item), item));
+      b.closest(".actions").innerHTML = boutonsListes(item);
     }
     apres();
   });
@@ -95,8 +104,8 @@ export async function recherche(page) {
       <button class="pastille" data-type="tous">Tout</button>
       <button class="pastille" data-type="movie">Films</button>
       <button class="pastille" data-type="tv">Séries</button>
+      <button class="pastille" data-revoir>À revoir</button>
       <select data-tri aria-label="Trier par" style="min-height:38px;border-radius:999px"><option value="populaire">Populaires</option><option value="note">Mieux notés</option><option value="recent">Plus récents</option></select>
-      <button class="pastille" data-revoir>Revoir</button>
     </div>
     <p class="note rappel"></p>
     <div class="resultats liste"></div>
@@ -191,18 +200,17 @@ export async function recherche(page) {
         <div class="meta">${e(ligneInfos(item))}${item.note ? ` · ${e(item.note.toFixed(1))}` : ""}</div>
         ${etat ? `<div class="meta">${item.nb_saisons ? `${e(item.nb_saisons)} saison${item.nb_saisons > 1 ? "s" : ""} · ` : ""}${e(etat.ligne)}</div>` : ""}</button>
         <div class="etiquettes">${(item.plateformes || []).map((p) => `<span class="etiquette menthe">${e(nomPlateforme(catalogue, p))}</span>`).join("")}</div>
-        <div class="actions">
-          <button class="bouton" data-a="pas_pour_nous">Pas pour nous</button>
-          <button class="bouton" data-a="deja_vus">${c.revoir ? "Remettre" : "Déjà vu"}</button>
-        </div>
+        <div class="actions compactes">${boutonsListes(item, false)}</div>
       </div>
     </div>`);
     el.addEventListener("click", (ev) => {
       const b = ev.target.closest("[data-a]");
       if (b) {
-        basculerMasque(b.dataset.a, item);
-        toast(b.dataset.a === "pas_pour_nous" ? `« ${item.titre} » ne sera plus proposé.` : c.revoir ? "Remis dans les résultats." : `« ${item.titre} » classé dans Déjà vus.`);
-        el.remove();
+        const ajoute = basculerMasque(b.dataset.a, item);
+        toast(messageListe(b.dataset.a, ajoute, item));
+        // Masqué, ou retiré d'« À revoir » pendant qu'on regarde cette liste : la carte disparaît.
+        if (b.dataset.a !== "a_revoir" ? ajoute : c.revoir && !ajoute) el.remove();
+        else el.querySelector(".actions").innerHTML = boutonsListes(item, false);
         return;
       }
       if (ev.target.closest("button")) ficheTitre(item, catalogue, dessinerResultats);
