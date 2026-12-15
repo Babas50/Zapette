@@ -61,5 +61,11 @@ pastilleNouveautes();
 protegerStockage();
 
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
+  // Une nouvelle version vient de prendre la main : on recharge pour ne pas garder
+  // à l'écran l'ancien code déjà chargé.
+  const avait = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (avait) location.reload(); });
+  navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+    .then((r) => document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") r.update().catch(() => {}); }))
+    .catch(() => {});
 }
