@@ -1,0 +1,132 @@
+name: Programmes TNT
+
+# Chaque nuit : récupère le guide TNT, garde les données factuelles,
+# ajoute résumés et affiches TMDB, publie data/programmes-tnt.json.
+# Source principale : XML TV Fr. Secours : iptv-org/epg (programme-tv.net).
+# Si les deux échouent, le fichier précédent reste en place et le
+# workflow échoue (GitHub prévient par e-mail).
+
+on:
+  schedule:
+    # 4 h 45 UTC = 5 h 45 à Paris en hiver. XML TV Fr finit vers 3 h 30 UTC.
+    - cron: "45 4 * * *"
+  workflow_dispatch:
+    inputs:
+      forcer_secours:
+        description: "Ignorer XML TV Fr et tester la source de secours"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: programmes-tnt
+  cancel-in-progress: false
+
+jobs:
+  principale:
+    name: Source principale (XML TV Fr)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      ok: ${{ steps.verif.outputs.ok }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Télécharger et vérifier le guide
+        id: verif
+        env:
+          FORCER_SECOURS: ${{ inputs.forcer_secours }}
+        run: |
+          ok=false
+          if [ "$FORCER_SECOURS" != "true" ] \
+            && curl -fsSL --retry 3 --retry-delay 30 -A "Zapette/1.0 (usage personnel)" \
+                 -o guide.xml.gz https://xmltvfr.fr/xmltv/xmltv_tnt.xml.gz \
+            && python scripts/programmes_tnt.py verifier --source guide.xml.gz; then
+            ok=true
+          fi
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+      - if: steps.verif.outputs.ok == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: guide
+          path: guide.xml.gz
+          retention-days: 3
+
+  secours:
+    name: Source de secours (iptv-org/epg)
+    needs: principale
+    if: needs.principale.outputs.ok != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # Code tiers : ce job n'a accès à aucun secret et ne peut rien écrire.
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: zapette
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: iptv-org/epg
+          path: epg
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Récupérer le guide sur programme-tv.net
+        run: |
+          python zapette/scripts/programmes_tnt.py chaines-secours --sortie "$RUNNER_TEMP/tnt.channels.xml"
+          cd epg
+          npm ci --no-audit --no-fund
+          npm run grab --- --channels="$RUNNER_TEMP/tnt.channels.xml" --output="$GITHUB_WORKSPACE/guide.xml" \
+            --days=7 --maxConnections=2 --delay=500
+      - name: Vérifier le guide
+        run: python zapette/scripts/programmes_tnt.py verifier --source guide.xml
+      - uses: actions/upload-artifact@v7
+        with:
+          name: guide
+          path: guide.xml
+          retention-days: 3
+
+  publier:
+    name: Publier data/programmes-tnt.json
+    needs: [principale, secours]
+    if: always() && (needs.principale.outputs.ok == 'true' || needs.secours.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v8
+        with:
+          name: guide
+          path: ${{ runner.temp }}/guide
+      - name: Construire le fichier de données
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          ORIGINE: ${{ needs.principale.outputs.ok == 'true' && 'xmltvfr' || 'iptv-org/programme-tv.net' }}
+        run: |
+          source=$(ls "$RUNNER_TEMP"/guide/guide.xml*)
+          python scripts/programmes_tnt.py construire --source "$source" --origine "$ORIGINE" \
+            --sortie data/programmes-tnt.json --cache-tmdb data/cache-tmdb.json
+      - name: Enregistrer si changement
+        run: |
+          git add data/
+          if git diff --cached --quiet; then
+            echo "Aucun changement."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Programmes TNT du $(TZ=Europe/Paris date +%d/%m/%Y)"
+          git push
