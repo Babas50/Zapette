@@ -45,8 +45,8 @@ function boutonsListes(item, icones = true) {
 }
 
 function messageListe(liste, ajoute, item) {
-  if (!ajoute) return `« ${item.titre} » remis dans les résultats.`;
-  return { pas_pour_nous: `« ${item.titre} » ne sera plus proposé.`, deja_vus: `« ${item.titre} » classé dans Déjà vus.`, a_revoir: `« ${item.titre} » ajouté à la liste À revoir.` }[liste];
+  if (!ajoute) return liste === "a_revoir" ? `« ${item.titre} » retiré d'À revoir.` : `« ${item.titre} » remis dans les résultats.`;
+  return { pas_pour_nous: `« ${item.titre} » ne sera plus proposé.`, deja_vus: `« ${item.titre} » classé dans Déjà vus.`, a_revoir: `« ${item.titre} » ajouté à À revoir.` }[liste];
 }
 
 export function ficheTitre(item, catalogue, apres = () => {}) {
@@ -208,9 +208,8 @@ export async function recherche(page) {
       if (b) {
         const ajoute = basculerMasque(b.dataset.a, item);
         toast(messageListe(b.dataset.a, ajoute, item));
-        // La carte quitte la liste affichée : ajoutée à une liste hors filtre « À revoir »,
-        // ou sortie d'« À revoir » quand on regarde ce filtre.
-        if (c.revoir ? listeDe(item) !== "a_revoir" : ajoute) el.remove();
+        // Masqué, ou retiré d'« À revoir » pendant qu'on regarde cette liste : la carte disparaît.
+        if (b.dataset.a !== "a_revoir" ? ajoute : c.revoir && !ajoute) el.remove();
         else el.querySelector(".actions").innerHTML = boutonsListes(item, false);
         return;
       }
