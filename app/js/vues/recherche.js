@@ -167,7 +167,7 @@ export async function recherche(page) {
     page.querySelector("[data-revoir]").setAttribute("aria-pressed", String(c.revoir));
     const r = preferences().reglages;
     const exclus = [r.exclure_animation !== false && "animation", r.exclure_jeunesse !== false && "jeunesse", r.exclure_ados !== false && "ados", r.exclure_asiatiques !== false && "séries asiatiques"].filter(Boolean);
-    page.querySelector(".rappel").innerHTML = `${exclus.length ? `Exclus d'office : ${e(exclus.join(", "))} (voir Nos goûts).` : ""} TNT et replay : <a href="#/guide">Guide, puis Rechercher</a>.${c.texte ? " La recherche par titre ignore les genres." : ""}`;
+    page.querySelector(".rappel").innerHTML = `${exclus.length ? `Exclus d'office : ${e(exclus.join(", "))} (voir Réglages).` : ""} TNT et replay : <a href="#/guide">Guide, puis Rechercher</a>.${c.texte ? " La recherche par titre ignore les genres." : ""}`;
 
     const liste = filtrerCatalogue(catalogue.items, c, r, masques());
     resultats.innerHTML = "";

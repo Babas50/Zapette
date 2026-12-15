@@ -1,4 +1,4 @@
-// Onglet « Nos goûts » : exclusions (plateformes seulement), titres masqués,
+// Onglet « Réglages » : exclusions (plateformes seulement), titres masqués,
 // à propos. Tout reste sur ce téléphone : chacun a son profil.
 import { exporterProfil, importerProfil, modifier, NOMS_LISTES, preferences, protegerStockage, stockageProtege } from "../etat.js";
 import { GENRES_EXCLUS_POSSIBLES, NOMS_GENRES, REGLAGES_DEFAUT } from "../logique.js";
@@ -14,7 +14,7 @@ export function gouts(page) {
   const reg = r();
   const m = preferences().masques;
   page.innerHTML = `
-    <div><h1>Nos goûts</h1><p class="sous-titre">Votre profil, gardé sur ce téléphone</p></div>
+    <div><h1>Réglages</h1><p class="sous-titre">Votre profil, gardé sur ce téléphone</p></div>
     <h2>Plateformes : toujours masqué</h2>
     <div class="groupe">
       ${ligne("exclure_animation", "Animation et dessins animés", "", reg.exclure_animation)}
@@ -95,7 +95,7 @@ function ligne(id, titre, detail, coche) {
 }
 
 function retour(titre, sous) {
-  return `<div><a href="#/gouts" class="note" style="text-decoration:none">‹ Nos goûts</a><h1 style="margin-top:6px">${e(titre)}</h1>${sous ? `<p class="sous-titre">${e(sous)}</p>` : ""}</div>`;
+  return `<div><a href="#/gouts" class="note" style="text-decoration:none">‹ Réglages</a><h1 style="margin-top:6px">${e(titre)}</h1>${sous ? `<p class="sous-titre">${e(sous)}</p>` : ""}</div>`;
 }
 
 // --------------------------------------------------------------- exclusions
