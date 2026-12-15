@@ -20,7 +20,7 @@ Heures de Paris en hiver. Chaque tâche garde le fichier précédent en cas d'é
 
 ## Profil de chacun
 
-Séries suivies, titres masqués (« Pas pour moi », « Déjà vus », « À revoir »), exclusions et choix d'affichage restent dans le stockage local du navigateur de chaque téléphone. Rien de personnel n'est envoyé ni écrit dans le dépôt. L'appli demande au navigateur un stockage persistant (`navigator.storage.persist`), qu'il n'efface pas de lui-même quand l'espace manque. Effacer soi-même les données du navigateur, ou désinstaller l'appli, efface quand même le profil : Réglages propose « Exporter mon profil » (fichier JSON dans les Téléchargements) et « Importer ».
+Séries suivies, titres masqués (« Pas pour moi », « Déjà vus », « À voir », « À revoir »), exclusions et choix d'affichage restent dans le stockage local du navigateur de chaque téléphone. Rien de personnel n'est envoyé ni écrit dans le dépôt. L'appli demande au navigateur un stockage persistant (`navigator.storage.persist`), qu'il n'efface pas de lui-même quand l'espace manque. Effacer soi-même les données du navigateur, ou désinstaller l'appli, efface quand même le profil : Réglages propose « Exporter mon profil » (fichier JSON dans les Téléchargements) et « Importer ».
 
 Le dépôt ne contient que des données publiques : programmes, catalogue des plateformes et état de toutes les séries connues. `config/zapette.json` liste les plateformes couvertes par le catalogue.
 

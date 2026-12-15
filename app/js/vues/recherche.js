@@ -1,5 +1,5 @@
 // Onglet « Recherche » : plateformes de streaming, avec les exclusions.
-import { basculerMasque, basculerSuivi, donnees, listeDe, local, masques, preferences, sauverLocal, suivie } from "../etat.js";
+import { LISTES_A_REGARDER, NOMS_LISTES, basculerMasque, basculerSuivi, donnees, listeDe, local, masques, preferences, sauverLocal, suivie } from "../etat.js";
 import {
   cleItem, dateFr, filtrerCatalogue, GENRES, heureParis, jourParis, libelleEtat, NOMS_GENRES, ORIGINES, PAYS_COURTS, raisonExclusion,
 } from "../logique.js";
@@ -18,7 +18,7 @@ function criteres(catalogue) {
     origines: new Set(c.origines || ORIGINES.map((o) => o.cle)),
     type: c.type || "tous",
     tri: c.tri || "populaire",
-    revoir: Boolean(c.revoir),
+    revoir: c.revoir === true ? "a_revoir" : c.revoir || false,
   };
 }
 
@@ -37,16 +37,16 @@ export function ligneInfos(item) {
   return [item.type === "movie" ? "Film" : "Série", genre, pays, item.annee].filter(Boolean).join(" · ");
 }
 
-// Boutons des trois listes : « Pas pour moi », « Déjà vu », « À revoir ».
+// Boutons des listes : « Pas pour moi », « Déjà vu », « À voir », « À revoir ».
 function boutonsListes(item, icones = true) {
   const l = listeDe(item);
   const b = (cle, nom, ic) => `<button class="bouton" data-a="${cle}" aria-pressed="${l === cle}"${l === cle ? ' style="border-color:var(--accent);color:var(--accent)"' : ""}>${icones ? `${icone(ic, 16)} ` : ""}${nom}</button>`;
-  return b("pas_pour_nous", "Pas pour moi", "non") + b("deja_vus", "Déjà vu", "oeil") + b("a_revoir", "À revoir", "plus");
+  return b("pas_pour_nous", "Pas pour moi", "non") + b("deja_vus", "Déjà vu", "oeil") + b("a_voir", "À voir", "plus") + b("a_revoir", "À revoir", "plus");
 }
 
 function messageListe(liste, ajoute, item) {
   if (!ajoute) return `« ${item.titre} » remis dans les résultats.`;
-  return { pas_pour_nous: `« ${item.titre} » ne sera plus proposé.`, deja_vus: `« ${item.titre} » classé dans Déjà vus.`, a_revoir: `« ${item.titre} » ajouté à la liste À revoir.` }[liste];
+  return { pas_pour_nous: `« ${item.titre} » ne sera plus proposé.`, deja_vus: `« ${item.titre} » classé dans Déjà vus.`, a_voir: `« ${item.titre} » ajouté à la liste À voir.`, a_revoir: `« ${item.titre} » ajouté à la liste À revoir.` }[liste];
 }
 
 export function ficheTitre(item, catalogue, apres = () => {}) {
@@ -104,7 +104,7 @@ export async function recherche(page) {
       <button class="pastille" data-type="tous">Tout</button>
       <button class="pastille" data-type="movie">Films</button>
       <button class="pastille" data-type="tv">Séries</button>
-      <button class="pastille" data-revoir>À revoir</button>
+      ${LISTES_A_REGARDER.map((l) => `<button class="pastille" data-revoir="${l}">${NOMS_LISTES[l]}</button>`).join("")}
       <select data-tri aria-label="Trier par" style="min-height:38px;border-radius:999px"><option value="populaire">Populaires</option><option value="note">Mieux notés</option><option value="recent">Plus récents</option></select>
     </div>
     <p class="note rappel"></p>
@@ -164,7 +164,7 @@ export async function recherche(page) {
 
   function dessinerResultats() {
     for (const b of page.querySelectorAll("[data-type]")) b.setAttribute("aria-pressed", String(b.dataset.type === c.type));
-    page.querySelector("[data-revoir]").setAttribute("aria-pressed", String(c.revoir));
+    for (const b of page.querySelectorAll("[data-revoir]")) b.setAttribute("aria-pressed", String(b.dataset.revoir === c.revoir));
     const r = preferences().reglages;
     const exclus = [r.exclure_animation !== false && "animation", r.exclure_jeunesse !== false && "jeunesse", r.exclure_ados !== false && "ados", r.exclure_asiatiques !== false && "séries asiatiques"].filter(Boolean);
     page.querySelector(".rappel").innerHTML = `${exclus.length ? `Exclus d'office : ${e(exclus.join(", "))} (voir Réglages).` : ""} TNT et replay : <a href="#/guide">Guide, puis Rechercher</a>.${c.texte ? " La recherche par titre ignore les genres." : ""}`;
@@ -208,9 +208,9 @@ export async function recherche(page) {
       if (b) {
         const ajoute = basculerMasque(b.dataset.a, item);
         toast(messageListe(b.dataset.a, ajoute, item));
-        // La carte quitte la liste affichée : ajoutée à une liste hors filtre « À revoir »,
-        // ou sortie d'« À revoir » quand on regarde ce filtre.
-        if (c.revoir ? listeDe(item) !== "a_revoir" : ajoute) el.remove();
+        // La carte quitte la liste affichée : ajoutée à une liste hors pastille,
+        // ou sortie de la liste de la pastille active.
+        if (c.revoir ? listeDe(item) !== c.revoir : ajoute) el.remove();
         else el.querySelector(".actions").innerHTML = boutonsListes(item, false);
         return;
       }
@@ -221,7 +221,9 @@ export async function recherche(page) {
 
   for (const b of page.querySelectorAll("[data-type]")) b.addEventListener("click", () => { c.type = b.dataset.type; sauverCriteres(c); limite = PAR_PAGE; dessinerResultats(); });
   page.querySelector("[data-tri]").addEventListener("change", (ev) => { c.tri = ev.target.value; sauverCriteres(c); dessinerResultats(); });
-  page.querySelector("[data-revoir]").addEventListener("click", () => { c.revoir = !c.revoir; sauverCriteres(c); dessinerResultats(); });
+  for (const b of page.querySelectorAll("[data-revoir]")) {
+    b.addEventListener("click", () => { c.revoir = c.revoir === b.dataset.revoir ? false : b.dataset.revoir; sauverCriteres(c); dessinerResultats(); });
+  }
   let minuterie;
   page.querySelector("input[type=search]").addEventListener("input", (ev) => {
     clearTimeout(minuterie);

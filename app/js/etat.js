@@ -47,10 +47,11 @@ export function sauverLocal() { ecrire(CLE_LOCAL, local); }
 const profil = lire(CLE_PROFIL, {});
 profil.series_suivies ??= [];
 // Trois listes exclusives : « Pas pour moi » (clé historique pas_pour_nous),
-// « Déjà vus » (masqués) et « À revoir » (gardés et repérés).
+// « Déjà vus », « À voir » et « À revoir » : toutes retirent le titre des résultats.
 profil.masques ??= {};
 profil.masques.pas_pour_nous ??= [];
 profil.masques.deja_vus ??= [];
+profil.masques.a_voir ??= [];
 profil.masques.a_revoir ??= [];
 profil.reglages ??= {};
 // États des séries déjà vus par l'utilisateur, pour signaler les nouveautés.
@@ -70,12 +71,15 @@ export function masques() {
   return {
     pas_pour_nous: new Set(profil.masques.pas_pour_nous.map((x) => x.cle)),
     deja_vus: new Set(profil.masques.deja_vus.map((x) => x.cle)),
+    a_voir: new Set(profil.masques.a_voir.map((x) => x.cle)),
     a_revoir: new Set(profil.masques.a_revoir.map((x) => x.cle)),
   };
 }
 
-export const LISTES = ["pas_pour_nous", "deja_vus", "a_revoir"];
-export const NOMS_LISTES = { pas_pour_nous: "Pas pour moi", deja_vus: "Déjà vus", a_revoir: "À revoir" };
+export const LISTES = ["pas_pour_nous", "deja_vus", "a_voir", "a_revoir"];
+export const NOMS_LISTES = { pas_pour_nous: "Pas pour moi", deja_vus: "Déjà vus", a_voir: "À voir", a_revoir: "À revoir" };
+/** Listes qu'on peut afficher dans la Recherche avec une pastille. */
+export const LISTES_A_REGARDER = ["a_voir", "a_revoir"];
 
 /** Liste où se trouve le titre, ou null. */
 export function listeDe(item) {
