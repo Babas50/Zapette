@@ -12,7 +12,7 @@ const ONGLETS = [
   { route: "recherche", nom: "Recherche", icone: "loupe" },
   { route: "actus", nom: "Actus", icone: "journal" },
   { route: "series", nom: "Séries", icone: "cloche" },
-  { route: "gouts", nom: "Nos goûts", icone: "reglages" },
+  { route: "gouts", nom: "Réglages", icone: "reglages" },
 ];
 
 const VUES = {

@@ -60,8 +60,8 @@ test("filtrage du catalogue", () => {
   assert.deepEqual(L.filtrerCatalogue(items, criteres(), {}, masques).map((x) => x.id), []);
   // « À revoir » : seulement cette liste, sans filtre de genre ni exclusion.
   assert.deepEqual(L.filtrerCatalogue(items, criteres({ revoir: true }), L.REGLAGES_DEFAUT, masques).map((x) => x.id), [2]);
-  // Hors filtre, un titre « À revoir » reste proposé normalement.
-  assert.deepEqual(L.filtrerCatalogue(items, criteres({ genres: new Set(["comedie"]) }), {}, masques).map((x) => x.id), [2]);
+  // Hors filtre, un titre « À revoir » disparaît des résultats comme les autres listes.
+  assert.deepEqual(L.filtrerCatalogue(items, criteres({ genres: new Set(["comedie"]) }), {}, masques).map((x) => x.id), []);
   // La recherche par titre ignore les genres cochés.
   assert.deepEqual(L.filtrerCatalogue(items, criteres({ texte: "t" }), {}, sansMasque).map((x) => x.id), [2, 4, 1]);
 });

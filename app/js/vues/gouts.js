@@ -1,4 +1,4 @@
-// Onglet « Nos goûts » : exclusions (plateformes seulement), titres masqués,
+// Onglet « Réglages » : exclusions (plateformes seulement), titres masqués,
 // à propos. Tout reste sur ce téléphone : chacun a son profil.
 import { exporterProfil, importerProfil, modifier, NOMS_LISTES, preferences, protegerStockage, stockageProtege } from "../etat.js";
 import { GENRES_EXCLUS_POSSIBLES, NOMS_GENRES, REGLAGES_DEFAUT } from "../logique.js";
@@ -14,7 +14,7 @@ export function gouts(page) {
   const reg = r();
   const m = preferences().masques;
   page.innerHTML = `
-    <div><h1>Nos goûts</h1><p class="sous-titre">Votre profil, gardé sur ce téléphone</p></div>
+    <div><h1>Réglages</h1><p class="sous-titre">Votre profil, gardé sur ce téléphone</p></div>
     <h2>Plateformes : toujours masqué</h2>
     <div class="groupe">
       ${ligne("exclure_animation", "Animation et dessins animés", "", reg.exclure_animation)}
@@ -95,7 +95,7 @@ function ligne(id, titre, detail, coche) {
 }
 
 function retour(titre, sous) {
-  return `<div><a href="#/gouts" class="note" style="text-decoration:none">‹ Nos goûts</a><h1 style="margin-top:6px">${e(titre)}</h1>${sous ? `<p class="sous-titre">${e(sous)}</p>` : ""}</div>`;
+  return `<div><a href="#/gouts" class="note" style="text-decoration:none">‹ Réglages</a><h1 style="margin-top:6px">${e(titre)}</h1>${sous ? `<p class="sous-titre">${e(sous)}</p>` : ""}</div>`;
 }
 
 // --------------------------------------------------------------- exclusions
@@ -113,7 +113,7 @@ export function exclusions(page) {
     <select data-r="duree_max"><option value="0">Pas de maximum</option><option value="105">1 h 45</option><option value="120">2 h</option><option value="150">2 h 30</option><option value="180">3 h</option></select>
     <h2>Vos listes</h2>
     <div class="groupe">
-      ${[["pas_pour_nous", "jamais proposés"], ["deja_vus", "masqués des résultats"], ["a_revoir", "gardés, filtre « À revoir » dans Recherche"]].map(([l, aide]) =>
+      ${[["pas_pour_nous", "jamais proposés"], ["deja_vus", "masqués des résultats"], ["a_revoir", "masqués, filtre « À revoir » dans Recherche"]].map(([l, aide]) =>
         `<div class="reglage"><button class="corps" data-liste="${l}" style="all:unset;flex:1;cursor:pointer"><span class="titre">${NOMS_LISTES[l]}</span><small style="display:block;color:var(--doux);font-size:12px">${m[l].length} titre${m[l].length > 1 ? "s" : ""} : ${aide}</small></button>${icone("droite", 18)}</div>`).join("")}
     </div>
     <p class="note">Le catalogue ne contient que des titres en abonnement : la location et l'achat sont toujours écartés.</p>`;
