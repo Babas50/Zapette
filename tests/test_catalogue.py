@@ -109,7 +109,25 @@ RSS = b"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>
 </channel></rss>"""
 
 
+class FauxSorties:
+    def get(self, chemin, **params):
+        if chemin == "/genre/movie/list":
+            return {"genres": [{"id": 28, "name": "Action"}]}
+        if params["page"] > 1:
+            return {"results": [], "total_pages": 1}
+        # TMDB renvoie par popularité décroissante : le plus attendu sort le dernier.
+        return {"total_pages": 1, "results": [
+            {"id": 1, "title": "Top", "release_date": "2027-01-20", "genre_ids": [28]},
+            {"id": 2, "title": "Moyen", "release_date": "2027-01-06"},
+        ]}
+
+
 class Actus(unittest.TestCase):
+    def test_sorties_rang_de_popularite(self):
+        _, bientot = actus.sorties(FauxSorties(), actus.dt.date(2026, 12, 15))
+        self.assertEqual([(f["titre"], f["rang"]) for f in bientot], [("Moyen", 2), ("Top", 1)])
+        self.assertEqual(bientot[1]["genres"], ["Action"])
+
     def test_lecture_flux(self):
         a = actus.lire_flux(RSS, {"source": "AlloCiné", "url": "u", "rubrique": None})
         self.assertEqual([x["rubrique"] for x in a], ["cinema", "series", "tv"])

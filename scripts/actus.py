@@ -176,7 +176,11 @@ def sorties(client: tmdb_api.Client, aujourdhui: dt.date) -> tuple[list[dict], l
 
     en_salles = [film(f, genres) for f in chercher(mercredi, mercredi + dt.timedelta(days=6), "popularity.desc", 2)]
     bientot = chercher(mercredi + dt.timedelta(days=7), aujourdhui + dt.timedelta(days=56), "popularity.desc", 3)
-    prochainement = sorted((film(f, genres) for f in bientot), key=lambda f: f.get("date") or "")
+    # TMDB les renvoie du plus attendu au moins attendu : « rang » garde cet
+    # ordre (1 = le plus populaire) pour que l'appli montre d'abord le top.
+    prochainement = sorted(
+        ({**film(f, genres), "rang": i} for i, f in enumerate(bientot, 1)), key=lambda f: f.get("date") or ""
+    )
     return en_salles, prochainement
 
 

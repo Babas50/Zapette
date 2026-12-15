@@ -1,7 +1,11 @@
 // Onglet « Actus » : sorties en salles en France et articles (titre et lien vers le site d'origine).
-import { donnees, local, sauverLocal } from "../etat.js";
-import { dateFr, heureParis, ilYa, jourParis } from "../logique.js";
+import { donnees, local, preferences, sauverLocal } from "../etat.js";
+import { REGLAGES_DEFAUT, dateFr, heureParis, ilYa, jourParis } from "../logique.js";
 import { chargement, e, erreurDonnees, feuille, html, icone, image, pied } from "../ui.js";
+
+const MAX_SALLES = 8;
+const MAX_ARTICLES = 10;
+let articlesOuvert = false; // « Voir plus » des articles, pour cette visite seulement
 
 const RUBRIQUES = [
   { cle: "tout", nom: "Tout" },
@@ -9,6 +13,14 @@ const RUBRIQUES = [
   { cle: "tv", nom: "TV" },
   { cle: "series", nom: "Séries" },
 ];
+
+// Les sorties en salles suivent les mêmes exclusions que la recherche
+// (genres TMDB en toutes lettres ici).
+function exclu(f) {
+  const r = { ...REGLAGES_DEFAUT, ...preferences().reglages };
+  const g = new Set(f.genres || []);
+  return (r.exclure_animation && g.has("Animation")) || (r.exclure_jeunesse && g.has("Familial"));
+}
 
 function ficheFilm(f) {
   const annee = new Date().getFullYear();
@@ -29,11 +41,13 @@ export async function actus(page) {
   const rubrique = local.rubrique || "tout";
   const maintenant = new Date();
   const annee = maintenant.getFullYear();
+  d.en_salles = d.en_salles.filter((f) => !exclu(f));
+  d.prochainement = d.prochainement.filter((f) => !exclu(f));
 
   page.innerHTML = `
     <div><h1>Actus</h1><p class="sous-titre">Cinéma et télévision</p></div>
-    <section class="salles"><h2>En salles en France cette semaine</h2><div class="bande"></div></section>
-    <section class="bientot"><h2>Prochainement en France</h2><div class="liste"></div></section>
+    <section class="salles"><h2>En salles cette semaine</h2><p class="note" style="margin:-4px 0 8px">Les plus populaires sur TMDB en premier</p><div class="bande"></div></section>
+    <section class="bientot"><h2>Prochainement en France</h2><p class="note" style="margin:-4px 0 8px">Les 5 plus attendus sur TMDB, par date</p><div class="liste"></div></section>
     <section><h2>Dernières actus</h2>
       <div class="pastilles" role="group" aria-label="Rubrique" style="margin-top:8px;margin-bottom:10px"></div>
       <div class="liste articles"></div></section>
@@ -41,19 +55,31 @@ export async function actus(page) {
 
   const bande = page.querySelector(".bande");
   if (!d.en_salles.length) page.querySelector(".salles").remove();
-  for (const f of d.en_salles) {
-    const b = html(`<button class="vignette">${f.affiche ? `<img src="${e(f.affiche)}" alt="" loading="lazy">` : '<div class="sans-image"></div>'}
-      <div class="titre">${e(f.titre)}</div><div class="meta">${e((f.genres || [])[0] || "")}</div></button>`);
-    b.addEventListener("click", () => ficheFilm(f));
-    bande.append(b);
-  }
+  let sallesOuvert = false;
+  const dessinerSalles = () => {
+    bande.innerHTML = "";
+    for (const f of sallesOuvert ? d.en_salles : d.en_salles.slice(0, MAX_SALLES)) {
+      const b = html(`<button class="vignette">${f.affiche ? `<img src="${e(f.affiche)}" alt="" loading="lazy">` : '<div class="sans-image"></div>'}
+        <div class="titre">${e(f.titre)}</div><div class="meta">${e((f.genres || [])[0] || "")}</div></button>`);
+      b.addEventListener("click", () => ficheFilm(f));
+      bande.append(b);
+    }
+    if (d.en_salles.length > MAX_SALLES && !sallesOuvert) {
+      const plus = html(`<button class="vignette plus"><div class="sans-image" style="display:flex;align-items:center;justify-content:center;font-weight:700">+${d.en_salles.length - MAX_SALLES}</div><div class="titre">Voir tous les films</div></button>`);
+      plus.addEventListener("click", () => { sallesOuvert = true; dessinerSalles(); });
+      bande.append(plus);
+    }
+  };
+  dessinerSalles();
 
   const bientot = page.querySelector(".bientot .liste");
   if (!d.prochainement.length) page.querySelector(".bientot").remove();
   let ouvert = false;
   const dessinerBientot = () => {
     bientot.innerHTML = "";
-    const liste = ouvert ? d.prochainement : d.prochainement.slice(0, 5);
+    // Fermé : les 5 sorties les plus attendues (popularité TMDB), par date.
+    const top = [...d.prochainement].sort((x, y) => (x.rang ?? 1e9) - (y.rang ?? 1e9)).slice(0, 5);
+    const liste = ouvert ? d.prochainement : d.prochainement.filter((f) => top.includes(f));
     for (const f of liste) {
       const [j, m] = dateFr(f.date, annee).split(" ");
       const b = html(`<button class="carte"><div class="date-bloc">${e(j)}<small>${e(m)}</small></div>
@@ -72,16 +98,22 @@ export async function actus(page) {
   const pastilles = page.querySelector(".pastilles");
   for (const r of RUBRIQUES) {
     const b = html(`<button class="pastille" aria-pressed="${r.cle === rubrique}">${e(r.nom)}</button>`);
-    b.addEventListener("click", () => { local.rubrique = r.cle; sauverLocal(); actus(page); });
+    b.addEventListener("click", () => { local.rubrique = r.cle; articlesOuvert = false; sauverLocal(); actus(page); });
     pastilles.append(b);
   }
   const zone = page.querySelector(".articles");
   const articles = d.articles.filter((a) => rubrique === "tout" || (a.rubriques || [a.rubrique]).includes(rubrique));
   if (!articles.length) zone.innerHTML = `<div class="vide">Aucun article dans cette rubrique.</div>`;
-  for (const a of articles) {
+  const visibles = articlesOuvert ? articles : articles.slice(0, MAX_ARTICLES);
+  for (const a of visibles) {
     if (!/^https:\/\//.test(a.lien || "")) continue;
     zone.append(html(`<a class="carte" href="${e(a.lien)}" target="_blank" rel="noopener" aria-label="${e(a.titre)}, lire sur ${e(a.source)}"><div class="corps">
       <div class="meta" style="margin:0 0 3px;color:var(--menthe)">${e(a.source)} · ${e(ilYa(a.date, maintenant))}</div>
       <div class="titre">${e(a.titre)}</div></div>${icone("externe", 18)}</a>`));
+  }
+  if (articles.length > MAX_ARTICLES) {
+    const plus = html(`<button class="bouton large">${articlesOuvert ? "Réduire" : `Voir les ${articles.length} articles`}</button>`);
+    plus.addEventListener("click", () => { articlesOuvert = !articlesOuvert; actus(page); });
+    zone.append(plus);
   }
 }
