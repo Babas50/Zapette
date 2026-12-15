@@ -1,6 +1,6 @@
 // Onglet « Nos goûts » : exclusions (plateformes seulement), titres masqués,
 // à propos. Tout reste sur ce téléphone : chacun a son profil.
-import { exporterProfil, importerProfil, modifier, preferences, protegerStockage, stockageProtege } from "../etat.js";
+import { exporterProfil, importerProfil, modifier, NOMS_LISTES, preferences, protegerStockage, stockageProtege } from "../etat.js";
 import { GENRES_EXCLUS_POSSIBLES, NOMS_GENRES, REGLAGES_DEFAUT } from "../logique.js";
 import { e, feuille, html, icone, interrupteur, toast } from "../ui.js";
 
@@ -21,7 +21,7 @@ export function gouts(page) {
       ${ligne("exclure_jeunesse", "Contenus jeunesse et familiaux", "", reg.exclure_jeunesse)}
       ${ligne("exclure_ados", "Séries et films pour ados", "Repérés par les mots-clés TMDB : imparfait", reg.exclure_ados)}
       ${ligne("exclure_asiatiques", "Séries et films asiatiques", "D'après la langue d'origine", reg.exclure_asiatiques)}
-      <div class="reglage"><a class="corps" href="#/gouts/exclusions"><span class="titre">Exclusions avancées</span><small>Genres, note, durée, titres masqués (${m.pas_pour_nous.length + m.deja_vus.length})</small></a>${icone("droite", 18)}</div>
+      <div class="reglage"><a class="corps" href="#/gouts/exclusions"><span class="titre">Exclusions avancées</span><small>Genres, note, durée, vos listes (${m.pas_pour_nous.length + m.deja_vus.length + m.a_revoir.length})</small></a>${icone("droite", 18)}</div>
     </div>
     <p class="note">Ces réglages ne concernent que la recherche sur les plateformes. Le guide TV n'a aucune exclusion.</p>
 
@@ -79,7 +79,7 @@ async function sauvegarde(page) {
       const texte = await fichier.text();
       if (!confirm("Remplacer le profil de ce téléphone par celui du fichier ?")) return;
       const p = importerProfil(texte);
-      const nS = p.series_suivies.length, nM = p.masques.pas_pour_nous.length + p.masques.deja_vus.length;
+      const nS = p.series_suivies.length, nM = p.masques.pas_pour_nous.length + p.masques.deja_vus.length + p.masques.a_revoir.length;
       toast(`Profil importé : ${nS} série${nS > 1 ? "s" : ""}, ${nM} titre${nM > 1 ? "s" : ""} masqué${nM > 1 ? "s" : ""}.`);
       gouts(page);
     } catch (err) {
@@ -111,10 +111,10 @@ export function exclusions(page) {
     <select data-r="note_min"><option value="0">Pas de minimum</option><option value="5">5 / 10</option><option value="6">6 / 10</option><option value="6.5">6,5 / 10</option><option value="7">7 / 10</option></select>
     <h2>Durée maximum des films</h2>
     <select data-r="duree_max"><option value="0">Pas de maximum</option><option value="105">1 h 45</option><option value="120">2 h</option><option value="150">2 h 30</option><option value="180">3 h</option></select>
-    <h2>Titres masqués</h2>
+    <h2>Vos listes</h2>
     <div class="groupe">
-      <div class="reglage"><button class="corps" data-liste="pas_pour_nous" style="all:unset;flex:1;cursor:pointer"><span class="titre">Pas pour nous</span><small style="display:block;color:var(--doux);font-size:12px">${m.pas_pour_nous.length} titre${m.pas_pour_nous.length > 1 ? "s" : ""} : jamais proposés</small></button>${icone("droite", 18)}</div>
-      <div class="reglage"><button class="corps" data-liste="deja_vus" style="all:unset;flex:1;cursor:pointer"><span class="titre">Déjà vus, à revoir</span><small style="display:block;color:var(--doux);font-size:12px">${m.deja_vus.length} titre${m.deja_vus.length > 1 ? "s" : ""} : masqués, retrouvables avec le filtre Revoir</small></button>${icone("droite", 18)}</div>
+      ${[["pas_pour_nous", "jamais proposés"], ["deja_vus", "masqués des résultats"], ["a_revoir", "gardés, filtre « À revoir » dans Recherche"]].map(([l, aide]) =>
+        `<div class="reglage"><button class="corps" data-liste="${l}" style="all:unset;flex:1;cursor:pointer"><span class="titre">${NOMS_LISTES[l]}</span><small style="display:block;color:var(--doux);font-size:12px">${m[l].length} titre${m[l].length > 1 ? "s" : ""} : ${aide}</small></button>${icone("droite", 18)}</div>`).join("")}
     </div>
     <p class="note">Le catalogue ne contient que des titres en abonnement : la location et l'achat sont toujours écartés.</p>`;
 
@@ -152,17 +152,16 @@ export function exclusions(page) {
 }
 
 function listeMasques(nom, apres) {
-  const titres = { pas_pour_nous: "Pas pour nous", deja_vus: "Déjà vus" };
   const contenu = html(`<div class="liste"></div>`);
   const dessiner = () => {
     const l = preferences().masques[nom];
     contenu.innerHTML = l.length ? "" : `<div class="vide">Aucun titre.</div>`;
     for (const x of l) {
       const [type, id] = x.cle.split(":");
-      const ligneEl = html(`<div class="carte"><a class="corps" href="https://www.themoviedb.org/${type}/${id}" target="_blank" rel="noopener" style="text-decoration:none"><div class="titre">${e(x.titre)}</div><div class="meta">${type === "movie" ? "Film" : "Série"}</div></a><button class="bouton">Remettre</button></div>`);
+      const ligneEl = html(`<div class="carte"><a class="corps" href="https://www.themoviedb.org/${type}/${id}" target="_blank" rel="noopener" style="text-decoration:none"><div class="titre">${e(x.titre)}</div><div class="meta">${type === "movie" ? "Film" : "Série"}</div></a><button class="bouton">${nom === "a_revoir" ? "Retirer" : "Remettre"}</button></div>`);
       ligneEl.querySelector("button").addEventListener("click", () => {
         modifier((p) => { p.masques[nom] = p.masques[nom].filter((y) => y.cle !== x.cle); });
-        toast(`« ${x.titre} » remis dans les résultats.`);
+        toast(nom === "a_revoir" ? `« ${x.titre} » retiré d'À revoir.` : `« ${x.titre} » remis dans les résultats.`);
         dessiner();
         apres();
       });
@@ -170,7 +169,7 @@ function listeMasques(nom, apres) {
     }
   };
   dessiner();
-  feuille(titres[nom], contenu);
+  feuille(NOMS_LISTES[nom], contenu);
 }
 
 // ---------------------------------------------------------------- à propos

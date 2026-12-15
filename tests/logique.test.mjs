@@ -39,7 +39,7 @@ test("soirée, en cours, recherche TNT sans exclusion", () => {
 
 const item = (x) => ({ type: "movie", id: 1, titre: "T", genres: [28], plateformes: [8], pays: ["US"], langue: "en", note: 7, votes: 10, duree: 120, ...x });
 const criteres = (x = {}) => ({ texte: "", plateformes: new Set([8]), genres: new Set(["action"]), origines: new Set(L.ORIGINES.map((o) => o.cle)), type: "tous", tri: "populaire", revoir: false, ...x });
-const sansMasque = { pas_pour_nous: new Set(), deja_vus: new Set() };
+const sansMasque = { pas_pour_nous: new Set(), deja_vus: new Set(), a_revoir: new Set() };
 
 test("exclusions des plateformes", () => {
   const r = L.REGLAGES_DEFAUT;
@@ -56,9 +56,12 @@ test("filtrage du catalogue", () => {
   assert.deepEqual(L.filtrerCatalogue(items, criteres(), {}, sansMasque).map((x) => x.id), [4, 1]);
   assert.deepEqual(L.filtrerCatalogue(items, criteres({ origines: new Set(["FR"]) }), {}, sansMasque).map((x) => x.id), [4]);
   assert.deepEqual(L.filtrerCatalogue(items, criteres({ plateformes: new Set() }), {}, sansMasque), []);
-  const masques = { pas_pour_nous: new Set(["movie:4"]), deja_vus: new Set(["movie:1"]) };
+  const masques = { pas_pour_nous: new Set(["movie:4"]), deja_vus: new Set(["movie:1"]), a_revoir: new Set(["movie:2"]) };
   assert.deepEqual(L.filtrerCatalogue(items, criteres(), {}, masques).map((x) => x.id), []);
-  assert.deepEqual(L.filtrerCatalogue(items, criteres({ revoir: true }), {}, masques).map((x) => x.id), [1]);
+  // « À revoir » : seulement cette liste, sans filtre de genre ni exclusion.
+  assert.deepEqual(L.filtrerCatalogue(items, criteres({ revoir: true }), L.REGLAGES_DEFAUT, masques).map((x) => x.id), [2]);
+  // Hors filtre, un titre « À revoir » reste proposé normalement.
+  assert.deepEqual(L.filtrerCatalogue(items, criteres({ genres: new Set(["comedie"]) }), {}, masques).map((x) => x.id), [2]);
   // La recherche par titre ignore les genres cochés.
   assert.deepEqual(L.filtrerCatalogue(items, criteres({ texte: "t" }), {}, sansMasque).map((x) => x.id), [2, 4, 1]);
 });

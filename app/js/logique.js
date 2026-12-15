@@ -287,7 +287,8 @@ export function raisonExclusion(item, reglages) {
 /**
  * Filtre et trie le catalogue.
  * criteres : { texte, plateformes:Set, genres:Set de clés, origines:Set, type:'tous'|'movie'|'tv', tri, revoir }
- * masques : { pas_pour_nous:Set de clés, deja_vus:Set de clés }
+ * masques : { pas_pour_nous:Set de clés, deja_vus:Set de clés, a_revoir:Set de clés }
+ * revoir : seulement les titres « À revoir », sans genres ni exclusions (choisis à la main).
  */
 export function filtrerCatalogue(items, criteres, reglages, masques) {
   const cible = normaliser(criteres.texte);
@@ -295,9 +296,13 @@ export function filtrerCatalogue(items, criteres, reglages, masques) {
   const resultat = [];
   for (const item of items) {
     const cle = cleItem(item);
-    if (masques.pas_pour_nous.has(cle)) continue;
-    const vu = masques.deja_vus.has(cle);
-    if (criteres.revoir ? !vu : vu) continue;
+    if (masques.pas_pour_nous.has(cle) || masques.deja_vus.has(cle)) continue;
+    if (criteres.revoir) {
+      if (!masques.a_revoir?.has(cle)) continue;
+      if (criteres.type !== "tous" && item.type !== criteres.type) continue;
+      resultat.push(item);
+      continue;
+    }
     if (criteres.type !== "tous" && item.type !== criteres.type) continue;
     if (!(item.plateformes || []).some((p) => criteres.plateformes.has(p))) continue;
     if (cible) {

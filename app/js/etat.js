@@ -46,7 +46,12 @@ export function sauverLocal() { ecrire(CLE_LOCAL, local); }
 
 const profil = lire(CLE_PROFIL, {});
 profil.series_suivies ??= [];
-profil.masques ??= { pas_pour_nous: [], deja_vus: [] };
+// Trois listes exclusives : « Pas pour moi » (clé historique pas_pour_nous),
+// « Déjà vus » (masqués) et « À revoir » (gardés et repérés).
+profil.masques ??= {};
+profil.masques.pas_pour_nous ??= [];
+profil.masques.deja_vus ??= [];
+profil.masques.a_revoir ??= [];
 profil.reglages ??= {};
 // États des séries déjà vus par l'utilisateur, pour signaler les nouveautés.
 profil.etats_vus ??= {};
@@ -65,7 +70,17 @@ export function masques() {
   return {
     pas_pour_nous: new Set(profil.masques.pas_pour_nous.map((x) => x.cle)),
     deja_vus: new Set(profil.masques.deja_vus.map((x) => x.cle)),
+    a_revoir: new Set(profil.masques.a_revoir.map((x) => x.cle)),
   };
+}
+
+export const LISTES = ["pas_pour_nous", "deja_vus", "a_revoir"];
+export const NOMS_LISTES = { pas_pour_nous: "Pas pour moi", deja_vus: "Déjà vus", a_revoir: "À revoir" };
+
+/** Liste où se trouve le titre, ou null. */
+export function listeDe(item) {
+  const cle = `${item.type}:${item.id}`;
+  return LISTES.find((l) => profil.masques[l].some((x) => x.cle === cle)) || null;
 }
 
 export function basculerMasque(liste, item) {
@@ -76,10 +91,8 @@ export function basculerMasque(liste, item) {
     const i = l.findIndex((x) => x.cle === cle);
     if (i >= 0) l.splice(i, 1);
     else { l.unshift({ cle, titre: item.titre }); ajoute = true; }
-    // Un titre ne peut pas être dans les deux listes.
-    const autre = p.masques[liste === "deja_vus" ? "pas_pour_nous" : "deja_vus"];
-    const j = autre.findIndex((x) => x.cle === cle);
-    if (ajoute && j >= 0) autre.splice(j, 1);
+    // Un titre n'est que dans une liste à la fois.
+    if (ajoute) for (const autre of LISTES) if (autre !== liste) p.masques[autre] = p.masques[autre].filter((x) => x.cle !== cle);
   });
   return ajoute;
 }
@@ -157,10 +170,8 @@ export function importerProfil(texte) {
   }
   const propre = {
     series_suivies: p.series_suivies.filter((s) => Number.isInteger(s?.id)).map((s) => ({ id: s.id, nom: String(s.nom ?? "") })),
-    masques: {
-      pas_pour_nous: (p.masques.pas_pour_nous || []).filter((x) => typeof x?.cle === "string").map((x) => ({ cle: x.cle, titre: String(x.titre ?? "") })),
-      deja_vus: (p.masques.deja_vus || []).filter((x) => typeof x?.cle === "string").map((x) => ({ cle: x.cle, titre: String(x.titre ?? "") })),
-    },
+    masques: Object.fromEntries(LISTES.map((l) => [l,
+      (Array.isArray(p.masques[l]) ? p.masques[l] : []).filter((x) => typeof x?.cle === "string").map((x) => ({ cle: x.cle, titre: String(x.titre ?? "") }))])),
     reglages: typeof p.reglages === "object" && p.reglages ? p.reglages : {},
     etats_vus: typeof p.etats_vus === "object" && p.etats_vus ? p.etats_vus : {},
   };
