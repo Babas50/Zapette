@@ -127,3 +127,44 @@ export function marquerVues(series) {
     }
   });
 }
+
+// --------------------------------------------------- sauvegarde du profil
+
+/** Demande au navigateur de ne pas effacer le stockage de lui-même. */
+export async function protegerStockage() {
+  try {
+    if (!navigator.storage?.persist) return null;
+    return (await navigator.storage.persisted()) || (await navigator.storage.persist());
+  } catch { return null; }
+}
+
+export async function stockageProtege() {
+  try { return navigator.storage?.persisted ? await navigator.storage.persisted() : null; } catch { return null; }
+}
+
+/** Contenu du fichier de sauvegarde (profil et choix d'affichage). */
+export function exporterProfil() {
+  return JSON.stringify({ application: "Zapette", version: 1, exporte_le: new Date().toISOString(), profil, affichage: local }, null, 2);
+}
+
+/** Remplace le profil par celui d'un fichier de sauvegarde. Lève une erreur si le fichier ne convient pas. */
+export function importerProfil(texte) {
+  let d;
+  try { d = JSON.parse(texte); } catch { throw new Error("ce fichier n'est pas une sauvegarde Zapette"); }
+  const p = d?.profil;
+  if (d?.application !== "Zapette" || !p || !Array.isArray(p.series_suivies) || !p.masques) {
+    throw new Error("ce fichier n'est pas une sauvegarde Zapette");
+  }
+  const propre = {
+    series_suivies: p.series_suivies.filter((s) => Number.isInteger(s?.id)).map((s) => ({ id: s.id, nom: String(s.nom ?? "") })),
+    masques: {
+      pas_pour_nous: (p.masques.pas_pour_nous || []).filter((x) => typeof x?.cle === "string").map((x) => ({ cle: x.cle, titre: String(x.titre ?? "") })),
+      deja_vus: (p.masques.deja_vus || []).filter((x) => typeof x?.cle === "string").map((x) => ({ cle: x.cle, titre: String(x.titre ?? "") })),
+    },
+    reglages: typeof p.reglages === "object" && p.reglages ? p.reglages : {},
+    etats_vus: typeof p.etats_vus === "object" && p.etats_vus ? p.etats_vus : {},
+  };
+  modifier((actuel) => Object.assign(actuel, propre));
+  if (d.affichage && typeof d.affichage === "object") { Object.assign(local, d.affichage); sauverLocal(); }
+  return propre;
+}

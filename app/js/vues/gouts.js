@@ -1,6 +1,6 @@
 // Onglet « Nos goûts » : exclusions (plateformes seulement), titres masqués,
 // à propos. Tout reste sur ce téléphone : chacun a son profil.
-import { modifier, preferences } from "../etat.js";
+import { exporterProfil, importerProfil, modifier, preferences, protegerStockage, stockageProtege } from "../etat.js";
 import { GENRES_EXCLUS_POSSIBLES, NOMS_GENRES, REGLAGES_DEFAUT } from "../logique.js";
 import { e, feuille, html, icone, interrupteur, toast } from "../ui.js";
 
@@ -32,9 +32,14 @@ export function gouts(page) {
     </div>
 
     <h2>Votre profil</h2>
-    <div class="groupe" style="padding:12px 14px">
+    <div class="groupe" style="padding:12px 14px;display:flex;flex-direction:column;gap:10px">
       <p class="note" style="font-size:14px;color:var(--texte);margin:0">Séries suivies, titres masqués et exclusions restent sur ce téléphone, rien n'est envoyé ailleurs. Chacun a son profil sur son téléphone.</p>
-      <p class="note" style="margin-top:8px">Effacer les données du navigateur, ou désinstaller l'appli, efface ce profil.</p>
+      <p class="note protection">Protection contre l'effacement automatique : vérification…</p>
+      <p class="note">Effacer vous-même les données du navigateur, ou désinstaller l'appli, efface quand même le profil. Gardez une sauvegarde : le fichier va dans vos Téléchargements, rien ne part sur internet.</p>
+      <div class="actions">
+        <button class="bouton plein" data-exporter>Exporter mon profil</button>
+        <label class="bouton" style="cursor:pointer">Importer<input type="file" accept="application/json,.json" data-importer class="sr"></label>
+      </div>
     </div>
 
     <h2>À propos</h2>
@@ -44,6 +49,45 @@ export function gouts(page) {
   for (const input of page.querySelectorAll(".interrupteur input")) {
     input.addEventListener("change", () => regler(input.id, input.checked));
   }
+  sauvegarde(page);
+}
+
+async function sauvegarde(page) {
+  const info = page.querySelector(".protection");
+  const etat = (await stockageProtege()) || (await protegerStockage());
+  info.textContent = etat === null
+    ? "Protection contre l'effacement automatique : non disponible sur ce navigateur."
+    : etat ? "Protection contre l'effacement automatique : active."
+      : "Protection contre l'effacement automatique : refusée par le navigateur pour l'instant. Installer l'appli sur l'écran d'accueil aide à l'obtenir.";
+
+  page.querySelector("[data-exporter]").addEventListener("click", () => {
+    const blob = new Blob([exporterProfil()], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `zapette-profil-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast("Profil exporté dans vos téléchargements.");
+  });
+
+  page.querySelector("[data-importer]").addEventListener("change", async (ev) => {
+    const fichier = ev.target.files?.[0];
+    if (!fichier) return;
+    try {
+      const texte = await fichier.text();
+      if (!confirm("Remplacer le profil de ce téléphone par celui du fichier ?")) return;
+      const p = importerProfil(texte);
+      const nS = p.series_suivies.length, nM = p.masques.pas_pour_nous.length + p.masques.deja_vus.length;
+      toast(`Profil importé : ${nS} série${nS > 1 ? "s" : ""}, ${nM} titre${nM > 1 ? "s" : ""} masqué${nM > 1 ? "s" : ""}.`);
+      gouts(page);
+    } catch (err) {
+      toast(`Import impossible : ${err.message}.`);
+    } finally {
+      ev.target.value = "";
+    }
+  });
 }
 
 function ligne(id, titre, detail, coche) {

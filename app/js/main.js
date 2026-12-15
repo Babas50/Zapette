@@ -1,4 +1,5 @@
 // Point d'entrée : navigation par onglets (#/cesoir, #/guide, #/recherche…).
+import { protegerStockage } from "./etat.js";
 import { icone, fermerFeuille } from "./ui.js";
 import { ceSoir, guide } from "./vues/tele.js";
 import { recherche } from "./vues/recherche.js";
@@ -56,6 +57,8 @@ async function afficher() {
 addEventListener("hashchange", afficher);
 afficher();
 pastilleNouveautes();
+// Évite que le navigateur efface le profil de lui-même quand l'espace manque.
+protegerStockage();
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
