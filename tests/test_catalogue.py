@@ -1,0 +1,202 @@
+"""Tests du catalogue, du suivi des séries et des actus. Lancer : python -m unittest discover -s tests"""
+
+import datetime as dt
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import actus  # noqa: E402
+import catalogue as cat  # noqa: E402
+
+AUJOURDHUI = dt.date(2026, 12, 15)
+
+
+def serie(statut="Returning Series", prochain=None, dernier=None, saisons=None):
+    return {"statut": statut, "_prochain": prochain, "_dernier": dernier, "_saisons": saisons or []}
+
+
+class EtatSerie(unittest.TestCase):
+    def test_annulee_et_terminee(self):
+        self.assertEqual(cat.etat_serie(serie("Canceled", dernier={"date": "2019-08-16", "saison": 2}), AUJOURDHUI)["code"], "annulee")
+        self.assertEqual(cat.etat_serie(serie("Ended"), AUJOURDHUI)["code"], "terminee")
+
+    def test_en_cours(self):
+        # Tulsa King : saison 4 en cours, finale le 18 décembre
+        e = cat.etat_serie(
+            serie(
+                prochain={"date": "2026-12-18", "saison": 4, "episode": 10},
+                dernier={"date": "2026-12-11", "saison": 4, "episode": 9},
+                saisons=[[1, "2022-11-13", 9], [4, "2026-10-01", 10]],
+            ),
+            AUJOURDHUI,
+        )
+        self.assertEqual(e["code"], "en_cours")
+        self.assertEqual((e["saison"], e["date"], e["nb_episodes"]), (4, "2026-12-18", 10))
+
+    def test_annoncee_par_prochain_episode(self):
+        # The Rookie : saison 9, épisode 1 le 6 janvier
+        e = cat.etat_serie(
+            serie(prochain={"date": "2027-01-06", "saison": 9, "episode": 1}, dernier={"date": "2026-05-01", "saison": 8, "episode": 18}),
+            AUJOURDHUI,
+        )
+        self.assertEqual((e["code"], e["saison"], e["date"]), ("annoncee", 9, "2027-01-06"))
+
+    def test_annoncee_par_liste_des_saisons(self):
+        # Fallout : « prochain épisode » vide, mais saison 3 datée
+        e = cat.etat_serie(
+            serie(dernier={"date": "2026-02-04", "saison": 2, "episode": 8}, saisons=[[1, "2024-04-10", 8], [2, "2025-12-17", 8], [3, "2027-06-21", None]]),
+            AUJOURDHUI,
+        )
+        self.assertEqual((e["code"], e["saison"], e["date"]), ("annoncee", 3, "2027-06-21"))
+
+    def test_annoncee_sans_date(self):
+        e = cat.etat_serie(serie(dernier={"date": "2026-03-01", "saison": 2}, saisons=[[2, "2026-01-01", 8], [3, None, None]]), AUJOURDHUI)
+        self.assertEqual((e["code"], e["date"]), ("annoncee", None))
+
+    def test_en_attente(self):
+        e = cat.etat_serie(serie(dernier={"date": "2026-04-15", "saison": 2}, saisons=[[1, "2025-03-04", 9], [2, "2026-03-04", 8]]), AUJOURDHUI)
+        self.assertEqual(e, {"code": "attente", "depuis": "2026-04-15"})
+
+
+class Notifications(unittest.TestCase):
+    def test_pas_de_message_a_la_premiere_apparition(self):
+        self.assertIsNone(cat.message_changement("X", None, {"code": "annoncee", "saison": 2, "date": "2027-01-01"}))
+
+    def test_saison_annoncee(self):
+        m = cat.message_changement("Fallout", {"code": "attente"}, {"code": "annoncee", "saison": 3, "date": "2027-06-21"})
+        self.assertIn("saison 3 annoncée, le 21 juin 2027", m)
+
+    def test_date_changee(self):
+        avant = {"code": "annoncee", "saison": 3, "date": None}
+        self.assertIsNotNone(cat.message_changement("F", avant, {"code": "annoncee", "saison": 3, "date": "2027-06-21"}))
+        self.assertIsNone(cat.message_changement("F", {**avant, "date": "2027-06-21"}, {"code": "annoncee", "saison": 3, "date": "2027-06-21"}))
+
+    def test_annulee(self):
+        self.assertIn("annulée", cat.message_changement("M", {"code": "attente"}, {"code": "annulee"}))
+        self.assertIsNone(cat.message_changement("M", {"code": "annulee"}, {"code": "annulee"}))
+
+
+class Reduction(unittest.TestCase):
+    def test_film(self):
+        item = cat.reduire(
+            "movie",
+            {
+                "id": 603, "title": "Matrix", "original_title": "The Matrix", "release_date": "1999-03-30",
+                "genres": [{"id": 28}, {"id": 878}], "runtime": 136, "production_countries": [{"iso_3166_1": "US"}],
+                "original_language": "en", "vote_average": 8.2, "vote_count": 25000, "poster_path": "/a.jpg",
+                "overview": "x" * 500, "keywords": {"keywords": [{"name": "Hacker"}]},
+            },
+        )
+        self.assertEqual((item["annee"], item["duree"], item["pays"], item["genres"]), (1999, 136, ["US"], [28, 878]))
+        self.assertFalse(item["ado"])
+        self.assertLessEqual(len(item["resume"]), cat.RESUME_MAX)
+        self.assertTrue(item["affiche"].endswith("/w185/a.jpg"))
+
+    def test_serie_ado(self):
+        item = cat.reduire(
+            "tv",
+            {"id": 1, "name": "Lycée", "first_air_date": "2020-01-01", "status": "Ended", "keywords": {"results": [{"name": "High School"}]}},
+        )
+        self.assertTrue(item["ado"])
+        self.assertEqual(item["statut"], "Ended")
+
+
+class Plateformes(unittest.TestCase):
+    CONNUS = [
+        {"id": 8, "nom": "Netflix", "priorite": 1, "logo": None},
+        {"id": 1796, "nom": "Netflix Standard with Ads", "priorite": 30, "logo": None},
+        {"id": 119, "nom": "Amazon Prime Video", "priorite": 2, "logo": None},
+        {"id": 337, "nom": "Disney Plus", "priorite": 3, "logo": None},
+    ]
+
+    def test_resolution(self):
+        r = cat.resoudre_plateformes(["Netflix", "Prime Video", "Disney Plus", "Inconnu"], self.CONNUS)
+        self.assertEqual([p["id"] for p in r], [8, 119, 337])
+
+
+RSS = b"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>
+<item><category>Sorties cin\xc3\xa9</category><title>Film &amp; co</title><link>https://www.allocine.fr/a1.html</link>
+<description><![CDATA[<p>Un extrait <b>court</b>.</p>]]></description><pubDate>Tue, 15 Dec 2026 19:30:00 +0100</pubDate></item>
+<item><category>S\xc3\xa9ries \xc3\xa0 la TV</category><title>S\xc3\xa9rie</title><link>https://www.allocine.fr/a2.html</link></item>
+<item><category>Audiences</category><title>TV</title><link>https://www.allocine.fr/a3.html</link></item>
+<item><title>Sans lien</title><link>javascript:alert(1)</link></item>
+</channel></rss>"""
+
+
+class Actus(unittest.TestCase):
+    def test_lecture_flux(self):
+        a = actus.lire_flux(RSS, {"source": "AlloCiné", "url": "u", "rubrique": None})
+        self.assertEqual([x["rubrique"] for x in a], ["cinema", "series", "tv"])
+        self.assertEqual(a[0]["titre"], "Film & co")
+        self.assertEqual(a[0]["extrait"], "Un extrait court .")
+        self.assertEqual(a[0]["date"], "2026-12-15T19:30+01:00")
+
+    def test_flux_en_panne_garde_la_veille(self):
+        ancien = [{"flux": actus.FLUX[0]["url"], "lien": "https://x/1", "titre": "Hier", "date": "2026-12-14T10:00+01:00"}]
+
+        def faux(url):
+            if url == actus.FLUX[0]["url"]:
+                raise OSError("panne")
+            return RSS
+
+        with mock.patch.object(actus, "telecharger", side_effect=faux):
+            liste, echecs = actus.articles(ancien)
+        self.assertEqual(echecs, [actus.FLUX[0]["url"]])
+        self.assertIn("Hier", [x["titre"] for x in liste])
+        self.assertEqual(len({x["lien"] for x in liste}), len(liste))
+
+    def test_ecriture_sans_cle(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(actus, "telecharger", return_value=RSS), mock.patch.dict("os.environ", {"TMDB_API_KEY": ""}):
+            sortie = Path(d) / "actus.json"
+            self.assertEqual(actus.main(["--sortie", str(sortie)]), 0)
+            donnees = json.loads(sortie.read_text(encoding="utf-8"))
+            self.assertEqual(len(donnees["articles"]), 3)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class FauxClient:
+    """Imite TMDB : 60 films par plateforme, une série suivie."""
+
+    requetes = 0
+    erreurs = 0
+
+    def get(self, chemin, **params):
+        self.requetes += 1
+        if chemin.startswith("/watch/providers/"):
+            return {"results": [{"provider_id": 8, "provider_name": "Netflix", "display_priorities": {"FR": 1}}]}
+        if chemin.startswith("/discover/"):
+            if chemin.endswith("tv") or params["page"] > 3:
+                return {"results": []}
+            return {"results": [{"id": params["page"] * 100 + i} for i in range(20)]}
+        genre, ident = chemin.strip("/").split("/")
+        if genre == "tv":
+            return {"id": int(ident), "name": "Fallout", "status": "Returning Series",
+                    "last_episode_to_air": {"air_date": "2026-02-04", "season_number": 2, "episode_number": 8},
+                    "seasons": [{"season_number": 3, "air_date": "2027-06-21"}]}
+        return {"id": int(ident), "title": f"Film {ident}", "vote_count": int(ident), "release_date": "2020-01-01", "runtime": 100}
+
+
+class Construction(unittest.TestCase):
+    def test_construire(self):
+        config = {"plateformes": ["Netflix"], "series_suivies": [{"id": 106379, "nom": "Fallout"}]}
+        with tempfile.TemporaryDirectory() as d:
+            dossier = Path(d)
+            (dossier / "series.json").write_text(json.dumps({"series": [{"id": 106379, "etat": {"code": "attente"}}]}))
+            maintenant = dt.datetime(2026, 12, 15, 5, 0, tzinfo=dt.timezone.utc)
+            with mock.patch.object(cat, "notifier") as notif, mock.patch.dict("os.environ", {"NTFY_TOPIC": "sujet"}):
+                bilan = cat.construire(config, dossier, FauxClient(), maintenant)
+            self.assertEqual(bilan["catalogue"], 60)
+            series = json.loads((dossier / "series.json").read_text())["series"]
+            self.assertEqual(series[0]["etat"]["code"], "annoncee")
+            self.assertNotIn("_saisons", series[0])
+            notif.assert_called_once()
+            items = json.loads((dossier / "catalogue.json").read_text())["items"]
+            self.assertEqual(items[0]["plateformes"], [8])
+            self.assertTrue((dossier / "cache-catalogue.json").exists())

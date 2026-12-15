@@ -1,0 +1,54 @@
+name: Actus
+
+# Quatre fois par jour : titres et extraits des flux RSS (AlloCiné,
+# Télérama) et sorties en salles en France (TMDB). Publie data/actus.json.
+
+on:
+  schedule:
+    # 6 h, 11 h, 16 h et 20 h à Paris en hiver.
+    - cron: "5 5,10,15,19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actus
+  cancel-in-progress: false
+
+jobs:
+  actus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Construire les actus
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python scripts/actus.py
+      - name: Enregistrer si changement
+        env:
+          BRANCHE: ${{ github.ref_name }}
+        run: |
+          # Repartir de la dernière version de la branche (une autre tâche a pu
+          # publier entre-temps), seul data/ est enregistré. 3 essais.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for essai in 1 2 3; do
+            git fetch --quiet origin "$BRANCHE"
+            git reset --quiet --mixed "origin/$BRANCHE"
+            git add data/actus.json
+            if git diff --cached --quiet; then
+              echo "Aucun changement."
+              exit 0
+            fi
+            git commit --quiet -m "Actus du $(TZ=Europe/Paris date '+%d/%m/%Y %H:%M')"
+            if git push origin "HEAD:$BRANCHE"; then
+              exit 0
+            fi
+            sleep $((essai * 15))
+          done
+          exit 1

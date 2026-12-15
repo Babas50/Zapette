@@ -1,0 +1,367 @@
+// Fonctions pures de Zapette (sans DOM), testées par tests/logique.test.mjs.
+
+export const FUSEAU = "Europe/Paris";
+
+// ------------------------------------------------------------------ texte
+
+export function normaliser(texte) {
+  return (texte || "")
+    .normalize("NFKD").replace(/[̀-ͯ]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+export function echapper(texte) {
+  return String(texte ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+// ------------------------------------------------------------ dates (Paris)
+
+const fmtJour = new Intl.DateTimeFormat("en-CA", { timeZone: FUSEAU, year: "numeric", month: "2-digit", day: "2-digit" });
+const fmtHeure = new Intl.DateTimeFormat("fr-FR", { timeZone: FUSEAU, hour: "2-digit", minute: "2-digit" });
+const fmtParties = new Intl.DateTimeFormat("en-GB", { timeZone: FUSEAU, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+
+/** 'AAAA-MM-JJ' du jour à Paris. */
+export function jourParis(date) { return fmtJour.format(date); }
+
+/** 'HH:MM' à Paris. */
+export function heureParis(date) { return fmtHeure.format(date); }
+
+/** Décalage de Paris par rapport à UTC, en minutes, à cet instant. */
+export function decalageParis(date) {
+  const p = Object.fromEntries(fmtParties.formatToParts(date).map((x) => [x.type, x.value]));
+  const commeUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute);
+  return Math.round((commeUtc - Math.floor(date.getTime() / 60000) * 60000) / 60000);
+}
+
+/** Instant correspondant à 'AAAA-MM-JJ' à HH:MM, heure de Paris. */
+export function instantParis(jour, heures = 0, minutes = 0) {
+  const [a, m, j] = jour.split("-").map(Number);
+  const naif = Date.UTC(a, m - 1, j, heures, minutes);
+  const essai = new Date(naif - decalageParis(new Date(naif)) * 60000);
+  return new Date(naif - decalageParis(essai) * 60000);
+}
+
+export function ajouterJours(jour, n) {
+  const [a, m, j] = jour.split("-").map(Number);
+  const d = new Date(Date.UTC(a, m - 1, j + n, 12));
+  return d.toISOString().slice(0, 10);
+}
+
+const JOURS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
+const JOURS_LONGS = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+const MOIS_LONGS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+
+function partiesJour(jour) {
+  const [a, m, j] = jour.split("-").map(Number);
+  return { a, m, j, js: new Date(Date.UTC(a, m - 1, j, 12)).getUTCDay() };
+}
+
+/** 'Mardi 15 décembre' */
+export function jourLong(jour) {
+  const { m, j, js } = partiesJour(jour);
+  return `${JOURS_LONGS[js]} ${j} ${MOIS_LONGS[m - 1]}`;
+}
+
+/** 'mer. 16 déc.' */
+export function jourCourt(jour) {
+  const { m, j, js } = partiesJour(jour);
+  return `${JOURS[js]} ${j} ${MOIS[m - 1]}`;
+}
+
+/** '21 juin 2027' ou '21 juin' si l'année est celle de référence. */
+export function dateFr(iso, anneeRef) {
+  if (!iso) return "";
+  const { a, m, j } = partiesJour(iso.slice(0, 10));
+  return a === anneeRef ? `${j} ${MOIS[m - 1]}` : `${j} ${MOIS[m - 1]} ${a}`;
+}
+
+/** Libellé relatif d'un jour : Aujourd'hui, Demain, ou 'jeu. 17 déc.' */
+export function libelleJour(jour, aujourdhui) {
+  if (jour === aujourdhui) return "Aujourd'hui";
+  if (jour === ajouterJours(aujourdhui, 1)) return "Demain";
+  return jourCourt(jour);
+}
+
+export function ilYa(iso, maintenant) {
+  if (!iso) return "";
+  const minutes = Math.round((maintenant - new Date(iso)) / 60000);
+  if (minutes < 60) return `il y a ${Math.max(1, minutes)} min`;
+  const heures = Math.round(minutes / 60);
+  if (heures < 24) return `il y a ${heures} h`;
+  const jours = Math.round(heures / 24);
+  return jours === 1 ? "hier" : `il y a ${jours} jours`;
+}
+
+export function duree(minutes) {
+  if (!minutes) return "";
+  const h = Math.floor(minutes / 60), m = minutes % 60;
+  if (!h) return `${m} min`;
+  return m ? `${h} h ${String(m).padStart(2, "0")}` : `${h} h`;
+}
+
+export function moisDepuis(iso, maintenant) {
+  if (!iso) return null;
+  return Math.floor((maintenant - new Date(iso)) / (30.44 * 86400000));
+}
+
+// --------------------------------------------------------------- programmes TNT
+
+/** Prépare les programmes : dates converties, index par chaîne. */
+export function indexerProgrammes(donnees) {
+  const parChaine = new Map();
+  for (const c of donnees.chaines) parChaine.set(c.id, []);
+  for (const p of donnees.programmes) {
+    p.d = new Date(p.debut);
+    p.f = new Date(p.fin);
+    if (!parChaine.has(p.chaine)) parChaine.set(p.chaine, []);
+    parChaine.get(p.chaine).push(p);
+  }
+  for (const liste of parChaine.values()) liste.sort((x, y) => x.d - y.d);
+  const jours = [...new Set(donnees.programmes.map((p) => jourParis(p.d)))].sort();
+  return { chaines: [...donnees.chaines].sort((a, b) => a.ordre - b.ordre), parChaine, jours };
+}
+
+/** Le programme de début de soirée de chaque chaîne (début entre 20:50 et 21:45, 40 min ou plus). */
+export function soiree(index, jour) {
+  const debut = instantParis(jour, 20, 50), fin = instantParis(jour, 21, 45);
+  const resultat = [];
+  for (const c of index.chaines) {
+    const p = (index.parChaine.get(c.id) || []).find((x) => x.d >= debut && x.d <= fin && x.duree >= 40);
+    if (p) resultat.push({ chaine: c, programme: p });
+  }
+  return resultat;
+}
+
+/** Ce qui passe maintenant sur chaque chaîne, avec le programme suivant. */
+export function enCours(index, maintenant) {
+  const resultat = [];
+  for (const c of index.chaines) {
+    const liste = index.parChaine.get(c.id) || [];
+    const i = liste.findIndex((x) => x.d <= maintenant && x.f > maintenant);
+    if (i >= 0) resultat.push({ chaine: c, programme: liste[i], suivant: liste[i + 1] });
+  }
+  return resultat;
+}
+
+/** Programmes d'une chaîne qui chevauchent la journée TV (de 6 h à 6 h le lendemain). */
+export function journee(index, chaineId, jour) {
+  const debut = instantParis(jour, 6), fin = instantParis(ajouterJours(jour, 1), 6);
+  return (index.parChaine.get(chaineId) || []).filter((p) => p.f > debut && p.d < fin);
+}
+
+/** Famille d'une catégorie du guide, pour le filtre de la recherche TNT. */
+export function familleCategorie(categorie) {
+  const c = normaliser(categorie);
+  if (!c) return "Autre";
+  if (c.includes("anim") || c.includes("dessin") || c.includes("enfant") || c.includes("jeunesse")) return "Jeunesse";
+  if (c.includes("telefilm")) return "Téléfilm";
+  if (c.includes("film") || c.includes("cinema")) return "Film";
+  if (c.includes("serie") || c.includes("feuilleton") || c.includes("saga")) return "Série";
+  if (c.includes("sport") || c.includes("foot") || c.includes("rugby") || c.includes("tennis") || c.includes("cyclisme")) return "Sport";
+  if (c.includes("info") || c.includes("journal") || c.includes("meteo") || c.includes("politique")) return "Information";
+  if (c.includes("documentaire")) return "Documentaire";
+  if (c.includes("magazine") || c.includes("reportage")) return "Magazine";
+  if (c.includes("jeu") || c.includes("divertissement") || c.includes("variete") || c.includes("humour") || c.includes("realite") || c.includes("talk")) return "Divertissement";
+  if (["fantastique", "policier", "thriller", "drame", "comedie", "aventure", "action", "science fiction", "western", "horreur", "guerre", "historique"].some((g) => c.includes(g))) return "Film";
+  return "Autre";
+}
+
+export const FAMILLES_TNT = ["Film", "Série", "Téléfilm", "Documentaire", "Magazine", "Divertissement", "Information", "Sport", "Jeunesse", "Autre"];
+
+// Replay : déduit de la chaîne, sans garantie que le programme y soit.
+export const REPLAY = {
+  "TF1+": { lien: "https://www.tf1.fr/", chaines: ["TF1.fr", "TMC.fr", "NT1.fr", "TF1SeriesFilms.fr", "LCI.fr"] },
+  "M6+": { lien: "https://www.m6.fr/", chaines: ["M6.fr", "W9.fr", "6ter.fr", "Gulli.fr", "ParisPremiere.fr"] },
+  "France.tv": { lien: "https://www.france.tv/", chaines: ["France2.fr", "France3.fr", "France4.fr", "France5.fr", "FranceInfo.fr"] },
+  "Arte.tv": { lien: "https://www.arte.tv/fr/", chaines: ["Arte.fr"] },
+};
+
+export function replayDe(chaineId) {
+  for (const [nom, r] of Object.entries(REPLAY)) if (r.chaines.includes(chaineId)) return { nom, lien: r.lien };
+  return null;
+}
+
+/** Recherche dans le guide TNT (aucune exclusion). */
+export function rechercherTnt(index, { texte = "", chaine = "", jour = "", famille = "", replay = false }, maintenant) {
+  const cible = normaliser(texte);
+  const resultats = [];
+  for (const c of index.chaines) {
+    if (chaine && c.id !== chaine) continue;
+    if (replay && !replayDe(c.id)) continue;
+    for (const p of index.parChaine.get(c.id) || []) {
+      if (p.f < maintenant && !replay) continue;
+      if (jour && jourParis(p.d) !== jour) continue;
+      if (famille && familleCategorie(p.categorie) !== famille) continue;
+      if (cible && !normaliser(`${p.titre} ${p.sous_titre || ""}`).includes(cible)) continue;
+      resultats.push({ chaine: c, programme: p });
+    }
+  }
+  resultats.sort((a, b) => a.programme.d - b.programme.d);
+  return resultats;
+}
+
+// ------------------------------------------------------------ catalogue plateformes
+
+// Genres proposés dans la recherche, avec les identifiants TMDB films et séries.
+export const GENRES = [
+  { cle: "action", nom: "Action", ids: [28, 10759], defaut: true },
+  { cle: "aventure", nom: "Aventure", ids: [12, 10759], defaut: true },
+  { cle: "sf", nom: "Science-fiction", ids: [878, 10765], defaut: true },
+  { cle: "fantastique", nom: "Fantastique", ids: [14, 10765], defaut: true },
+  { cle: "policier", nom: "Policier", ids: [80], defaut: true },
+  { cle: "drame", nom: "Drame", ids: [18], defaut: true },
+  { cle: "comedie", nom: "Comédie", ids: [35], defaut: true },
+  { cle: "thriller", nom: "Thriller", ids: [53, 9648], defaut: false },
+  { cle: "guerre", nom: "Guerre", ids: [10752, 10768], defaut: false },
+  { cle: "histoire", nom: "Historique", ids: [36], defaut: false },
+  { cle: "western", nom: "Western", ids: [37], defaut: false },
+  { cle: "horreur", nom: "Horreur", ids: [27], defaut: false },
+  { cle: "romance", nom: "Romance", ids: [10749], defaut: false },
+  { cle: "documentaire", nom: "Documentaire", ids: [99], defaut: false },
+];
+
+// Noms des genres TMDB (films et séries), pour l'affichage et les exclusions.
+export const NOMS_GENRES = {
+  28: "Action", 12: "Aventure", 16: "Animation", 35: "Comédie", 80: "Policier", 99: "Documentaire", 18: "Drame",
+  10751: "Familial", 14: "Fantastique", 36: "Histoire", 27: "Horreur", 10402: "Musique", 9648: "Mystère",
+  10749: "Romance", 878: "Science-fiction", 10770: "Téléfilm", 53: "Thriller", 10752: "Guerre", 37: "Western",
+  10759: "Action et aventure", 10762: "Enfants", 10763: "Information", 10764: "Téléréalité",
+  10765: "SF et fantastique", 10766: "Feuilleton", 10767: "Talk-show", 10768: "Guerre et politique",
+};
+
+export const GENRES_EXCLUS_POSSIBLES = [16, 10751, 10762, 10764, 10767, 10766, 10763, 10402, 27, 99, 10749];
+
+export const ORIGINES = [
+  { cle: "FR", nom: "France" },
+  { cle: "US", nom: "États-Unis" },
+  { cle: "GB", nom: "Royaume-Uni" },
+  { cle: "EU", nom: "Europe" },
+  { cle: "AUTRE", nom: "Autres pays" },
+];
+const EUROPE = new Set(["BE", "CH", "LU", "DE", "AT", "IT", "ES", "PT", "NL", "DK", "SE", "NO", "FI", "IS", "IE", "PL", "CZ", "SK", "HU", "RO", "BG", "GR", "HR", "SI", "RS", "EE", "LV", "LT", "UA", "MT", "CY"]);
+const LANGUES_ASIATIQUES = new Set(["ja", "ko", "zh", "cn", "th", "hi", "ta", "te", "ml", "kn", "tl", "id", "vi", "ms", "bn", "mr"]);
+
+export function originesDe(item) {
+  const pays = item.pays || [];
+  const o = new Set();
+  for (const p of pays) {
+    if (p === "FR") o.add("FR");
+    else if (p === "US") o.add("US");
+    else if (p === "GB") o.add("GB");
+    else if (EUROPE.has(p)) o.add("EU");
+    else o.add("AUTRE");
+  }
+  if (!o.size) o.add("AUTRE");
+  return o;
+}
+
+export const PAYS_COURTS = { FR: "France", US: "US", GB: "UK", BE: "Belgique", DE: "Allemagne", ES: "Espagne", IT: "Italie", CA: "Canada", DK: "Danemark", SE: "Suède", NO: "Norvège" };
+
+export const REGLAGES_DEFAUT = {
+  exclure_animation: true,
+  exclure_jeunesse: true,
+  exclure_ados: true,
+  exclure_asiatiques: true,
+  genres_exclus: [10764, 10767, 10766],
+  note_min: 0,
+  duree_max: 0,
+};
+
+export function cleItem(item) { return `${item.type}:${item.id}`; }
+
+/** Raison pour laquelle un titre est écarté par les exclusions, ou null. */
+export function raisonExclusion(item, reglages) {
+  const r = { ...REGLAGES_DEFAUT, ...reglages };
+  const g = new Set(item.genres || []);
+  if (r.exclure_animation && g.has(16)) return "animation";
+  if (r.exclure_jeunesse && (g.has(10762) || g.has(10751))) return "jeunesse";
+  if (r.exclure_ados && item.ado) return "ados";
+  if (r.exclure_asiatiques && LANGUES_ASIATIQUES.has(item.langue)) return "asiatique";
+  if ((r.genres_exclus || []).some((x) => g.has(x))) return "genre";
+  if (r.note_min && (item.note || 0) < r.note_min) return "note";
+  if (r.duree_max && item.type === "movie" && item.duree && item.duree > r.duree_max) return "durée";
+  return null;
+}
+
+/**
+ * Filtre et trie le catalogue.
+ * criteres : { texte, plateformes:Set, genres:Set de clés, origines:Set, type:'tous'|'movie'|'tv', tri, revoir }
+ * masques : { pas_pour_nous:Set de clés, deja_vus:Set de clés }
+ */
+export function filtrerCatalogue(items, criteres, reglages, masques) {
+  const cible = normaliser(criteres.texte);
+  const idsGenres = new Set(GENRES.filter((g) => criteres.genres.has(g.cle)).flatMap((g) => g.ids));
+  const resultat = [];
+  for (const item of items) {
+    const cle = cleItem(item);
+    if (masques.pas_pour_nous.has(cle)) continue;
+    const vu = masques.deja_vus.has(cle);
+    if (criteres.revoir ? !vu : vu) continue;
+    if (criteres.type !== "tous" && item.type !== criteres.type) continue;
+    if (!(item.plateformes || []).some((p) => criteres.plateformes.has(p))) continue;
+    if (cible) {
+      if (!normaliser(`${item.titre} ${item.titre_original || ""}`).includes(cible)) continue;
+    } else if (idsGenres.size && !(item.genres || []).some((x) => idsGenres.has(x))) continue;
+    if (criteres.origines.size < ORIGINES.length && ![...originesDe(item)].some((o) => criteres.origines.has(o))) continue;
+    if (raisonExclusion(item, reglages)) continue;
+    resultat.push(item);
+  }
+  const tris = {
+    populaire: (a, b) => (b.votes || 0) - (a.votes || 0),
+    note: (a, b) => (b.note || 0) - (a.note || 0) || (b.votes || 0) - (a.votes || 0),
+    recent: (a, b) => (b.annee || 0) - (a.annee || 0) || (b.votes || 0) - (a.votes || 0),
+  };
+  resultat.sort(tris[criteres.tri] || tris.populaire);
+  return resultat;
+}
+
+// ------------------------------------------------------------------- séries
+
+export const ORDRE_ETATS = { en_cours: 0, annoncee: 1, attente: 2, annulee: 3, terminee: 4 };
+
+/** Libellés d'une série suivie : { badge, classe, ligne, detail }. */
+export function libelleEtat(etat, maintenant) {
+  const annee = Number(jourParis(maintenant).slice(0, 4));
+  switch (etat?.code) {
+    case "en_cours": {
+      const finale = etat.nb_episodes && etat.episode === etat.nb_episodes;
+      return {
+        badge: "En cours", classe: "accent", ligne: `Saison ${etat.saison} en cours`,
+        detail: etat.date ? `${finale ? "Dernier épisode (finale)" : `Épisode ${etat.episode}`} le ${dateFr(etat.date, annee)}` : "",
+      };
+    }
+    case "annoncee":
+      return {
+        badge: "Annoncée", classe: "menthe",
+        ligne: etat.date ? `Saison ${etat.saison} annoncée · ${dateFr(etat.date, annee)}` : `Saison ${etat.saison} annoncée`,
+        detail: etat.date ? "Date internationale" : "Date encore inconnue",
+      };
+    case "annulee":
+      return { badge: "Annulée", classe: "pointilles", ligne: "Série annulée", detail: etat.depuis ? `Dernier épisode le ${dateFr(etat.depuis, annee)}` : "" };
+    case "terminee":
+      return { badge: "Terminée", classe: "", ligne: "Série terminée", detail: "Aucune saison prévue" };
+    case "attente": {
+      const mois = moisDepuis(etat.depuis, maintenant);
+      return {
+        badge: "En attente", classe: "", ligne: "En attente d'informations",
+        detail: mois === null ? "Aucune date connue" : mois < 1 ? "Dernier épisode il y a moins d'un mois" : `Aucune annonce depuis ${mois} mois`,
+      };
+    }
+    default:
+      return { badge: "À venir", classe: "", ligne: "Informations au prochain passage", detail: "Mise à jour dans quelques minutes" };
+  }
+}
+
+export function filtreEtat(code, filtre) {
+  if (filtre === "toutes") return true;
+  if (filtre === "arretees") return code === "annulee" || code === "terminee";
+  return code === filtre;
+}
+
+/** Identifiant TMDB d'une série depuis un lien ou un nombre. */
+export function idDepuisLien(texte) {
+  const t = (texte || "").trim();
+  const m = t.match(/themoviedb\.org\/tv\/(\d+)/) || t.match(/^(\d{1,8})$/);
+  return m ? Number(m[1]) : null;
+}
