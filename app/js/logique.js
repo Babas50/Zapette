@@ -374,3 +374,66 @@ export function idDepuisLien(texte) {
   const m = t.match(/themoviedb\.org\/tv\/(\d+)/) || t.match(/^(\d{1,8})$/);
   return m ? Number(m[1]) : null;
 }
+
+// ------------------------------------------------------ sauvegarde du profil
+
+const LISTES_SAUVEGARDE = ["pas_pour_nous", "deja_vus", "a_voir", "a_revoir"];
+const objet = (x) => typeof x === "object" && x !== null && !Array.isArray(x);
+const CLE_TITRE = /^(movie|tv):\d+$/;
+
+/** Nom du fichier de sauvegarde. Le partage Android n'accepte pas .json : on partage en .txt. */
+export function nomSauvegarde(date, extension = "json") {
+  return `zapette-profil-${jourParis(date)}.${extension}`;
+}
+
+/**
+ * Lit et valide un fichier de sauvegarde, sans rien modifier.
+ * Renvoie { profil, affichage, exporte_le } nettoyés, ou lève une erreur au message lisible.
+ */
+export function lireSauvegarde(texte) {
+  const pasZapette = () => new Error("ce fichier n'est pas une sauvegarde Zapette");
+  if (typeof texte !== "string" || texte.length > 5_000_000) throw pasZapette();
+  let d;
+  try { d = JSON.parse(texte.replace(/^﻿/, "")); } catch { throw pasZapette(); }
+  const p = d?.profil;
+  if (!objet(d) || d.application !== "Zapette" || !objet(p) || !Array.isArray(p.series_suivies) || !objet(p.masques)) throw pasZapette();
+  if (!Number.isInteger(d.version) || d.version < 1) throw pasZapette();
+  if (d.version > 1) throw new Error("sauvegarde faite par une version plus récente de Zapette : mettez l'appli à jour");
+
+  const vus = new Set();
+  const masques = {};
+  for (const l of LISTES_SAUVEGARDE) {
+    const brut = p.masques[l] ?? [];
+    if (!Array.isArray(brut)) throw new Error(`liste « ${l} » illisible`);
+    // Un titre n'est que dans une liste : la première rencontrée l'emporte.
+    masques[l] = brut.filter((x) => typeof x?.cle === "string" && CLE_TITRE.test(x.cle) && !vus.has(x.cle) && vus.add(x.cle))
+      .map((x) => ({ cle: x.cle, titre: String(x.titre ?? "").slice(0, 300) }));
+  }
+  const ids = new Set();
+  const series_suivies = p.series_suivies
+    .filter((s) => Number.isInteger(s?.id) && s.id > 0 && !ids.has(s.id) && ids.add(s.id))
+    .map((s) => ({ id: s.id, nom: String(s.nom ?? "").slice(0, 300) }));
+  const etats_vus = objet(p.etats_vus)
+    ? Object.fromEntries(Object.entries(p.etats_vus).filter(([k, v]) => ids.has(Number(k)) && typeof v === "string"))
+    : {};
+  const reglages = {};
+  if (objet(p.reglages)) {
+    for (const [k, v] of Object.entries(p.reglages)) {
+      if (!(k in REGLAGES_DEFAUT)) continue;
+      const attendu = REGLAGES_DEFAUT[k];
+      if (Array.isArray(attendu) ? Array.isArray(v) && v.every(Number.isInteger) : typeof v === typeof attendu) reglages[k] = v;
+    }
+  }
+  // Choix d'affichage (onglets, filtres) : sans risque, repris tels quels.
+  const affichage = objet(d.affichage) ? d.affichage : {};
+  const date = typeof d.exporte_le === "string" && !Number.isNaN(Date.parse(d.exporte_le)) ? d.exporte_le : null;
+  return { profil: { series_suivies, masques, reglages, etats_vus }, affichage, exporte_le: date };
+}
+
+/** Comptes affichés avant d'écraser : séries suivies et titres de chaque liste. */
+export function resumeProfil(profil) {
+  return {
+    series: profil.series_suivies?.length || 0,
+    ...Object.fromEntries(LISTES_SAUVEGARDE.map((l) => [l, profil.masques?.[l]?.length || 0])),
+  };
+}

@@ -1,8 +1,8 @@
 // Onglet « Réglages » : exclusions (plateformes seulement), titres masqués,
 // à propos. Tout reste sur ce téléphone : chacun a son profil.
-import { exporterProfil, importerProfil, LISTES, LISTES_A_REGARDER, modifier, NOMS_LISTES, preferences, protegerStockage, stockageProtege } from "../etat.js";
-import { GENRES_EXCLUS_POSSIBLES, NOMS_GENRES, REGLAGES_DEFAUT } from "../logique.js";
-import { e, feuille, html, icone, interrupteur, toast } from "../ui.js";
+import { appliquerSauvegarde, exporterProfil, LISTES, LISTES_A_REGARDER, modifier, NOMS_LISTES, preferences, protegerStockage, stockageProtege } from "../etat.js";
+import { dateFr, GENRES_EXCLUS_POSSIBLES, heureParis, jourParis, lireSauvegarde, nomSauvegarde, NOMS_GENRES, REGLAGES_DEFAUT, resumeProfil } from "../logique.js";
+import { e, feuille, fermerFeuille, html, icone, interrupteur, toast } from "../ui.js";
 
 const r = () => ({ ...REGLAGES_DEFAUT, ...preferences().reglages });
 
@@ -31,15 +31,17 @@ export function gouts(page) {
       <p class="note" style="margin-top:8px">Pas de notification sur le téléphone : vous le voyez en ouvrant l'appli.</p>
     </div>
 
-    <h2>Votre profil</h2>
+    <h2>Sauvegarde de vos choix</h2>
     <div class="groupe" style="padding:12px 14px;display:flex;flex-direction:column;gap:10px">
-      <p class="note" style="font-size:14px;color:var(--texte);margin:0">Séries suivies, titres masqués et exclusions restent sur ce téléphone, rien n'est envoyé ailleurs. Chacun a son profil sur son téléphone.</p>
+      <p class="note" style="font-size:14px;color:var(--texte);margin:0">Pas pour moi, Déjà vus, À voir, À revoir, séries suivies et réglages restent sur ce téléphone. Chacun a son profil sur son téléphone.</p>
       <p class="note protection">Protection contre l'effacement automatique : vérification…</p>
-      <p class="note">Effacer vous-même les données du navigateur, ou désinstaller l'appli, efface quand même le profil. Gardez une sauvegarde : le fichier va dans vos Téléchargements, rien ne part sur internet.</p>
+      <p class="note">Effacer les données du navigateur ou désinstaller l'appli efface quand même vos choix. Exportez de temps en temps : le menu Partager permet de ranger le fichier dans ikDrive (ou ailleurs).</p>
       <div class="actions">
-        <button class="bouton plein" data-exporter>Exporter mon profil</button>
-        <label class="bouton" style="cursor:pointer">Importer<input type="file" accept="application/json,.json" data-importer class="sr"></label>
+        <button class="bouton plein" data-exporter>Exporter</button>
+        <button class="bouton" data-telecharger>Télécharger</button>
+        <label class="bouton" style="cursor:pointer">Importer<input type="file" data-importer class="sr"></label>
       </div>
+      <p class="note">Exporter ouvre le menu Partager d'Android. Télécharger dépose le fichier dans vos Téléchargements, si le partage ne marche pas. Importer remplace les choix de ce téléphone, après confirmation.</p>
     </div>
 
     <h2>À propos</h2>
@@ -60,34 +62,77 @@ async function sauvegarde(page) {
     : etat ? "Protection contre l'effacement automatique : active."
       : "Protection contre l'effacement automatique : refusée par le navigateur pour l'instant. Installer l'appli sur l'écran d'accueil aide à l'obtenir.";
 
-  page.querySelector("[data-exporter]").addEventListener("click", () => {
-    const blob = new Blob([exporterProfil()], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `zapette-profil-${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    toast("Profil exporté dans vos téléchargements.");
-  });
-
+  page.querySelector("[data-exporter]").addEventListener("click", partager);
+  page.querySelector("[data-telecharger]").addEventListener("click", () => telecharger());
   page.querySelector("[data-importer]").addEventListener("change", async (ev) => {
     const fichier = ev.target.files?.[0];
+    ev.target.value = "";
     if (!fichier) return;
+    let sauvegarde;
     try {
-      const texte = await fichier.text();
-      if (!confirm("Remplacer le profil de ce téléphone par celui du fichier ?")) return;
-      const p = importerProfil(texte);
-      const nS = p.series_suivies.length, nM = LISTES.reduce((n, l) => n + p.masques[l].length, 0);
-      toast(`Profil importé : ${nS} série${nS > 1 ? "s" : ""}, ${nM} titre${nM > 1 ? "s" : ""} masqué${nM > 1 ? "s" : ""}.`);
-      gouts(page);
+      if (fichier.size > 5_000_000) throw new Error("fichier trop gros pour être une sauvegarde Zapette");
+      sauvegarde = lireSauvegarde(await fichier.text());
     } catch (err) {
       toast(`Import impossible : ${err.message}.`);
-    } finally {
-      ev.target.value = "";
+      return;
     }
+    confirmerImport(sauvegarde, () => {
+      appliquerSauvegarde(sauvegarde);
+      const n = resumeProfil(sauvegarde.profil);
+      const titres = LISTES.reduce((t, l) => t + n[l], 0);
+      toast(`Choix importés : ${n.series} série${n.series > 1 ? "s" : ""} suivie${n.series > 1 ? "s" : ""}, ${titres} titre${titres > 1 ? "s" : ""} dans vos listes.`);
+      gouts(page);
+    });
   });
+}
+
+/** Menu Partager d'Android avec le fichier ; téléchargement si le partage de fichier n'existe pas. */
+async function partager() {
+  // Chrome sur Android refuse de partager un .json : le fichier part en .txt, son contenu reste du JSON.
+  const fichier = new File([exporterProfil()], nomSauvegarde(new Date(), "txt"), { type: "text/plain" });
+  if (!navigator.canShare?.({ files: [fichier] })) {
+    telecharger("Partage de fichier non disponible ici : fichier déposé dans vos Téléchargements.");
+    return;
+  }
+  try {
+    await navigator.share({ files: [fichier], title: "Sauvegarde Zapette" });
+  } catch (err) {
+    if (err.name === "AbortError") return; // partage annulé par l'utilisateur
+    telecharger("Partage impossible : fichier déposé dans vos Téléchargements.");
+  }
+}
+
+function telecharger(message = "Fichier déposé dans vos Téléchargements.") {
+  const blob = new Blob([exporterProfil()], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = nomSauvegarde(new Date());
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast(message);
+}
+
+function confirmerImport(sauvegarde, valider) {
+  const avant = resumeProfil(preferences());
+  const apres = resumeProfil(sauvegarde.profil);
+  const quand = sauvegarde.exporte_le ? new Date(sauvegarde.exporte_le) : null;
+  const ligneComparee = (nom, a, b) => `<tr><td>${e(nom)}</td><td>${a}</td><td><b>${b}</b></td></tr>`;
+  const contenu = html(`<div style="display:flex;flex-direction:column;gap:12px">
+    <p class="resume">${quand ? `Sauvegarde du ${e(dateFr(jourParis(quand)))} à ${e(heureParis(quand))}.` : "Sauvegarde sans date."} Elle va <b>remplacer</b> les choix de ce téléphone, sans fusion.</p>
+    <table class="comparaison">
+      <thead><tr><th></th><th>Ce téléphone</th><th>Fichier</th></tr></thead>
+      <tbody>
+        ${ligneComparee("Séries suivies", avant.series, apres.series)}
+        ${LISTES.map((l) => ligneComparee(NOMS_LISTES[l], avant[l], apres[l])).join("")}
+      </tbody>
+    </table>
+    <div class="actions"><button class="bouton plein" data-oui>Remplacer</button><button class="bouton" data-non>Annuler</button></div>
+  </div>`);
+  contenu.querySelector("[data-oui]").addEventListener("click", () => { fermerFeuille(); valider(); });
+  contenu.querySelector("[data-non]").addEventListener("click", () => fermerFeuille());
+  feuille("Importer ces choix ?", contenu);
 }
 
 function ligne(id, titre, detail, coche) {

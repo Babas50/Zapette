@@ -164,22 +164,13 @@ export function exporterProfil() {
   return JSON.stringify({ application: "Zapette", version: 1, exporte_le: new Date().toISOString(), profil, affichage: local }, null, 2);
 }
 
-/** Remplace le profil par celui d'un fichier de sauvegarde. Lève une erreur si le fichier ne convient pas. */
-export function importerProfil(texte) {
-  let d;
-  try { d = JSON.parse(texte); } catch { throw new Error("ce fichier n'est pas une sauvegarde Zapette"); }
-  const p = d?.profil;
-  if (d?.application !== "Zapette" || !p || !Array.isArray(p.series_suivies) || !p.masques) {
-    throw new Error("ce fichier n'est pas une sauvegarde Zapette");
-  }
-  const propre = {
-    series_suivies: p.series_suivies.filter((s) => Number.isInteger(s?.id)).map((s) => ({ id: s.id, nom: String(s.nom ?? "") })),
-    masques: Object.fromEntries(LISTES.map((l) => [l,
-      (Array.isArray(p.masques[l]) ? p.masques[l] : []).filter((x) => typeof x?.cle === "string").map((x) => ({ cle: x.cle, titre: String(x.titre ?? "") }))])),
-    reglages: typeof p.reglages === "object" && p.reglages ? p.reglages : {},
-    etats_vus: typeof p.etats_vus === "object" && p.etats_vus ? p.etats_vus : {},
-  };
-  modifier((actuel) => Object.assign(actuel, propre));
-  if (d.affichage && typeof d.affichage === "object") { Object.assign(local, d.affichage); sauverLocal(); }
-  return propre;
+/** Remplace le profil et les choix d'affichage par ceux d'une sauvegarde déjà validée (lireSauvegarde). */
+export function appliquerSauvegarde({ profil: nouveau, affichage }) {
+  modifier((actuel) => {
+    for (const k of Object.keys(actuel)) delete actuel[k];
+    Object.assign(actuel, structuredClone(nouveau));
+  });
+  for (const k of Object.keys(local)) delete local[k];
+  Object.assign(local, structuredClone(affichage));
+  sauverLocal();
 }

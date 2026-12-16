@@ -77,3 +77,38 @@ test("libellés des séries", () => {
   assert.equal(L.idDepuisLien("Fallout"), null);
   assert.ok(L.filtreEtat("annulee", "arretees"));
 });
+
+test("sauvegarde : lecture, nettoyage et refus", () => {
+  const fichier = {
+    application: "Zapette", version: 1, exporte_le: "2026-12-16T08:00:00.000Z",
+    profil: {
+      series_suivies: [{ id: 1399, nom: "Série A" }, { id: 1399, nom: "doublon" }, { id: "x" }],
+      masques: {
+        pas_pour_nous: [{ cle: "movie:1", titre: "Film 1" }, { cle: "pirate", titre: "?" }],
+        deja_vus: [{ cle: "movie:1", titre: "doublon d'une autre liste" }, { cle: "tv:2", titre: "Série 2" }],
+        a_voir: [{ cle: "movie:3", titre: "Film 3" }],
+      },
+      reglages: { exclure_animation: false, note_min: 6.5, genres_exclus: [16], inconnu: 1, duree_max: "120" },
+      etats_vus: { 1399: "annoncee|3|2027-01-01", 42: "x" },
+    },
+    affichage: { rubrique: "series", recherche: { texte: "" } },
+  };
+  const s = L.lireSauvegarde("﻿" + JSON.stringify(fichier));
+  assert.deepEqual(s.profil.series_suivies, [{ id: 1399, nom: "Série A" }]);
+  assert.deepEqual(s.profil.masques.pas_pour_nous, [{ cle: "movie:1", titre: "Film 1" }]);
+  assert.deepEqual(s.profil.masques.deja_vus, [{ cle: "tv:2", titre: "Série 2" }]);
+  assert.deepEqual(s.profil.masques.a_revoir, []);
+  assert.deepEqual(s.profil.reglages, { exclure_animation: false, note_min: 6.5, genres_exclus: [16] });
+  assert.deepEqual(s.profil.etats_vus, { 1399: "annoncee|3|2027-01-01" });
+  assert.equal(s.affichage.rubrique, "series");
+  assert.equal(s.exporte_le, "2026-12-16T08:00:00.000Z");
+  assert.deepEqual(L.resumeProfil(s.profil), { series: 1, pas_pour_nous: 1, deja_vus: 1, a_voir: 1, a_revoir: 0 });
+
+  for (const mauvais of ["pas du json", "{}", "[]", JSON.stringify({ application: "Autre", version: 1, profil: fichier.profil }),
+    JSON.stringify({ application: "Zapette", version: 1, profil: { masques: {} } })]) {
+    assert.throws(() => L.lireSauvegarde(mauvais), /pas une sauvegarde Zapette/);
+  }
+  assert.throws(() => L.lireSauvegarde(JSON.stringify({ ...fichier, version: 2 })), /plus récente/);
+  assert.throws(() => L.lireSauvegarde(JSON.stringify({ ...fichier, profil: { ...fichier.profil, masques: { a_voir: "x" } } })), /illisible/);
+  assert.equal(L.nomSauvegarde(new Date("2026-12-15T23:30:00Z"), "txt"), "zapette-profil-2026-12-16.txt");
+});
