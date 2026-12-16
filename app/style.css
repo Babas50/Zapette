@@ -188,3 +188,10 @@ textarea, input[type="password"], input[type="text"].saisie { width: 100%; backg
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .feuille .carte { background: var(--surface-2); }
+
+/* ------------------------------------------------- import d'une sauvegarde */
+.comparaison { width: 100%; border-collapse: collapse; font-size: 14px; }
+.comparaison th { font-size: 12px; font-weight: 500; color: var(--doux); text-align: right; padding: 0 0 6px; }
+.comparaison td { padding: 7px 0; border-top: 1px solid var(--bord); text-align: right; }
+.comparaison td:first-child { text-align: left; }
+.comparaison td + td, .comparaison th + th { width: 30%; }
