@@ -50,8 +50,8 @@ RACINE = Path(__file__).resolve().parent.parent
 PAGES_POPULAIRES = 10
 PAGES_RECENTES = 3
 # Boutiques (location, achat) : moins de pages, par boutique, type et mode.
-PAGES_BOUTIQUE_POPULAIRES = 5
-PAGES_BOUTIQUE_RECENTES = 2
+PAGES_BOUTIQUE_POPULAIRES = 10
+PAGES_BOUTIQUE_RECENTES = 3
 # Modes d'accès : clé publiée -> valeur TMDB de with_watch_monetization_types.
 MODES = {"abo": "flatrate", "location": "rent", "achat": "buy"}
 # Nouveautés : un titre disparu des relevés plus longtemps que ceci et qui
