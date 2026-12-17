@@ -19,11 +19,9 @@ export function gouts(page) {
     <div class="groupe">
       ${ligne("exclure_animation", "Animation et dessins animés", "", reg.exclure_animation)}
       ${ligne("exclure_jeunesse", "Contenus jeunesse et familiaux", "", reg.exclure_jeunesse)}
-      ${ligne("exclure_ados", "Séries et films pour ados", "Repérés par les mots-clés TMDB : imparfait", reg.exclure_ados)}
-      ${ligne("exclure_asiatiques", "Séries et films asiatiques", "D'après la langue d'origine", reg.exclure_asiatiques)}
-      <div class="reglage"><a class="corps" href="#/gouts/exclusions"><span class="titre">Exclusions avancées</span><small>Genres, note, durée, vos listes (${LISTES.reduce((n, l) => n + m[l].length, 0)})</small></a>${icone("droite", 18)}</div>
+      <div class="reglage"><a class="corps" href="#/gouts/exclusions"><span class="titre">Exclusions avancées</span><small>Genres, durée, vos listes (${LISTES.reduce((n, l) => n + m[l].length, 0)})</small></a>${icone("droite", 18)}</div>
     </div>
-    <p class="note">Ces réglages ne concernent que la recherche sur les plateformes. Le guide TV n'a aucune exclusion.</p>
+    <p class="note">Ces réglages ne concernent que la recherche sur les plateformes. Le guide TV n'a aucune exclusion. Plateformes, accès (abonnement, location, achat), nouveautés et note minimum se règlent dans les filtres de l'onglet Recherche.</p>
 
     <h2>Alertes séries</h2>
     <div class="groupe" style="padding:12px 14px">
@@ -152,8 +150,6 @@ export function exclusions(page) {
     ${retour("Exclusions avancées", "Recherche plateformes uniquement")}
     <h2>Genres exclus</h2>
     <div class="etiquettes genres"></div>
-    <h2>Note TMDB minimum</h2>
-    <select data-r="note_min"><option value="0">Pas de minimum</option><option value="5">5 / 10</option><option value="6">6 / 10</option><option value="6.5">6,5 / 10</option><option value="7">7 / 10</option></select>
     <h2>Durée maximum des films</h2>
     <select data-r="duree_max"><option value="0">Pas de maximum</option><option value="105">1 h 45</option><option value="120">2 h</option><option value="150">2 h 30</option><option value="180">3 h</option></select>
     <h2>Vos listes</h2>
@@ -161,7 +157,7 @@ export function exclusions(page) {
       ${[["pas_pour_nous", "jamais proposés"], ["deja_vus", "masqués des résultats"], ["a_voir", "masqués, pastille « À voir » dans Recherche"], ["a_revoir", "masqués, pastille « À revoir » dans Recherche"]].map(([l, aide]) =>
         `<div class="reglage"><button class="corps" data-liste="${l}" style="all:unset;flex:1;cursor:pointer"><span class="titre">${NOMS_LISTES[l]}</span><small style="display:block;color:var(--doux);font-size:12px">${m[l].length} titre${m[l].length > 1 ? "s" : ""} : ${aide}</small></button>${icone("droite", 18)}</div>`).join("")}
     </div>
-    <p class="note">Le catalogue ne contient que des titres en abonnement : la location et l'achat sont toujours écartés.</p>`;
+    <p class="note">La note minimum se règle dans l'onglet Recherche, filtre « Note TMDB ».</p>`;
 
   const zone = page.querySelector(".genres");
   const dessinerGenres = () => {
@@ -224,7 +220,7 @@ export function apropos(page) {
     ${retour("Sources et mentions", "Usage strictement personnel")}
     <div class="groupe" style="padding:12px 14px;display:flex;flex-direction:column;gap:12px;font-size:14px">
       <div><b>TMDB</b> : résumés, affiches, fiches des films et séries, états des séries, sorties en salles. Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB. <a href="https://www.themoviedb.org" target="_blank" rel="noopener">themoviedb.org</a></div>
-      <div><b>JustWatch</b> : disponibilité sur les plateformes en France, fournie via TMDB.</div>
+      <div><b>JustWatch</b> : disponibilité sur les plateformes en France (abonnement, location, achat), fournie via TMDB. TMDB exige de citer JustWatch comme source de ces données. <a href="https://www.justwatch.com/fr" target="_blank" rel="noopener">justwatch.com</a></div>
       <div><b>XML TV Fr</b> : programmes TNT (titres, horaires, catégories). <a href="https://xmltvfr.fr" target="_blank" rel="noopener">xmltvfr.fr</a>. Secours : iptv-org/epg.</div>
       <div><b>AlloCiné, Télérama</b> : titres et extraits publiés dans leurs flux RSS. Les articles se lisent sur leurs sites.</div>
       <div><b>Polices</b> : Bebas Neue et Inter, sous licence SIL Open Font License.</div>

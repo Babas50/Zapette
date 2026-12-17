@@ -64,14 +64,16 @@ test("recherche TNT : mots dans tout ordre, générique, programmes passés", ()
 });
 
 const item = (x) => ({ type: "movie", id: 1, titre: "T", genres: [28], plateformes: [8], pays: ["US"], langue: "en", note: 7, votes: 10, duree: 120, ...x });
-const criteres = (x = {}) => ({ texte: "", plateformes: new Set([8]), genres: new Set(["action"]), origines: new Set(L.ORIGINES.map((o) => o.cle)), type: "tous", tri: "populaire", revoir: false, ...x });
+const criteres = (x = {}) => ({ texte: "", plateformes: new Set([8]), genres: new Set(["action"]), origines: new Set(L.ORIGINES.map((o) => o.cle)), types: new Set(["movie", "tv"]), acces: new Set(["abo"]), nouveautes: 0, tri: "populaire", revoir: false, ...x });
 const sansMasque = { pas_pour_nous: new Set(), deja_vus: new Set(), a_voir: new Set(), a_revoir: new Set() };
 
 test("exclusions des plateformes", () => {
   const r = L.REGLAGES_DEFAUT;
   assert.equal(L.raisonExclusion(item({ genres: [16, 28] }), r), "animation");
-  assert.equal(L.raisonExclusion(item({ ado: true }), r), "ados");
-  assert.equal(L.raisonExclusion(item({ langue: "ko" }), r), "asiatique");
+  // Ados et asiatiques ne sont plus exclus ; note minimum 6,5 par défaut.
+  assert.equal(L.raisonExclusion(item({ ado: true, langue: "ko" }), r), null);
+  assert.equal(L.raisonExclusion(item({ note: 6.4 }), r), "note");
+  assert.equal(L.raisonExclusion(item({ note: 6.4 }), { note_min: 6 }), null);
   assert.equal(L.raisonExclusion(item({ duree: 170 }), { duree_max: 150 }), "durée");
   assert.equal(L.raisonExclusion(item({ type: "tv", duree: 170 }), { duree_max: 150 }), null);
   assert.equal(L.raisonExclusion(item({ genres: [16] }), { exclure_animation: false }), null);
@@ -92,6 +94,30 @@ test("filtrage du catalogue", () => {
   assert.deepEqual(L.filtrerCatalogue(items, criteres({ genres: new Set(["comedie"]) }), {}, masques).map((x) => x.id), []);
   // La recherche par titre ignore les genres cochés.
   assert.deepEqual(L.filtrerCatalogue(items, criteres({ texte: "t" }), {}, sansMasque).map((x) => x.id), [2, 4, 1]);
+});
+
+test("films et séries, accès, nouveautés", () => {
+  const items = [
+    item({ id: 1, votes: 9 }),
+    item({ id: 2, votes: 8, type: "tv" }),
+    item({ id: 3, votes: 7, plateformes: undefined, location: [2] }),
+    item({ id: 4, votes: 6, plateformes: undefined, achat: [10] }),
+    item({ id: 5, votes: 5, plateformes: [119], location: [2] }),
+    item({ id: 6, votes: 4, arrivees: { 8: "2026-12-14" } }),
+    item({ id: 7, votes: 3, arrivees: { 8: "2026-11-30" } }),
+    item({ id: 8, votes: 2, plateformes: [119], arrivees: { 119: "2026-12-16" } }),
+  ];
+  const ids = (x) => L.filtrerCatalogue(items, criteres(x), {}, sansMasque, new Date("2026-12-17T10:00:00Z")).map((i) => i.id);
+  assert.deepEqual(ids(), [1, 2, 6, 7]);
+  assert.deepEqual(ids({ types: new Set(["tv"]) }), [2]);
+  assert.deepEqual(ids({ types: new Set() }), []);
+  assert.deepEqual(ids({ acces: new Set(["location"]) }), [3, 5]);
+  assert.deepEqual(ids({ acces: new Set(["abo", "achat"]) }), [1, 2, 4, 6, 7]);
+  assert.deepEqual(ids({ acces: new Set() }), []);
+  // Nouveautés : arrivées sur une plateforme cochée, la plus récente d'abord.
+  assert.deepEqual(ids({ nouveautes: 7 }), [6]);
+  assert.deepEqual(ids({ nouveautes: 30 }), [6, 7]);
+  assert.deepEqual(ids({ nouveautes: 30, plateformes: new Set([8, 119]) }), [8, 6, 7]);
 });
 
 test("libellés des séries", () => {

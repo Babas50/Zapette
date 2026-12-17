@@ -74,17 +74,40 @@ class Reduction(unittest.TestCase):
             },
         )
         self.assertEqual((item["annee"], item["duree"], item["pays"], item["genres"]), (1999, 136, ["US"], [28, 878]))
-        self.assertFalse(item["ado"])
+        self.assertNotIn("ado", item)
         self.assertLessEqual(len(item["resume"]), cat.RESUME_MAX)
         self.assertTrue(item["affiche"].endswith("/w185/a.jpg"))
 
-    def test_serie_ado(self):
-        item = cat.reduire(
-            "tv",
-            {"id": 1, "name": "Lycée", "first_air_date": "2020-01-01", "status": "Ended", "keywords": {"results": [{"name": "High School"}]}},
-        )
-        self.assertTrue(item["ado"])
+    def test_serie(self):
+        item = cat.reduire("tv", {"id": 1, "name": "Lycée", "first_air_date": "2020-01-01", "status": "Ended"})
         self.assertEqual(item["statut"], "Ended")
+
+
+class Arrivees(unittest.TestCase):
+    def test_premier_releve_sans_nouveaute(self):
+        r = cat.suivre_arrivees(None, {"movie:1": {"abo": {8}}}, dt.date(2026, 12, 17))
+        self.assertEqual(r, {"debut": "2026-12-17", "titres": {"movie:1": {"8": [None, "2026-12-17"]}}})
+        self.assertEqual(cat.arrivees_recentes(r, "movie:1", {8}, dt.date(2026, 12, 17)), {})
+
+    def test_arrivee_puis_retour(self):
+        j1, j2, j3 = dt.date(2026, 12, 17), dt.date(2026, 12, 18), dt.date(2027, 1, 10)
+        r = cat.suivre_arrivees(None, {"movie:1": {"abo": {8}}}, j1)
+        # Le lendemain : le film passe aussi sur Prime, une série arrive ; location ignorée.
+        r = cat.suivre_arrivees(r, {"movie:1": {"abo": {8, 119}}, "tv:2": {"abo": {8}}, "movie:3": {"location": {2}}}, j2)
+        self.assertEqual(cat.arrivees_recentes(r, "movie:1", {8, 119}, j2), {"119": "2026-12-18"})
+        self.assertEqual(cat.arrivees_recentes(r, "tv:2", {8}, j2), {"8": "2026-12-18"})
+        self.assertNotIn("movie:3", r["titres"])
+        # Absente quelques semaines puis revenue : garde sa date d'arrivée.
+        r = cat.suivre_arrivees(r, {"tv:2": {"abo": {8}}}, j3)
+        self.assertEqual(r["titres"]["tv:2"]["8"], ["2026-12-18", "2027-01-10"])
+        self.assertEqual(cat.arrivees_recentes(r, "tv:2", {8}, j3), {"8": "2026-12-18"})
+        self.assertEqual(cat.arrivees_recentes(r, "tv:2", {8}, dt.date(2027, 1, 30)), {})
+        # Absente plus de 90 jours : oubliée, puis nouvelle arrivée si elle revient.
+        tard = dt.date(2027, 6, 1)
+        r = cat.suivre_arrivees(r, {}, tard)
+        self.assertNotIn("tv:2", r["titres"])
+        r = cat.suivre_arrivees(r, {"tv:2": {"abo": {8}}}, tard)
+        self.assertEqual(cat.arrivees_recentes(r, "tv:2", {8}, tard), {"8": "2027-06-01"})
 
 
 class Plateformes(unittest.TestCase):
@@ -176,7 +199,13 @@ class FauxClient:
     def get(self, chemin, **params):
         self.requetes += 1
         if chemin.startswith("/watch/providers/"):
-            return {"results": [{"provider_id": 8, "provider_name": "Netflix", "display_priorities": {"FR": 1}}]}
+            return {"results": [{"provider_id": 8, "provider_name": "Netflix", "display_priorities": {"FR": 1}},
+                                {"provider_id": 2, "provider_name": "Apple TV Store", "display_priorities": {"FR": 5}}]}
+        if chemin == "/discover/movie" and params["with_watch_monetization_types"] != "flatrate":
+            # Location : un film déjà en abonnement (101) et un autre (900).
+            return {"results": [{"id": 101}, {"id": 900}] if params["page"] == 1 and params["with_watch_monetization_types"] == "rent" else []}
+        if chemin == "/discover/tv" and params.get("with_watch_monetization_types") in ("rent", "buy"):
+            return {"results": []}
         if chemin == "/discover/movie":
             if params["page"] > 3:
                 return {"results": []}
@@ -198,8 +227,8 @@ class Construction(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             dossier = Path(d)
             maintenant = dt.datetime(2026, 12, 15, 5, 0, tzinfo=dt.timezone.utc)
-            bilan = cat.construire({"plateformes": ["Netflix"]}, dossier, FauxClient(), maintenant)
-            self.assertEqual(bilan["catalogue"], 61)
+            bilan = cat.construire({"plateformes": ["Netflix"], "boutiques": ["Apple TV Store"]}, dossier, FauxClient(), maintenant)
+            self.assertEqual(bilan["catalogue"], 62)
             series = {s["id"]: s for s in json.loads((dossier / "series.json").read_text())["series"]}
             # Série d'une plateforme et série populaire hors plateformes, toutes deux suivables.
             self.assertEqual(set(series), {106379, 153312})
@@ -209,3 +238,15 @@ class Construction(unittest.TestCase):
             self.assertNotIn(153312, [i["id"] for i in items])
             self.assertNotIn("_saisons", items[0])
             self.assertTrue((dossier / "cache-catalogue.json").exists())
+            par_id = {i["id"]: i for i in items}
+            self.assertEqual((par_id[101]["plateformes"], par_id[101]["location"]), ([8], [2]))
+            self.assertEqual((par_id[900].get("plateformes"), par_id[900]["location"]), (None, [2]))
+            # Premier relevé : aucune nouveauté.
+            self.assertFalse(any("arrivees" in i for i in items))
+            # Relevé suivant : le film 950, apparu, est une nouveauté.
+            client = FauxClient()
+            ancien = client.get
+            client.get = lambda chemin, **p: ({"results": [{"id": 950}]} if chemin == "/discover/movie" and p["with_watch_monetization_types"] == "flatrate" and p["page"] == 4 else ancien(chemin, **p))
+            cat.construire({"plateformes": ["Netflix"], "boutiques": ["Apple TV Store"]}, dossier, client, maintenant + dt.timedelta(days=1))
+            items = json.loads((dossier / "catalogue.json").read_text())["items"]
+            self.assertEqual([(i["id"], i["arrivees"]) for i in items if "arrivees" in i], [(950, {"8": "2026-12-16"})])

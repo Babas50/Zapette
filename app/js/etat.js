@@ -54,6 +54,9 @@ profil.masques.deja_vus ??= [];
 profil.masques.a_voir ??= [];
 profil.masques.a_revoir ??= [];
 profil.reglages ??= {};
+// Exclusions retirées (ados, asiatiques) : on oublie les anciens réglages.
+delete profil.reglages.exclure_ados;
+delete profil.reglages.exclure_asiatiques;
 // États des séries déjà vus par l'utilisateur, pour signaler les nouveautés.
 profil.etats_vus ??= {};
 

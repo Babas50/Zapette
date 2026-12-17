@@ -45,7 +45,7 @@ jobs:
           for essai in 1 2 3; do
             git fetch --quiet origin "$BRANCHE"
             git reset --quiet --mixed "origin/$BRANCHE"
-            git add data/catalogue.json data/series.json data/fournisseurs.json data/cache-catalogue.json
+            git add data/catalogue.json data/series.json data/fournisseurs.json data/cache-catalogue.json data/arrivees.json
             if git diff --cached --quiet; then
               echo "Aucun changement."
               exit 0
