@@ -64,49 +64,61 @@ test("recherche TNT : mots dans tout ordre, générique, programmes passés", ()
 });
 
 const item = (x) => ({ type: "movie", id: 1, titre: "T", genres: [28], plateformes: [8], pays: ["US"], langue: "en", note: 7, votes: 10, duree: 120, ...x });
-const criteres = (x = {}) => ({ texte: "", plateformes: new Set([8]), genres: new Set(["action"]), origines: new Set(L.ORIGINES.map((o) => o.cle)), types: new Set(["movie", "tv"]), acces: new Set(["abo"]), nouveautes: 0, tri: "populaire", revoir: false, ...x });
+const criteres = (x = {}) => ({ texte: "", plateformes: new Set([8]), genres: new Set(["action"]), types: new Set(["movie", "tv"]), acces: new Set(["abo"]), nouveautes: 0, tri: "populaire", listes: new Set(), ...x });
 const sansMasque = { pas_pour_nous: new Set(), deja_vus: new Set(), a_voir: new Set(), a_revoir: new Set() };
 
-test("exclusions des plateformes", () => {
+test("genres bloquants, note et durée", () => {
   const r = L.REGLAGES_DEFAUT;
-  assert.equal(L.raisonExclusion(item({ genres: [16, 28] }), r), "animation");
-  // Ados et asiatiques ne sont plus exclus ; note minimum 6,5 par défaut.
-  assert.equal(L.raisonExclusion(item({ ado: true, langue: "ko" }), r), null);
+  const defaut = new Set(L.GENRES_DEFAUT);
+  // Animation décochée par défaut : cachée même avec un genre coché.
+  assert.equal(L.raisonExclusion(item({ genres: [16, 28] }), r, defaut), "animation");
+  assert.equal(L.raisonExclusion(item({ genres: [16, 28] }), r, new Set([...defaut, "animation"])), null);
+  assert.equal(L.raisonExclusion(item({ type: "tv", genres: [10762, 18] }), r, defaut), "séries pour enfants");
+  assert.equal(L.raisonExclusion(item({ type: "tv", genres: [10763] }), r, defaut), "talk-show et info");
+  // Familial et Feuilleton sont des genres ordinaires : jamais bloquants.
+  assert.equal(L.raisonExclusion(item({ genres: [10751, 28] }), r, defaut), null);
+  assert.equal(L.raisonExclusion(item({ type: "tv", genres: [10766, 18] }), r, defaut), null);
+  // Note minimum 6,5 par défaut ; durée maximum des films seulement.
   assert.equal(L.raisonExclusion(item({ note: 6.4 }), r), "note");
   assert.equal(L.raisonExclusion(item({ note: 6.4 }), { note_min: 6 }), null);
   assert.equal(L.raisonExclusion(item({ duree: 170 }), { duree_max: 150 }), "durée");
   assert.equal(L.raisonExclusion(item({ type: "tv", duree: 170 }), { duree_max: 150 }), null);
-  assert.equal(L.raisonExclusion(item({ genres: [16] }), { exclure_animation: false }), null);
-  // Jeunesse : séries « Enfants » seulement, le genre Familial n'est plus exclu.
-  assert.equal(L.raisonExclusion(item({ genres: [10751, 28] }), r), null);
-  assert.equal(L.raisonExclusion(item({ type: "tv", genres: [10762] }), r), "jeunesse");
-  assert.equal(L.raisonExclusion(item({ type: "tv", genres: [10762] }), { exclure_jeunesse: false }), null);
+});
+
+test("anciens réglages convertis en genres", () => {
+  // Réglages par défaut d'avant : animation, jeunesse, téléréalité, talk-show cachés.
+  assert.deepEqual(L.migrerGenres(undefined, {}), L.GENRES_DEFAUT);
+  // Animation montrée, Horreur exclue à la main, genres d'avant gardés.
+  assert.deepEqual(L.migrerGenres(["action", "horreur", "thriller"], { exclure_animation: false, genres_exclus: [27, 10764, 10767] }), ["action", "thriller", "animation"]);
+  // Téléréalité et talk-show plus exclus : cochés.
+  assert.deepEqual(L.migrerGenres(["drame"], { genres_exclus: [] }), ["drame", "telerealite", "talkshow"]);
+  // Une clé inconnue est ignorée.
+  assert.deepEqual(L.migrerGenres(["inconnu", "drame"], {}), ["drame"]);
 });
 
 test("filtrage du catalogue", () => {
   const items = [item({ id: 1, votes: 5 }), item({ id: 2, votes: 9, genres: [35] }), item({ id: 3, votes: 7, plateformes: [119] }), item({ id: 4, votes: 8, pays: ["FR"] })];
   assert.deepEqual(L.filtrerCatalogue(items, criteres(), {}, sansMasque).map((x) => x.id), [4, 1]);
-  assert.deepEqual(L.filtrerCatalogue(items, criteres({ origines: new Set(["FR"]) }), {}, sansMasque).map((x) => x.id), [4]);
   assert.deepEqual(L.filtrerCatalogue(items, criteres({ plateformes: new Set() }), {}, sansMasque), []);
+  const tous = [item({ id: 1, votes: 4 }), item({ id: 2, votes: 3 }), item({ id: 3, votes: 2 }), item({ id: 4, votes: 1 })];
   const masques = { pas_pour_nous: new Set(["movie:4"]), deja_vus: new Set(["movie:1"]), a_voir: new Set(["movie:3"]), a_revoir: new Set(["movie:2"]) };
-  assert.deepEqual(L.filtrerCatalogue(items, criteres({ revoir: "a_revoir" }), {}, masques).map((x) => x.id), [2]);
-  assert.deepEqual(L.filtrerCatalogue(items, criteres({ revoir: "a_voir" }), {}, masques).map((x) => x.id), [3]);
-  assert.deepEqual(L.filtrerCatalogue(items, criteres(), {}, masques).map((x) => x.id), []);
-  // Les quatre listes ont chacune leur pastille.
-  assert.deepEqual(L.filtrerCatalogue(items, criteres({ revoir: "deja_vus" }), {}, masques).map((x) => x.id), [1]);
-  assert.deepEqual(L.filtrerCatalogue(items, criteres({ revoir: "pas_pour_nous" }), {}, masques).map((x) => x.id), [4]);
+  // Par défaut, les titres des quatre listes sont cachés.
+  assert.deepEqual(L.filtrerCatalogue(tous, criteres(), {}, masques).map((x) => x.id), []);
+  // « Montrer aussi » : les listes cochées reviennent, avec les mêmes filtres que les autres.
+  assert.deepEqual(L.filtrerCatalogue(tous, criteres({ listes: new Set(["a_voir", "deja_vus"]) }), {}, masques).map((x) => x.id), [1, 3]);
+  assert.deepEqual(L.filtrerCatalogue(tous, criteres({ listes: new Set(["a_voir"]), genres: new Set(["comedie"]) }), {}, masques).map((x) => x.id), []);
   assert.equal(L.listeDuTitre("movie:1", masques), "deja_vus");
   assert.equal(L.listeDuTitre("movie:9", masques), null);
   // Recherche par titre : on retrouve les titres rangés dans une liste.
   const nommes = [item({ id: 1, titre: "Dune" }), item({ id: 5, titre: "Dune : deuxième partie" })];
   assert.deepEqual(L.titresEnListe(nommes, "dune", masques).map((x) => [x.item.id, x.liste]), [[1, "deja_vus"]]);
   assert.deepEqual(L.titresEnListe(nommes, "", masques), []);
-  // « À revoir » : seulement cette liste, sans filtre de genre ni exclusion.
-  assert.deepEqual(L.filtrerCatalogue(items, criteres({ revoir: true }), L.REGLAGES_DEFAUT, masques).map((x) => x.id), [2]);
-  // Hors filtre, un titre « À revoir » disparaît des résultats comme les autres listes.
-  assert.deepEqual(L.filtrerCatalogue(items, criteres({ genres: new Set(["comedie"]) }), {}, masques).map((x) => x.id), []);
-  // La recherche par titre ignore les genres cochés.
+  // La recherche par titre ignore les genres cochés, sauf les genres bloquants.
   assert.deepEqual(L.filtrerCatalogue(items, criteres({ texte: "t" }), {}, sansMasque).map((x) => x.id), [2, 4, 1]);
+  const anime = [item({ id: 7, titre: "Coco", genres: [16, 12] })];
+  assert.deepEqual(L.filtrerCatalogue(anime, criteres({ genres: new Set(["aventure"]) }), {}, sansMasque), []);
+  assert.deepEqual(L.filtrerCatalogue(anime, criteres({ texte: "coco", genres: new Set(["aventure"]) }), {}, sansMasque), []);
+  assert.deepEqual(L.filtrerCatalogue(anime, criteres({ genres: new Set(["aventure", "animation"]) }), {}, sansMasque).map((x) => x.id), [7]);
 });
 
 test("films et séries, accès, nouveautés", () => {

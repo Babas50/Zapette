@@ -16,6 +16,8 @@ export const ICONES = {
   plus: '<path d="M12 5v14M5 12h14"/>',
   oeil: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   non: '<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',
+  filtre: '<path d="M4 5h16l-6 8v6l-4-2v-4z"/>',
+  liste: '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
 };
 
 export function icone(nom, taille = 20) {

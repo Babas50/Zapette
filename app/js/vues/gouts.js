@@ -1,28 +1,23 @@
-// Onglet « Réglages » : exclusions (plateformes seulement), titres masqués,
-// à propos. Tout reste sur ce téléphone : chacun a son profil.
-import { appliquerSauvegarde, exporterProfil, LISTES, LISTES_A_REGARDER, modifier, NOMS_LISTES, preferences, protegerStockage, stockageProtege } from "../etat.js";
-import { dateFr, GENRES_EXCLUS_POSSIBLES, heureParis, jourParis, lireSauvegarde, nomSauvegarde, NOMS_GENRES, REGLAGES_DEFAUT, resumeProfil } from "../logique.js";
+// Onglet « Réglages » : liens vers les filtres et les listes, alertes séries,
+// sauvegarde, à propos. Tout reste sur ce téléphone : chacun a son profil.
+import { appliquerSauvegarde, exporterProfil, LISTES, NOMS_LISTES, preferences, protegerStockage, stockageProtege } from "../etat.js";
+import { dateFr, heureParis, jourParis, lireSauvegarde, nomSauvegarde, resumeProfil } from "../logique.js";
 import { e, feuille, fermerFeuille, html, icone, toast } from "../ui.js";
-
-const r = () => ({ ...REGLAGES_DEFAUT, ...preferences().reglages });
-
-function regler(cle, valeur) {
-  modifier((p) => { p.reglages[cle] = valeur; });
-}
 
 export function gouts(page) {
   const m = preferences().masques;
   page.innerHTML = `
     <div><h1>Réglages</h1><p class="sous-titre">Votre profil, gardé sur ce téléphone</p></div>
-    <h2>Recherche plateformes</h2>
+    <h2>Recherche et listes</h2>
     <div class="groupe">
-      <div class="reglage"><a class="corps" href="#/gouts/exclusions"><span class="titre">Exclusions avancées</span><small>Genres, durée, vos listes (${LISTES.reduce((n, l) => n + m[l].length, 0)})</small></a>${icone("droite", 18)}</div>
+      <div class="reglage"><a class="corps" href="#/recherche/filtres"><span class="titre">Filtres de la Recherche</span><small>Plateformes, genres, note, durée, listes à montrer</small></a>${icone("droite", 18)}</div>
+      <div class="reglage"><a class="corps" href="#/listes"><span class="titre">Mes listes</span><small>Séries suivies, À voir, À revoir, Déjà vus, Pas pour moi (${LISTES.reduce((n, l) => n + m[l].length, 0)} titres)</small></a>${icone("droite", 18)}</div>
     </div>
-    <p class="note">Ces réglages ne concernent que la recherche sur les plateformes. Le guide TV n'a aucune exclusion. Plateformes, accès (abonnement, location, achat), nouveautés, note minimum, animation et jeunesse se règlent dans les filtres de l'onglet Recherche.</p>
+    <p class="note">Le guide TV n'a aucun filtre de genre : ces réglages ne concernent que la recherche sur les plateformes.</p>
 
     <h2>Alertes séries</h2>
     <div class="groupe" style="padding:12px 14px">
-      <p class="note" style="font-size:14px;color:var(--texte);margin:0">Quand une saison est annoncée, commence, ou qu'une série est annulée ou terminée, l'onglet Séries affiche une pastille et la série est marquée « Nouveau ». Les états sont mis à jour chaque nuit.</p>
+      <p class="note" style="font-size:14px;color:var(--texte);margin:0">Quand une saison est annoncée, commence, ou qu'une série est annulée ou terminée, l'onglet Mes listes affiche une pastille et la série est marquée « Nouveau ». Les états sont mis à jour chaque nuit.</p>
       <p class="note" style="margin-top:8px">Pas de notification sur le téléphone : vous le voyez en ouvrant l'appli.</p>
     </div>
 
@@ -129,78 +124,6 @@ function confirmerImport(sauvegarde, valider) {
 
 function retour(titre, sous) {
   return `<div><a href="#/gouts" class="note" style="text-decoration:none">‹ Réglages</a><h1 style="margin-top:6px">${e(titre)}</h1>${sous ? `<p class="sous-titre">${e(sous)}</p>` : ""}</div>`;
-}
-
-// --------------------------------------------------------------- exclusions
-
-export function exclusions(page) {
-  const reg = r();
-  const m = preferences().masques;
-  page.innerHTML = `
-    ${retour("Exclusions avancées", "Recherche plateformes uniquement")}
-    <h2>Genres exclus</h2>
-    <div class="etiquettes genres"></div>
-    <h2>Durée maximum des films</h2>
-    <select data-r="duree_max"><option value="0">Pas de maximum</option><option value="105">1 h 45</option><option value="120">2 h</option><option value="150">2 h 30</option><option value="180">3 h</option></select>
-    <h2>Vos listes</h2>
-    <div class="groupe">
-      ${[["a_voir", "pastille « À voir » dans Recherche"], ["a_revoir", "pastille « À revoir » dans Recherche"], ["deja_vus", "pastille « Déjà vus » dans Recherche"], ["pas_pour_nous", "pastille « Pas pour moi » dans Recherche"]].map(([l, aide]) =>
-        `<div class="reglage"><button class="corps" data-liste="${l}" style="all:unset;flex:1;cursor:pointer"><span class="titre">${NOMS_LISTES[l]}</span><small style="display:block;color:var(--doux);font-size:12px">${m[l].length} titre${m[l].length > 1 ? "s" : ""} : ${aide}</small></button>${icone("droite", 18)}</div>`).join("")}
-    </div>
-    <p class="note">Un titre n'est que dans une liste à la fois, et il disparaît des résultats de la Recherche. La note minimum se règle dans l'onglet Recherche, filtre « Note TMDB ».</p>`;
-
-  const zone = page.querySelector(".genres");
-  const dessinerGenres = () => {
-    const exclus = r().genres_exclus || [];
-    zone.innerHTML = "";
-    for (const g of exclus) {
-      const b = html(`<button class="pastille" aria-pressed="true">${e(NOMS_GENRES[g] || g)} ${icone("croix", 14)}</button>`);
-      b.setAttribute("aria-label", `Retirer ${NOMS_GENRES[g]}`);
-      b.addEventListener("click", () => { regler("genres_exclus", exclus.filter((x) => x !== g)); dessinerGenres(); });
-      zone.append(b);
-    }
-    const ajout = html(`<button class="pastille">${icone("plus", 14)} Ajouter</button>`);
-    ajout.addEventListener("click", () => {
-      const options = Object.entries(NOMS_GENRES).map(([id, nom]) => [Number(id), nom]).filter(([id]) => !exclus.includes(id))
-        .sort((a, b) => (GENRES_EXCLUS_POSSIBLES.includes(b[0]) - GENRES_EXCLUS_POSSIBLES.includes(a[0])) || a[1].localeCompare(b[1], "fr"));
-      const contenu = html(`<div class="cases" style="padding:0"></div>`);
-      for (const [id, nom] of options) {
-        const b = html(`<button class="carte"><span class="corps">${e(nom)}</span>${icone("plus", 18)}</button>`);
-        b.addEventListener("click", () => { regler("genres_exclus", [...(r().genres_exclus || []), id]); history.back(); dessinerGenres(); });
-        contenu.append(b);
-      }
-      feuille("Exclure un genre", contenu);
-    });
-    zone.append(ajout);
-  };
-  dessinerGenres();
-
-  for (const s of page.querySelectorAll("select[data-r]")) {
-    s.value = String(reg[s.dataset.r] || 0);
-    s.addEventListener("change", () => regler(s.dataset.r, Number(s.value)));
-  }
-  for (const b of page.querySelectorAll("[data-liste]")) b.addEventListener("click", () => listeMasques(b.dataset.liste, () => exclusions(page)));
-}
-
-function listeMasques(nom, apres) {
-  const contenu = html(`<div class="liste"></div>`);
-  const dessiner = () => {
-    const l = preferences().masques[nom];
-    contenu.innerHTML = l.length ? "" : `<div class="vide">Aucun titre.</div>`;
-    for (const x of l) {
-      const [type, id] = x.cle.split(":");
-      const ligneEl = html(`<div class="carte"><a class="corps" href="https://www.themoviedb.org/${type}/${id}" target="_blank" rel="noopener" style="text-decoration:none"><div class="titre">${e(x.titre)}</div><div class="meta">${type === "movie" ? "Film" : "Série"}</div></a><button class="bouton">${LISTES_A_REGARDER.includes(nom) ? "Retirer" : "Remettre"}</button></div>`);
-      ligneEl.querySelector("button").addEventListener("click", () => {
-        modifier((p) => { p.masques[nom] = p.masques[nom].filter((y) => y.cle !== x.cle); });
-        toast(`« ${x.titre} » remis dans les résultats.`);
-        dessiner();
-        apres();
-      });
-      contenu.append(ligneEl);
-    }
-  };
-  dessiner();
-  feuille(NOMS_LISTES[nom], contenu);
 }
 
 // ---------------------------------------------------------------- à propos

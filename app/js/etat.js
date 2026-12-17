@@ -6,6 +6,8 @@
 // sur ce téléphone, dans le stockage local du navigateur : chacun a le sien,
 // et rien n'est envoyé nulle part.
 
+import { GENRES_DEFAUT, migrerGenres } from "./logique.js";
+
 export const DEPOT = "Babas50/Zapette";
 export const BRANCHE = "main";
 
@@ -48,7 +50,8 @@ const profil = lire(CLE_PROFIL, {});
 profil.series_suivies ??= [];
 // Quatre listes exclusives (un titre dans une seule) : « Pas pour moi » (clé
 // historique pas_pour_nous), « Déjà vus », « À voir » et « À revoir ». Toutes
-// retirent le titre des résultats de la Recherche ; chacune a sa pastille.
+// retirent le titre des résultats de la Recherche, sauf si le filtre « Mes listes »
+// demande de les montrer. Elles se consultent dans l'onglet Mes listes.
 profil.masques ??= {};
 profil.masques.pas_pour_nous ??= [];
 profil.masques.deja_vus ??= [];
@@ -60,6 +63,28 @@ delete profil.reglages.exclure_ados;
 delete profil.reglages.exclure_asiatiques;
 // États des séries déjà vus par l'utilisateur, pour signaler les nouveautés.
 profil.etats_vus ??= {};
+migrer();
+
+/**
+ * Anciens réglages (interrupteurs animation et jeunesse, genres exclus des Réglages)
+ * convertis une fois en genres cochés de la Recherche. Rejoué après un import.
+ */
+function migrer() {
+  if (local.recherche?.genres_v2) return;
+  local.recherche = { ...(local.recherche || {}), genres: migrerGenres(local.recherche?.genres, profil.reglages), genres_v2: true };
+  delete local.recherche.origines;
+  delete local.recherche.revoir;
+  delete profil.reglages.exclure_animation;
+  delete profil.reglages.exclure_jeunesse;
+  delete profil.reglages.genres_exclus;
+  ecrire(CLE_PROFIL, profil);
+  sauverLocal();
+}
+
+/** Genres cochés dans les filtres de la Recherche (Set de clés). */
+export function genresRecherche() {
+  return new Set(local.recherche?.genres || GENRES_DEFAUT);
+}
 
 export const preferences = () => profil;
 
@@ -82,10 +107,8 @@ export function masques() {
 
 export const LISTES = ["pas_pour_nous", "deja_vus", "a_voir", "a_revoir"];
 export const NOMS_LISTES = { pas_pour_nous: "Pas pour moi", deja_vus: "Déjà vus", a_voir: "À voir", a_revoir: "À revoir" };
-/** Listes de titres à regarder (on les « retire », on « remet » les autres). */
-export const LISTES_A_REGARDER = ["a_voir", "a_revoir"];
-/** Ordre des pastilles de listes dans la Recherche. */
-export const LISTES_PASTILLES = ["a_voir", "a_revoir", "deja_vus", "pas_pour_nous"];
+/** Ordre d'affichage des listes (pastilles de Mes listes, filtres de la Recherche). */
+export const LISTES_ORDRE = ["a_voir", "a_revoir", "deja_vus", "pas_pour_nous"];
 
 /** Liste où se trouve le titre, ou null. */
 export function listeDe(item) {
@@ -179,4 +202,5 @@ export function appliquerSauvegarde({ profil: nouveau, affichage }) {
   for (const k of Object.keys(local)) delete local[k];
   Object.assign(local, structuredClone(affichage));
   sauverLocal();
+  migrer();
 }

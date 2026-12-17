@@ -200,3 +200,24 @@ textarea, input[type="password"], input[type="text"].saisie { width: 100%; backg
 .comparaison td { padding: 7px 0; border-top: 1px solid var(--bord); text-align: right; }
 .comparaison td:first-child { text-align: left; }
 .comparaison td + td, .comparaison th + th { width: 30%; }
+
+/* ------------------------------------------------- recherche : filtres */
+.pastille .compte, .compte { background: var(--accent); color: var(--fond); border-radius: 9px; padding: 0 7px; font-size: 12px; font-weight: 700; line-height: 18px; }
+.pastille.actif { border-color: var(--accent); color: var(--accent); }
+.choix-pastille { flex: none; min-height: 38px; border-radius: 999px; font-size: 13px; }
+.resume-filtres { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.resume-filtres .etiquette { font-weight: 500; }
+.lien { margin-left: auto; background: none; border: 0; padding: 6px 0; color: var(--accent); font-size: 13px; }
+.entete-filtres { display: flex; align-items: center; justify-content: space-between; }
+.entete-filtres .fermer { background: none; border: 0; padding: 8px; }
+.groupe-filtres { padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; }
+.intitule { font-size: 12px; color: var(--doux); text-transform: uppercase; letter-spacing: .5px; font-weight: 600; margin-top: 4px; }
+.puces { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0; }
+.puce { min-height: 38px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--bord); background: transparent; font-size: 13.5px; font-weight: 600; }
+.puce[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--fond); }
+.puce.bloquant { border-style: dashed; }
+.puce.bloquant[aria-pressed="true"] { border-style: solid; }
+.groupe select { min-width: 140px; }
+.barre-bas { position: sticky; bottom: calc(var(--nav) + env(safe-area-inset-bottom)); display: flex; gap: 8px; padding: 12px 0; background: var(--fond); }
+.barre-bas .bouton { flex: 1; }
+.barre-bas .bouton.plein { flex: 2; }

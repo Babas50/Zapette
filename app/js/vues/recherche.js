@@ -1,12 +1,15 @@
-// Onglet « Recherche » : plateformes de streaming, avec les exclusions et les quatre listes.
-import { LISTES_PASTILLES, NOMS_LISTES, basculerMasque, basculerSuivi, donnees, listeDe, local, masques, modifier, preferences, sauverLocal, suivie } from "../etat.js";
+// Onglet « Recherche » : plateformes de streaming. Les filtres sont sur une page
+// à part (#/recherche/filtres) ; l'écran de résultats n'en montre qu'un résumé.
+// Les titres des quatre listes sont cachés, sauf ceux des listes cochées dans les filtres.
+import { LISTES_ORDRE, NOMS_LISTES, basculerMasque, basculerSuivi, donnees, listeDe, local, masques, modifier, preferences, sauverLocal, suivie } from "../etat.js";
 import {
-  ACCES, arriveeSur, cleItem, dateFr, filtrerCatalogue, GENRES, heureParis, jourParis, libelleEtat, NOMS_GENRES, NOTES, noteFr, NOUVEAUTES,
-  ORIGINES, PAYS_COURTS, raisonExclusion, REGLAGES_DEFAUT, titresEnListe, TYPES,
+  ACCES, arriveeSur, cleItem, dateFr, DUREES, duree, filtrerCatalogue, GENRES, GENRES_DEFAUT, heureParis, jourParis, libelleEtat, NOMS_GENRES, NOTES, noteFr,
+  PAYS_COURTS, raisonExclusion, REGLAGES_DEFAUT, titresEnListe, TYPES,
 } from "../logique.js";
 import { chargement, e, erreurDonnees, feuille, html, icone, image, pied, toast } from "../ui.js";
 
 const PAR_PAGE = 30;
+let depuisRecherche = false; // la page Filtres a été ouverte depuis la Recherche (retour arrière possible)
 
 function criteres(catalogue) {
   const c = local.recherche || {};
@@ -15,23 +18,68 @@ function criteres(catalogue) {
     texte: c.texte || "",
     plateformes: new Set(ids.filter((p) => !(c.plateformes_off || []).includes(p))),
     tous: ids,
-    genres: new Set(c.genres || GENRES.filter((g) => g.defaut).map((g) => g.cle)),
-    origines: new Set(c.origines || ORIGINES.map((o) => o.cle)),
+    genres: new Set(c.genres || GENRES_DEFAUT),
     // Ancien choix unique Tout / Films / Séries repris s'il existe.
     types: new Set(c.types || (c.type && c.type !== "tous" ? [c.type] : TYPES.map((t) => t.cle))),
     acces: new Set(c.acces || ["abo"]),
     nouveautes: [7, 30].includes(c.nouveautes) ? c.nouveautes : 0,
     tri: c.tri || "populaire",
-    revoir: c.revoir === true ? "a_revoir" : LISTES_PASTILLES.includes(c.revoir) ? c.revoir : false,
+    listes: new Set((c.listes || []).filter((l) => LISTES_ORDRE.includes(l))),
   };
 }
 
 function sauverCriteres(c) {
   local.recherche = {
-    ...c, plateformes: undefined, tous: undefined, type: undefined, plateformes_off: c.tous.filter((p) => !c.plateformes.has(p)),
-    genres: [...c.genres], origines: [...c.origines], types: [...c.types], acces: [...c.acces],
+    ...local.recherche, texte: c.texte, tri: c.tri, nouveautes: c.nouveautes, type: undefined, revoir: undefined, origines: undefined,
+    plateformes_off: c.tous.filter((p) => !c.plateformes.has(p)),
+    genres: [...c.genres], types: [...c.types], acces: [...c.acces], listes: [...c.listes], genres_v2: true,
   };
   sauverLocal();
+}
+
+const reglages = () => ({ ...REGLAGES_DEFAUT, ...preferences().reglages });
+const memes = (a, b) => a.size === b.size && [...a].every((x) => b.has(x));
+
+/** Filtres qui s'écartent du réglage par défaut (pour le compteur du bouton Filtres). */
+function filtresModifies(c) {
+  const r = reglages();
+  return [
+    c.plateformes.size !== c.tous.length,
+    !memes(c.acces, new Set(["abo"])),
+    !memes(c.genres, new Set(GENRES_DEFAUT)),
+    r.note_min !== REGLAGES_DEFAUT.note_min,
+    r.duree_max !== REGLAGES_DEFAUT.duree_max,
+    c.listes.size > 0,
+  ].filter(Boolean).length;
+}
+
+/** Remet les filtres de la page Filtres à leur valeur par défaut. */
+function reinitialiser(c) {
+  c.tous.forEach((p) => c.plateformes.add(p));
+  c.acces = new Set(["abo"]);
+  c.genres = new Set(GENRES_DEFAUT);
+  c.listes = new Set();
+  sauverCriteres(c);
+  modifier((p) => { p.reglages.note_min = REGLAGES_DEFAUT.note_min; p.reglages.duree_max = REGLAGES_DEFAUT.duree_max; });
+}
+
+/** Étiquettes du résumé des filtres, sous les boutons. */
+function resumeFiltres(c, catalogue) {
+  const r = reglages();
+  const nomCourt = (id) => nomPlateforme(catalogue, id).replace("Amazon Prime Video", "Prime").replace(" Plus", "+");
+  const t = [];
+  if (!c.plateformes.size) t.push("Aucune plateforme");
+  else if (c.plateformes.size === c.tous.length) t.push("Toutes vos plateformes");
+  else t.push([...c.plateformes].map(nomCourt).join(", "));
+  if (c.acces.has("location")) t.push("Location");
+  if (c.acces.has("achat")) t.push("Achat");
+  if (!c.acces.has("abo")) t.push("Sans abonnement");
+  if (r.note_min) t.push(`Note ${String(r.note_min).replace(".", ",")}+`);
+  if (r.duree_max) t.push(`${duree(r.duree_max)} max`);
+  if (!memes(c.genres, new Set(GENRES_DEFAUT))) t.push("Genres modifiés");
+  else t.push("Sans animation");
+  if (c.listes.size) t.push(`Avec ${[...c.listes].map((l) => NOMS_LISTES[l]).join(", ")}`);
+  return t;
 }
 
 function nomPlateforme(catalogue, id) {
@@ -63,6 +111,7 @@ export function ligneInfos(item) {
 }
 
 // Boutons des listes : « Pas pour moi », « Déjà vu », « À voir », « À revoir ».
+// Le bouton de la liste du titre est en couleur.
 function boutonsListes(item, icones = true) {
   const l = listeDe(item);
   const b = (cle, nom, ic) => `<button class="bouton" data-a="${cle}" aria-pressed="${l === cle}"${l === cle ? ' style="border-color:var(--accent);color:var(--accent)"' : ""}>${icones ? `${icone(ic, 16)} ` : ""}${nom}</button>`;
@@ -118,154 +167,49 @@ export async function recherche(page) {
   let catalogue;
   try { catalogue = await donnees("catalogue"); } catch (err) { erreurDonnees(page, "le catalogue des plateformes", err); return; }
   const c = criteres(catalogue);
-  let ouvert = null;
   let limite = PAR_PAGE;
+  const n = filtresModifies(c);
+  const typeActif = c.types.size === 2 ? "tous" : [...c.types][0] || "tous";
 
   page.innerHTML = `
     <div><h1>Recherche</h1><p class="sous-titre">Plateformes de streaming</p></div>
     <label class="champ">${icone("loupe")}<span class="sr">Rechercher un titre</span>
       <input type="search" placeholder="Un titre de film ou de série" value="${e(c.texte)}" enterkeyhint="search"></label>
-    <div class="filtres"></div>
-    <div class="pastilles" role="group" aria-label="Listes et tri">
-      ${LISTES_PASTILLES.map((l) => `<button class="pastille" data-revoir="${l}">${NOMS_LISTES[l]}</button>`).join("")}
-      <select data-tri aria-label="Trier par" style="min-height:38px;border-radius:999px"><option value="populaire">Populaires</option><option value="note">Mieux notés</option><option value="recent">Plus récents</option></select>
+    <div class="bascule" role="group" aria-label="Films et séries">
+      ${[["tous", "Tout"], ["movie", "Films"], ["tv", "Séries"]].map(([v, nom]) => `<button data-type="${v}" aria-pressed="${typeActif === v}">${nom}</button>`).join("")}
     </div>
+    <div class="pastilles" role="group" aria-label="Filtres et tri">
+      <a class="pastille bouton-filtres${n ? " actif" : ""}" href="#/recherche/filtres">${icone("filtre", 16)} Filtres${n ? ` <span class="compte">${n}</span>` : ""}</a>
+      <select data-nouveautes aria-label="Nouveautés" class="choix-pastille"><option value="0">Toutes dates</option><option value="7">Nouveautés 7 j</option><option value="30">Nouveautés 30 j</option></select>
+      <select data-tri aria-label="Trier par" class="choix-pastille"><option value="populaire">Populaires</option><option value="note">Mieux notés</option><option value="recent">Plus récents</option></select>
+    </div>
+    <div class="resume-filtres">${resumeFiltres(c, catalogue).map((t) => `<span class="etiquette">${e(t)}</span>`).join("")}${n ? '<button class="lien" data-reinitialiser>Réinitialiser</button>' : ""}</div>
     <p class="note rappel"></p>
     <div class="resultats liste"></div>
     ${pied([`Catalogue mis à jour le ${dateFr(jourParis(new Date(catalogue.genere_le)))} à ${heureParis(new Date(catalogue.genere_le))}.`, ...catalogue.attribution])}`;
 
-  const filtres = page.querySelector(".filtres");
   const resultats = page.querySelector(".resultats");
   page.querySelector("[data-tri]").value = c.tri;
-
-  // Animation et jeunesse : gardés dans le profil (mêmes clés qu'avant), réglés ici.
-  const reglagesMasquer = () => ({ ...REGLAGES_DEFAUT, ...preferences().reglages });
-  const masquer = new Set([reglagesMasquer().exclure_animation && "animation", reglagesMasquer().exclure_jeunesse && "jeunesse"].filter(Boolean));
-  const sauverMasquer = () => modifier((p) => { p.reglages.exclure_animation = masquer.has("animation"); p.reglages.exclure_jeunesse = masquer.has("jeunesse"); });
-
-  const noteMin = () => ({ ...REGLAGES_DEFAUT, ...preferences().reglages }).note_min;
-  const boutiques = (catalogue.boutiques || []).map((b) => b.nom).join(", ");
-  const depuis = catalogue.nouveautes_depuis ? dateFr(catalogue.nouveautes_depuis) : null;
-
-  // Filtres à cases (ensemble) ou à choix unique (lire, ecrire).
-  const definitions = [
-    {
-      cle: "plateformes", nom: "Mes plateformes",
-      options: catalogue.plateformes.map((p) => ({ v: p.id, nom: p.nom })),
-      ensemble: c.plateformes,
-      note: "Cochez vos abonnements : les titres des autres plateformes sont masqués. Pour ajouter un service absent de la liste, il faut l'ajouter dans le fichier config/zapette.json du dépôt.",
-    },
-    { cle: "types", nom: "Films et séries", options: TYPES.map((t) => ({ v: t.cle, nom: t.nom })), ensemble: c.types, tous: "Films et séries" },
-    {
-      cle: "acces", nom: "Accès", options: ACCES.map((a) => ({ v: a.cle, nom: a.nom })), ensemble: c.acces, tous: "Tous",
-      note: `Location et achat : ${boutiques || "aucune boutique"}, sans les prix. Les plateformes cochées ne s'appliquent qu'à l'abonnement.`,
-    },
-    {
-      cle: "nouveautes", nom: "Nouveautés", options: NOUVEAUTES,
-      lire: () => c.nouveautes, ecrire: (v) => { c.nouveautes = v; sauverCriteres(c); },
-      note: `Titres arrivés sur vos plateformes d'abonnement. TMDB ne donne pas la date d'arrivée : Zapette la relève chaque nuit${depuis ? ` depuis le ${depuis}` : ""}. Un titre ancien qui devient populaire peut être compté comme arrivé.`,
-    },
-    {
-      cle: "note", nom: "Note TMDB", options: NOTES.map((n) => ({ v: n, nom: noteFr(n) })),
-      lire: noteMin, ecrire: (v) => modifier((p) => { p.reglages.note_min = v; }),
-      note: "Note minimum des spectateurs TMDB, sur 10.",
-    },
-    { cle: "genres", nom: "Genres", options: GENRES.map((g) => ({ v: g.cle, nom: g.nom })), ensemble: c.genres },
-    {
-      cle: "masquer", nom: "Animation et jeunesse",
-      options: [{ v: "animation", nom: "Masquer l'animation et les dessins animés" }, { v: "jeunesse", nom: "Masquer les séries pour enfants" }],
-      ensemble: masquer, sauver: sauverMasquer, tous: "Masquées", aucun: "Affichées", resume: () => (masquer.has("animation") ? "Animation masquée" : "Jeunesse masquée"),
-      note: "Cochées par défaut. Les films familiaux ne sont plus masqués. Le réglage Animation vaut aussi pour les sorties en salles de l'onglet Actus.",
-    },
-    { cle: "origines", nom: "Origine", options: ORIGINES.map((o) => ({ v: o.cle, nom: o.nom })), ensemble: c.origines },
-  ];
-
-  function resume(d) {
-    if (d.lire) return d.options.find((o) => o.v === d.lire())?.nom || "";
-    if (d.ensemble.size === d.options.length) return d.tous || "Toutes";
-    if (!d.ensemble.size) return d.aucun || "Aucune";
-    if (d.resume) return d.resume();
-    return d.options.filter((o) => d.ensemble.has(o.v)).map((o) => o.nom).join(", ");
-  }
-
-  function choixUnique(d, bloc) {
-    const zone = html(`<div class="cases" role="radiogroup" aria-label="${e(d.nom)}"></div>`);
-    for (const o of d.options) {
-      const l = html(`<label class="case"><input type="radio" name="f-${d.cle}" ${d.lire() === o.v ? "checked" : ""}> ${e(o.nom)}</label>`);
-      l.querySelector("input").addEventListener("change", () => {
-        d.ecrire(o.v);
-        bloc.querySelector(".resume").textContent = resume(d);
-        limite = PAR_PAGE;
-        dessinerResultats();
-      });
-      zone.append(l);
-    }
-    if (d.note) zone.append(html(`<p class="note" style="margin-top:8px">${e(d.note)}</p>`));
-    return zone;
-  }
-
-  const sauver = (d) => (d.sauver ? d.sauver() : sauverCriteres(c));
-
-  function dessinerFiltres() {
-    filtres.innerHTML = "";
-    for (const d of definitions) {
-      const bloc = html(`<div class="filtre" data-ouvert="${ouvert === d.cle}">
-        <button aria-expanded="${ouvert === d.cle}"><span class="nom">${e(d.nom)}</span><span class="resume">${e(resume(d))}</span>${icone("chevron", 18)}</button>
-      </div>`);
-      bloc.firstElementChild.addEventListener("click", () => { ouvert = ouvert === d.cle ? null : d.cle; dessinerFiltres(); dessinerResultats(); });
-      if (ouvert === d.cle && d.lire) bloc.append(choixUnique(d, bloc));
-      else if (ouvert === d.cle) {
-        const cases = html(`<div class="cases"></div>`);
-        for (const o of d.options) {
-          const l = html(`<label class="case"><input type="checkbox" ${d.ensemble.has(o.v) ? "checked" : ""}> ${e(o.nom)}</label>`);
-          l.querySelector("input").addEventListener("change", (ev) => {
-            ev.target.checked ? d.ensemble.add(o.v) : d.ensemble.delete(o.v);
-            sauver(d);
-            bloc.querySelector(".resume").textContent = resume(d);
-            limite = PAR_PAGE;
-            dessinerResultats();
-          });
-          cases.append(l);
-        }
-        const tout = html(`<div class="actions"><button class="bouton">Tout cocher</button><button class="bouton">Tout décocher</button></div>`);
-        tout.children[0].addEventListener("click", () => { d.options.forEach((o) => d.ensemble.add(o.v)); sauver(d); dessinerFiltres(); dessinerResultats(); });
-        tout.children[1].addEventListener("click", () => { d.ensemble.clear(); sauver(d); dessinerFiltres(); dessinerResultats(); });
-        cases.append(tout);
-        if (d.note) cases.append(html(`<p class="note" style="margin-top:8px">${e(d.note)}</p>`));
-        bloc.append(cases);
-      }
-      filtres.append(bloc);
-    }
-  }
+  page.querySelector("[data-nouveautes]").value = String(c.nouveautes);
+  page.querySelector(".bouton-filtres").addEventListener("click", () => { depuisRecherche = true; });
+  page.querySelector("[data-reinitialiser]")?.addEventListener("click", () => { reinitialiser(c); recherche(page); });
 
   function dessinerResultats() {
-    for (const b of page.querySelectorAll("[data-revoir]")) b.setAttribute("aria-pressed", String(b.dataset.revoir === c.revoir));
     const r = preferences().reglages;
-    // Titres cherchés mais rangés dans une liste : on dit où ils sont.
-    const enListe = c.texte && !c.revoir ? titresEnListe(catalogue.items, c.texte, masques()) : [];
-    const ligneListes = enListe.length
-      ? ` Dans vos listes : ${enListe.slice(0, 3).map((x) => `« ${e(x.item.titre)} » (${e(NOMS_LISTES[x.liste])})`).join(", ")}${enListe.length > 3 ? ` et ${enListe.length - 3} autre${enListe.length > 4 ? "s" : ""}` : ""}. Touchez la pastille de la liste pour le voir.`
-      : "";
-    page.querySelector(".rappel").innerHTML = c.revoir
-      ? `Liste ${e(NOMS_LISTES[c.revoir])} seule, sans filtres de genre ni exclusions. Touchez à nouveau la pastille pour revenir à la recherche.`
-      : `Les titres de vos quatre listes sont cachés : une pastille affiche sa liste.${ligneListes} TNT et replay : <a href="#/guide">Guide, puis Rechercher</a>.${c.texte ? " La recherche par titre ignore les genres." : ""}`;
-
     const liste = filtrerCatalogue(catalogue.items, c, r, masques());
+    // Titres cherchés mais rangés dans une liste cachée : on dit où ils sont.
+    const enListe = c.texte ? titresEnListe(catalogue.items, c.texte, masques()).filter((x) => !c.listes.has(x.liste)) : [];
+    const ligneListes = enListe.length
+      ? ` Dans vos listes : ${enListe.slice(0, 3).map((x) => `« ${e(x.item.titre)} » (${e(NOMS_LISTES[x.liste])})`).join(", ")}${enListe.length > 3 ? ` et ${enListe.length - 3} autre${enListe.length > 4 ? "s" : ""}` : ""} : voir l'onglet Mes listes.`
+      : "";
+    const montrees = LISTES_ORDRE.filter((l) => c.listes.has(l)).map((l) => NOMS_LISTES[l]);
+    page.querySelector(".rappel").innerHTML = `${montrees.length ? `Vos listes ${e(montrees.join(", "))} sont incluses.` : "Les titres de vos listes sont cachés."} ${liste.length} résultat${liste.length > 1 ? "s" : ""}.${ligneListes}${c.texte ? " La recherche par titre ignore les genres, sauf ceux marqués ⊘." : ""}`;
+
     resultats.innerHTML = "";
-    if (ouvert) {
-      const voir = html(`<button class="bouton plein large">Voir ${liste.length} résultat${liste.length > 1 ? "s" : ""}</button>`);
-      voir.addEventListener("click", () => { ouvert = null; dessinerFiltres(); dessinerResultats(); });
-      resultats.append(voir);
-      return;
-    }
-    if (!liste.length && c.revoir) {
-      resultats.innerHTML = `<div class="vide">Aucun titre dans la liste ${e(NOMS_LISTES[c.revoir])}${c.types.size < 2 ? " pour ce type (filtre Films et séries)" : ""}.</div>`;
-      return;
-    }
     if (!liste.length) {
-      const brut = c.texte ? catalogue.items.find((i) => (i.titre || "").toLowerCase().includes(c.texte.toLowerCase())) : null;
-      const raison = brut ? raisonExclusion(brut, r) : null;
-      resultats.innerHTML = `<div class="vide">Aucun résultat.${raison ? ` « ${e(brut.titre)} » est écarté par vos exclusions (${e(raison)}).` : ""}${c.texte ? " Le catalogue ne contient que les titres de vos plateformes et des boutiques de location ou d'achat (filtre Accès)." : ""}${c.nouveautes && !c.texte ? " Le filtre Nouveautés est actif." : ""}</div>`;
+      const brut = c.texte ? catalogue.items.find((i) => (i.titre || "").toLowerCase().includes(c.texte.toLowerCase()) && !enListe.some((x) => x.item === i)) : null;
+      const raison = brut ? raisonExclusion(brut, r, c.genres) : null;
+      resultats.innerHTML = `<div class="vide">Aucun résultat.${raison ? ` « ${e(brut.titre)} » est écarté par vos filtres (${e(raison)}).` : ""}${c.texte ? " Le catalogue ne contient que les titres de vos plateformes et des boutiques de location ou d'achat (filtre Accès)." : ""}${c.nouveautes && !c.texte ? " Le filtre Nouveautés est actif." : ""}</div>`;
       return;
     }
     for (const item of liste.slice(0, limite)) resultats.append(carte(item));
@@ -278,6 +222,7 @@ export async function recherche(page) {
 
   function carte(item) {
     const etat = item.type === "tv" && item.etat ? libelleEtat(item.etat, new Date()) : null;
+    const l = listeDe(item);
     const el = html(`<div class="carte" style="align-items:flex-start">
       <button class="sans-style" style="all:unset;cursor:pointer;flex:none" aria-label="Fiche de ${e(item.titre)}">${image(item.affiche, "")}</button>
       <div class="corps">
@@ -285,7 +230,7 @@ export async function recherche(page) {
         <div class="meta">${e(ligneInfos(item))}${item.note ? ` · ${e(item.note.toFixed(1))}` : ""}</div>
         ${etat ? `<div class="meta">${item.nb_saisons ? `${e(item.nb_saisons)} saison${item.nb_saisons > 1 ? "s" : ""} · ` : ""}${e(etat.ligne)}</div>` : ""}
         ${c.nouveautes && arriveeSur(item, c.plateformes) ? `<div class="meta">${e(ligneArrivee(item, catalogue))}</div>` : ""}</button>
-        <div class="etiquettes">${etiquettesAcces(item, catalogue, c.acces, c.plateformes)}</div>
+        <div class="etiquettes">${l ? `<span class="etiquette accent">${e(NOMS_LISTES[l])}</span>` : ""}${etiquettesAcces(item, catalogue, c.acces, c.plateformes)}</div>
         <div class="actions compactes">${boutonsListes(item, false)}</div>
       </div>
     </div>`);
@@ -294,10 +239,10 @@ export async function recherche(page) {
       if (b) {
         const ajoute = basculerMasque(b.dataset.a, item);
         toast(messageListe(b.dataset.a, ajoute, item));
-        // La carte quitte la liste affichée : ajoutée à une liste hors pastille,
-        // ou sortie de la liste de la pastille active.
-        if (c.revoir ? listeDe(item) !== c.revoir : ajoute) el.remove();
-        else el.querySelector(".actions").innerHTML = boutonsListes(item, false);
+        // La carte quitte les résultats si le titre entre dans une liste cachée.
+        const maintenant = listeDe(item);
+        if (maintenant && !c.listes.has(maintenant)) el.remove();
+        else el.replaceWith(carte(item));
         return;
       }
       if (ev.target.closest("button")) ficheTitre(item, catalogue, dessinerResultats);
@@ -305,18 +250,109 @@ export async function recherche(page) {
     return el;
   }
 
-  page.querySelector("[data-tri]").addEventListener("change", (ev) => { c.tri = ev.target.value; sauverCriteres(c); dessinerResultats(); });
-  for (const b of page.querySelectorAll("[data-revoir]")) {
-    b.addEventListener("click", () => { c.revoir = c.revoir === b.dataset.revoir ? false : b.dataset.revoir; sauverCriteres(c); dessinerResultats(); });
+  for (const b of page.querySelectorAll("[data-type]")) {
+    b.addEventListener("click", () => {
+      c.types = new Set(b.dataset.type === "tous" ? TYPES.map((t) => t.cle) : [b.dataset.type]);
+      sauverCriteres(c);
+      for (const x of page.querySelectorAll("[data-type]")) x.setAttribute("aria-pressed", String(x === b));
+      limite = PAR_PAGE;
+      dessinerResultats();
+    });
   }
+  page.querySelector("[data-tri]").addEventListener("change", (ev) => { c.tri = ev.target.value; sauverCriteres(c); dessinerResultats(); });
+  page.querySelector("[data-nouveautes]").addEventListener("change", (ev) => { c.nouveautes = Number(ev.target.value); sauverCriteres(c); limite = PAR_PAGE; dessinerResultats(); });
   let minuterie;
   page.querySelector("input[type=search]").addEventListener("input", (ev) => {
     clearTimeout(minuterie);
     minuterie = setTimeout(() => { c.texte = ev.target.value; sauverCriteres(c); limite = PAR_PAGE; dessinerResultats(); }, 200);
   });
 
-  dessinerFiltres();
   dessinerResultats();
+}
+
+// ------------------------------------------------------------- page Filtres
+
+export async function filtres(page) {
+  chargement(page);
+  let catalogue;
+  try { catalogue = await donnees("catalogue"); } catch (err) { erreurDonnees(page, "le catalogue des plateformes", err); return; }
+  const c = criteres(catalogue);
+  const r = reglages();
+  const boutiques = (catalogue.boutiques || []).map((b) => b.nom).join(", ");
+  const puce = (attr, v, nom, actif, classe = "") => `<button class="puce${classe}" ${attr}="${e(v)}" aria-pressed="${actif}">${e(nom)}</button>`;
+  const intitule = (t) => `<div class="intitule">${t}</div>`;
+  const ordinaires = GENRES.filter((g) => !g.bloquant);
+  const bloquants = GENRES.filter((g) => g.bloquant);
+
+  page.innerHTML = `
+    <div class="entete-filtres"><h1>Filtres</h1><button class="fermer" data-fermer aria-label="Fermer les filtres">${icone("croix", 24)}</button></div>
+    <h2>1. Où regarder</h2>
+    <div class="groupe groupe-filtres">
+      ${intitule("Mes plateformes")}
+      <div class="puces">${catalogue.plateformes.map((p) => puce("data-plateforme", p.id, p.nom, c.plateformes.has(p.id))).join("")}</div>
+      <p class="note">Cochez vos abonnements. Pour ajouter un service absent, il faut l'ajouter dans config/zapette.json du dépôt.</p>
+      ${intitule("Accès")}
+      <div class="cases" style="padding:0">${ACCES.map((a) => `<label class="case"><input type="checkbox" data-acces="${a.cle}" ${c.acces.has(a.cle) ? "checked" : ""}> ${e(a.nom)}</label>`).join("")}</div>
+      <p class="note">Location et achat : ${e(boutiques || "aucune boutique")}, sans les prix.</p>
+    </div>
+    <h2>2. Genres</h2>
+    <div class="groupe groupe-filtres">
+      <div class="puces">${ordinaires.map((g) => puce("data-genre", g.cle, g.nom, c.genres.has(g.cle))).join("")}</div>
+      <div class="puces">${bloquants.map((g) => puce("data-genre", g.cle, `⊘ ${g.nom}`, c.genres.has(g.cle), " bloquant")).join("")}</div>
+      <p class="note">Un titre apparaît s'il a au moins un genre coché. Les genres marqués ⊘ font exception : décochés, ils cachent le titre même s'il a aussi un genre coché.</p>
+      <p class="note">Séries : TMDB lie Action et Aventure, et SF et Fantastique. Pour cacher ces séries, décochez les deux.</p>
+      <div class="actions"><button class="bouton" data-genres="defaut">Genres par défaut</button><button class="bouton" data-genres="tous">Tout cocher</button></div>
+    </div>
+    <h2>3. Qualité</h2>
+    <div class="groupe">
+      <div class="reglage"><div class="corps"><span class="titre">Note TMDB minimum</span><small>Note des spectateurs, sur 10</small></div>
+        <select data-note>${NOTES.map((v) => `<option value="${v}">${e(noteFr(v))}</option>`).join("")}</select></div>
+      <div class="reglage"><div class="corps"><span class="titre">Durée max des films</span></div>
+        <select data-duree>${DUREES.map((d) => `<option value="${d.v}">${e(d.nom)}</option>`).join("")}</select></div>
+    </div>
+    <h2>4. Mes listes</h2>
+    <div class="groupe groupe-filtres">
+      ${intitule("Montrer aussi dans les résultats")}
+      <div class="cases" style="padding:0">${LISTES_ORDRE.map((l) => `<label class="case"><input type="checkbox" data-liste="${l}" ${c.listes.has(l) ? "checked" : ""}> ${e(NOMS_LISTES[l])} <span class="doux">${preferences().masques[l].length}</span></label>`).join("")}</div>
+      <p class="note">Rien de coché par défaut : vos listes restent hors des résultats. Un titre affiché porte le nom de sa liste. Les listes se consultent dans l'onglet Mes listes.</p>
+    </div>
+    <div class="barre-bas"><button class="bouton" data-reinitialiser>Réinitialiser</button><button class="bouton plein" data-voir></button></div>`;
+
+  page.querySelector("[data-note]").value = String(r.note_min);
+  page.querySelector("[data-duree]").value = String(r.duree_max || 0);
+  const voir = page.querySelector("[data-voir]");
+  const compter = () => {
+    const n = filtrerCatalogue(catalogue.items, { ...c, texte: "" }, preferences().reglages, masques()).length;
+    voir.textContent = `Voir ${n} résultat${n > 1 ? "s" : ""}`;
+  };
+  const basculer = (ensemble, v, b) => {
+    ensemble.has(v) ? ensemble.delete(v) : ensemble.add(v);
+    b.setAttribute("aria-pressed", String(ensemble.has(v)));
+    sauverCriteres(c);
+    compter();
+  };
+  for (const b of page.querySelectorAll("[data-plateforme]")) b.addEventListener("click", () => basculer(c.plateformes, Number(b.dataset.plateforme), b));
+  for (const b of page.querySelectorAll("[data-genre]")) b.addEventListener("click", () => basculer(c.genres, b.dataset.genre, b));
+  for (const i of page.querySelectorAll("[data-acces]")) i.addEventListener("change", () => { i.checked ? c.acces.add(i.dataset.acces) : c.acces.delete(i.dataset.acces); sauverCriteres(c); compter(); });
+  for (const i of page.querySelectorAll("[data-liste]")) i.addEventListener("change", () => { i.checked ? c.listes.add(i.dataset.liste) : c.listes.delete(i.dataset.liste); sauverCriteres(c); compter(); });
+  for (const b of page.querySelectorAll("[data-genres]")) {
+    b.addEventListener("click", () => {
+      c.genres = new Set(b.dataset.genres === "tous" ? GENRES.map((g) => g.cle) : GENRES_DEFAUT);
+      sauverCriteres(c);
+      for (const x of page.querySelectorAll("[data-genre]")) x.setAttribute("aria-pressed", String(c.genres.has(x.dataset.genre)));
+      compter();
+    });
+  }
+  page.querySelector("[data-note]").addEventListener("change", (ev) => { modifier((p) => { p.reglages.note_min = Number(ev.target.value); }); compter(); });
+  page.querySelector("[data-duree]").addEventListener("change", (ev) => { modifier((p) => { p.reglages.duree_max = Number(ev.target.value); }); compter(); });
+  page.querySelector("[data-reinitialiser]").addEventListener("click", () => { reinitialiser(c); filtres(page); });
+  const fermer = () => {
+    // Retour à la Recherche sans empiler une page de plus dans l'historique.
+    if (depuisRecherche) { depuisRecherche = false; history.back(); } else location.replace("#/recherche");
+  };
+  page.querySelector("[data-fermer]").addEventListener("click", fermer);
+  voir.addEventListener("click", fermer);
+  compter();
 }
 
 export { cleItem };

@@ -1,4 +1,4 @@
-// Onglet « Séries » : séries suivies sur ce téléphone, états d'après TMDB
+// Séries suivies (pastille « Séries suivies » de l'onglet Mes listes) : séries suivies sur ce téléphone, états d'après TMDB
 // (dates internationales). Les nouveautés depuis la dernière visite sont signalées.
 import { basculerSuivi, donnees, local, marquerVues, nouveautes, preferences, sauverLocal, suivie } from "../etat.js";
 import { dateFr, filtreEtat, heureParis, idDepuisLien, jourParis, libelleEtat, NOMS_GENRES, normaliser, ORDRE_ETATS } from "../logique.js";
@@ -16,13 +16,15 @@ const FILTRES = [
 export async function pastilleNouveautes() {
   try {
     const n = nouveautes((await donnees("series")).series).length;
-    const lien = document.querySelector('nav.onglets a[href="#/series"]');
+    const lien = document.querySelector('nav.onglets a[href="#/listes"]');
     lien?.querySelector(".compteur")?.remove();
     if (n) lien?.insertAdjacentHTML("beforeend", `<span class="compteur" aria-label="${n} nouveauté${n > 1 ? "s" : ""}">${n}</span>`);
   } catch { /* hors ligne : pas de pastille */ }
 }
 
-export async function seriesVue(page) {
+/** Séries suivies. options.sansTitre : affichées sous l'en-tête de Mes listes. */
+export async function seriesVue(page, options = {}) {
+  const redessiner = () => seriesVue(page, options);
   chargement(page);
   let donneesSeries, catalogue;
   try {
@@ -46,7 +48,7 @@ export async function seriesVue(page) {
       || String(a.titre).localeCompare(String(b.titre), "fr"));
 
   page.innerHTML = `
-    <div><h1>Mes séries</h1><p class="sous-titre">Saisons annuelles · informations TMDB</p></div>
+    ${options.sansTitre ? "" : '<div><h1>Mes séries</h1><p class="sous-titre">Saisons annuelles · informations TMDB</p></div>'}
     ${nouvelles.size ? `<div class="encadre"><p class="note">Nouveau depuis votre dernière visite</p><p class="resume">${e([...nouvelles].map((id) => parId.get(id).titre).join(", "))}</p></div>` : ""}
     <div class="pastilles" role="group" aria-label="Filtre"></div>
     <div class="liste"></div>
@@ -58,7 +60,7 @@ export async function seriesVue(page) {
   for (const f of FILTRES) {
     const nb = f.cle === "toutes" ? liste.length : liste.filter((s) => filtreEtat(s.etat?.code, f.cle)).length;
     const b = html(`<button class="pastille" aria-pressed="${f.cle === filtre}">${e(f.nom)} <span style="opacity:.7">${nb}</span></button>`);
-    b.addEventListener("click", () => { local.filtreSeries = f.cle; sauverLocal(); seriesVue(page); });
+    b.addEventListener("click", () => { local.filtreSeries = f.cle; sauverLocal(); redessiner(); });
     pastilles.append(b);
   }
 
@@ -87,11 +89,11 @@ export async function seriesVue(page) {
       if (!confirm(`Ne plus suivre « ${s.titre} » ?`)) return;
       basculerSuivi(s);
       toast(`${s.titre} n'est plus suivie.`);
-      seriesVue(page);
+      redessiner();
     });
     zone.append(carte);
   }
-  page.querySelector(".ajouter").addEventListener("click", () => ajouter(toutes, () => seriesVue(page)));
+  page.querySelector(".ajouter").addEventListener("click", () => ajouter(toutes, redessiner));
 }
 
 function ajouter(toutes, apres) {
