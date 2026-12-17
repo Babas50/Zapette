@@ -1,5 +1,5 @@
 // Service worker de Zapette : l'appli s'ouvre hors ligne avec les dernières données reçues.
-const VERSION = "zapette-v10";
+const VERSION = "zapette-v11";
 const COQUILLE = [
   "./", "index.html", "manifest.webmanifest", "app/style.css",
   "app/fonts/bebas-neue-latin.woff2", "app/fonts/inter-latin.woff2",

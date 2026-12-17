@@ -182,23 +182,49 @@ export function replayDe(chaineId) {
   return null;
 }
 
-/** Recherche dans le guide TNT (aucune exclusion). */
-export function rechercherTnt(index, { texte = "", chaine = "", jour = "", famille = "", replay = false }, maintenant) {
-  const cible = normaliser(texte);
-  const resultats = [];
+/** Texte cherchable d'un programme (calculé une fois). */
+export function texteProgramme(p) {
+  p._texte ??= normaliser([
+    p.titre, p.sous_titre, p.categorie, ...(p.realisateurs || []), ...(p.acteurs || []), p.tmdb?.resume,
+  ].filter(Boolean).join(" "));
+  return p._texte;
+}
+
+/** Noms du générique qui contiennent un des mots cherchés. */
+export function personnesTrouvees(p, texte) {
+  const mots = normaliser(texte).split(" ").filter(Boolean);
+  if (!mots.length) return [];
+  return [...(p.realisateurs || []), ...(p.acteurs || [])].filter((n) => mots.some((m) => normaliser(n).includes(m)));
+}
+
+/**
+ * Recherche dans le guide TNT (aucune exclusion).
+ * Tous les mots doivent être présents, dans n'importe quel ordre, dans le titre,
+ * le sous-titre, la catégorie, le générique ou le résumé TMDB.
+ * Les programmes déjà diffusés depuis `depuis` sont gardés, marqués `passe`,
+ * et placés après ceux à venir (du plus récent au plus ancien).
+ */
+export function rechercherTnt(index, { texte = "", chaine = "", jour = "", famille = "", replay = false }, maintenant, depuis = null) {
+  const mots = normaliser(texte).split(" ").filter(Boolean);
+  const aVenir = [], passes = [];
   for (const c of index.chaines) {
     if (chaine && c.id !== chaine) continue;
     if (replay && !replayDe(c.id)) continue;
     for (const p of index.parChaine.get(c.id) || []) {
-      if (p.f < maintenant && !replay) continue;
+      if (depuis && p.f <= depuis) continue;
       if (jour && jourParis(p.d) !== jour) continue;
       if (famille && familleCategorie(p.categorie) !== famille) continue;
-      if (cible && !normaliser(`${p.titre} ${p.sous_titre || ""}`).includes(cible)) continue;
-      resultats.push({ chaine: c, programme: p });
+      if (mots.length) {
+        const t = texteProgramme(p);
+        if (!mots.every((m) => t.includes(m))) continue;
+      }
+      const passe = p.f <= maintenant;
+      (passe ? passes : aVenir).push({ chaine: c, programme: p, passe });
     }
   }
-  resultats.sort((a, b) => a.programme.d - b.programme.d);
-  return resultats;
+  aVenir.sort((a, b) => a.programme.d - b.programme.d);
+  passes.sort((a, b) => b.programme.d - a.programme.d);
+  return [...aVenir, ...passes];
 }
 
 // ------------------------------------------------------------ catalogue plateformes

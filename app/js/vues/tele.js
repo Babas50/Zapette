@@ -3,12 +3,15 @@
 import { donnees, local, sauverLocal } from "../etat.js";
 import {
   ajouterJours, duree, enCours, FAMILLES_TNT, heureParis, indexerProgrammes, jourLong, jourParis, journee,
-  libelleJour, instantParis, rechercherTnt, replayDe, soiree, dateFr,
+  libelleJour, instantParis, personnesTrouvees, rechercherTnt, replayDe, soiree, dateFr,
 } from "../logique.js";
 import { chargement, e, erreurDonnees, feuille, html, icone, image, pied } from "../ui.js";
 
 let index = null;
 let meta = null;
+// Filtres de la recherche TNT : gardés pendant la session seulement, pour
+// qu'un filtre oublié ne limite pas les recherches suivantes.
+let filtresTnt = { chaine: "", jour: "", famille: "", replay: false };
 
 async function charger() {
   if (!index) {
@@ -51,6 +54,8 @@ export function ficheProgramme(p, chaine) {
           ${p.csa && p.csa !== "Tout public" ? `<span class="etiquette pointilles">${e(p.csa)}</span>` : ""}
         </div>
         ${p.sous_titre ? `<div class="meta">${e(p.sous_titre)}</div>` : ""}
+        ${p.realisateurs?.length ? `<div class="meta">De ${e(p.realisateurs.join(", "))}</div>` : ""}
+        ${p.acteurs?.length ? `<div class="meta">Avec ${e(p.acteurs.join(", "))}</div>` : ""}
       </div>
     </div>
     ${t?.resume ? `<p class="resume">${e(t.resume)}</p><p class="note">Résumé TMDB : il peut correspondre à un autre titre homonyme.</p>` : `<p class="note">Pas de résumé disponible pour ce programme.</p>`}
@@ -265,44 +270,85 @@ function uneChaine(zone, maintenant) {
 }
 
 function rechercheTnt(zone, maintenant, jours) {
-  const f = local.tnt || { texte: "", chaine: "", jour: "", famille: "", replay: false };
+  const f = { texte: local.tnt?.texte || "", ...filtresTnt };
   const aujourdhui = jourParis(maintenant);
+  const depuis = instantParis(jours[0] || aujourdhui, 0);
   zone.innerHTML = `
     <label class="champ">${icone("loupe")}<span class="sr">Titre, acteur ou émission</span>
-      <input type="search" placeholder="Titre ou émission" value="${e(f.texte)}" enterkeyhint="search"></label>
+      <input type="search" placeholder="Titre, acteur ou émission" value="${e(f.texte)}" enterkeyhint="search"></label>
     <div class="ligne-filtres">
       <label>Chaîne<select data-f="chaine"><option value="">Toutes</option>${index.chaines.map((c) => `<option value="${e(c.id)}">${e(c.nom)}</option>`).join("")}</select></label>
       <label>Jour<select data-f="jour"><option value="">Tous</option>${jours.map((j) => `<option value="${j}">${e(libelleJour(j, aujourdhui))}</option>`).join("")}</select></label>
       <label>Genre<select data-f="famille"><option value="">Tous</option>${FAMILLES_TNT.map((x) => `<option>${e(x)}</option>`).join("")}</select></label>
       <label class="case" style="flex-direction:row;align-self:end"><input type="checkbox" data-f="replay" ${f.replay ? "checked" : ""}> Avec replay seulement</label>
     </div>
+    <div class="filtres-actifs" hidden><span></span><button class="bouton" type="button">Tout effacer</button></div>
     <p class="note">Le replay est déduit de la chaîne (TF1+, M6+, France.tv, Arte.tv), sans garantie.</p>
     <div class="liste"></div>`;
-  for (const s of zone.querySelectorAll("select")) s.value = f[s.dataset.f];
+  for (const s of zone.querySelectorAll("select")) {
+    s.value = f[s.dataset.f];
+    if (s.selectedIndex < 0) s.value = "";
+  }
   const liste = zone.querySelector(".liste");
+  const actifs = zone.querySelector(".filtres-actifs");
+  const champ = zone.querySelector("input[type=search]");
 
   const lancer = () => {
-    f.texte = zone.querySelector("input[type=search]").value;
+    f.texte = champ.value;
     for (const s of zone.querySelectorAll("select")) f[s.dataset.f] = s.value;
     f.replay = zone.querySelector("[data-f=replay]").checked;
-    local.tnt = f; sauverLocal();
+    filtresTnt = { chaine: f.chaine, jour: f.jour, famille: f.famille, replay: f.replay };
+    local.tnt = { texte: f.texte }; sauverLocal();
+
+    const noms = [
+      f.chaine && index.chaines.find((c) => c.id === f.chaine)?.nom,
+      f.jour && libelleJour(f.jour, aujourdhui),
+      f.famille,
+      f.replay && "Avec replay",
+    ].filter(Boolean);
+    actifs.hidden = !noms.length && !f.texte.trim();
+    actifs.querySelector("span").textContent = noms.length ? `Filtres actifs : ${noms.join(" · ")}` : "Aucun filtre actif";
+
     liste.innerHTML = "";
-    if (!f.texte.trim() && !f.chaine && !f.famille && !f.replay) {
-      liste.innerHTML = `<div class="vide">Tapez un titre ou choisissez un filtre.</div>`;
+    if (!f.texte.trim() && !f.chaine && !f.jour && !f.famille && !f.replay) {
+      liste.innerHTML = `<div class="vide">Tapez un titre, un nom ou choisissez un filtre.</div>`;
       return;
     }
-    const resultats = rechercherTnt(index, f, maintenant);
-    if (!resultats.length) { liste.innerHTML = `<div class="vide">Aucun programme trouvé.</div>`; return; }
+    const resultats = rechercherTnt(index, f, maintenant, depuis);
+    if (!resultats.length) {
+      liste.innerHTML = `<div class="vide">Aucun programme trouvé${noms.length ? " avec ces filtres" : ""}.</div>`;
+      return;
+    }
+    let titrePasse = false;
     for (const r of resultats.slice(0, 150)) {
+      if (r.passe && !titrePasse) {
+        titrePasse = true;
+        liste.append(html(`<p class="note intertitre">Déjà diffusé</p>`));
+      }
       const ligne = ligneProgramme(r, maintenant, { jour: true });
+      const corps = ligne.querySelector(".corps");
+      const personnes = personnesTrouvees(r.programme, f.texte);
+      if (personnes.length) corps.append(html(`<div class="meta">Avec ${e(personnes.join(", "))}</div>`));
       const rep = replayDe(r.chaine.id);
-      ligne.querySelector(".corps").append(html(`<div class="meta" style="color:${rep ? "var(--menthe)" : "var(--doux)"}">${rep ? `Replay possible sur ${e(rep.nom)}` : "Pas de replay indiqué"}</div>`));
+      if (r.passe) {
+        ligne.classList.add("passe");
+        corps.append(html(`<div class="meta" style="color:${rep ? "var(--menthe)" : "var(--doux)"}">Déjà diffusé${rep ? ` · replay possible sur ${e(rep.nom)}` : ""}</div>`));
+      } else {
+        corps.append(html(`<div class="meta" style="color:${rep ? "var(--menthe)" : "var(--doux)"}">${rep ? `Replay possible sur ${e(rep.nom)}` : "Pas de replay indiqué"}</div>`));
+      }
       liste.append(ligne);
     }
     if (resultats.length > 150) liste.append(html(`<p class="note">${resultats.length - 150} autres résultats : précisez la recherche.</p>`));
   };
   let minuterie;
-  zone.querySelector("input[type=search]").addEventListener("input", () => { clearTimeout(minuterie); minuterie = setTimeout(lancer, 250); });
+  champ.addEventListener("input", () => { clearTimeout(minuterie); minuterie = setTimeout(lancer, 250); });
   zone.addEventListener("change", lancer);
+  actifs.querySelector("button").addEventListener("click", () => {
+    champ.value = "";
+    for (const s of zone.querySelectorAll("select")) s.value = "";
+    zone.querySelector("[data-f=replay]").checked = false;
+    lancer();
+    champ.focus();
+  });
   lancer();
 }

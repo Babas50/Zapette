@@ -6,7 +6,8 @@ en un fichier JSON léger lu par l'appli.
 
 Règles appliquées (voir docs/programmes-tnt.md) :
 - seules les données factuelles du guide sont gardées (chaîne, titre,
-  horaires, catégorie, épisode, année, signalétique). Les résumés et les
+  horaires, catégorie, épisode, année, signalétique, réalisateurs et
+  acteurs principaux). Les résumés et les
   images du guide sont écartés : ils sont protégés par le droit d'auteur
   des sites d'origine ;
 - le résumé et l'affiche viennent de TMDB, quand la clé TMDB_API_KEY est
@@ -50,6 +51,10 @@ PARIS = ZoneInfo("Europe/Paris")
 MIN_CHAINES_AVEC_PROGRAMMES = 20
 MIN_HEURES_A_VENIR = 48
 JOURS_GARDES = 9
+
+# Générique gardé pour la recherche (noms seulement)
+MAX_ACTEURS = 6
+MAX_REALISATEURS = 2
 
 # TMDB
 TMDB_API = "https://api.themoviedb.org/3"
@@ -142,6 +147,18 @@ def annee(programme: ET.Element) -> int | None:
     return None
 
 
+def personnes(programme: ET.Element, role: str, maximum: int) -> list[str]:
+    """Noms du générique (<credits>), sans doublon, dans l'ordre du guide."""
+    noms: list[str] = []
+    for element in programme.findall(f"credits/{role}"):
+        nom = " ".join((element.text or "").split())
+        if nom and nom not in noms:
+            noms.append(nom)
+        if len(noms) >= maximum:
+            break
+    return noms
+
+
 def signaletique(programme: ET.Element) -> str | None:
     for note in programme.findall("rating"):
         valeur = texte(note, "value")
@@ -187,6 +204,8 @@ def extraire(racine: ET.Element, chaines: list[dict], maintenant: dt.datetime) -
                 "episode": episode(p),
                 "annee": annee(p),
                 "csa": signaletique(p),
+                "realisateurs": personnes(p, "director", MAX_REALISATEURS),
+                "acteurs": personnes(p, "actor", MAX_ACTEURS),
             }
         )
     programmes.sort(key=lambda x: (x["chaine"], x["debut"]))

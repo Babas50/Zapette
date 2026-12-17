@@ -69,6 +69,23 @@ class Extraction(unittest.TestCase):
         self.assertEqual(experts["sous_titre"], "Le piège")
         self.assertFalse([p for p in programmes if p["titre"] == "Hors liste"])
 
+    def test_generique_noms_seulement(self):
+        d = MAINTENANT + dt.timedelta(hours=3)
+        acteurs = "".join(f'<actor role="Rôle {i}">Acteur {i}</actor>' for i in range(10))
+        extra = (
+            f'<programme start="{fmt(d)}" stop="{fmt(d + dt.timedelta(hours=2))}" channel="TF1.fr">'
+            '<title>Un film</title><desc>Résumé protégé.</desc>'
+            f'<credits><director>Réa  Lisateur</director><director>Réa  Lisateur</director>{acteurs}</credits>'
+            "</programme>"
+        )
+        programmes = pt.extraire(pt.ET.fromstring(guide(extra=extra)), pt.lire_chaines(), MAINTENANT)["programmes"]
+        film = [p for p in programmes if p["titre"] == "Un film"][0]
+        self.assertEqual(film["realisateurs"], ["Réa Lisateur"])
+        self.assertEqual(film["acteurs"], [f"Acteur {i}" for i in range(pt.MAX_ACTEURS)])
+        self.assertNotIn("desc", film)
+        sans = [p for p in programmes if p["titre"] != "Un film"][0]
+        self.assertEqual(pt.sans_vides(sans).get("acteurs"), None)
+
     def test_fenetre_temporelle(self):
         vieux = MAINTENANT - dt.timedelta(days=3)
         extra = (
