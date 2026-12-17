@@ -126,6 +126,12 @@ function boutonsListes(item, icones = true) {
   return b("pas_pour_nous", "Pas pour moi", "non") + b("deja_vus", "Déjà vu", "oeil") + b("a_voir", "À voir", "plus") + b("a_revoir", "À revoir", "plus");
 }
 
+// Bouton « À suivre » des cartes de séries, en couleur quand la série est suivie.
+function boutonSuivre(item) {
+  const oui = suivie(item.id);
+  return `<button class="bouton" data-a="suivre" aria-pressed="${oui}"${oui ? ' style="border-color:var(--accent);color:var(--accent)"' : ""}>À suivre</button>`;
+}
+
 function messageListe(liste, ajoute, item) {
   if (!ajoute) return `« ${item.titre} » remis dans les résultats.`;
   return { pas_pour_nous: `« ${item.titre} » ne sera plus proposé.`, deja_vus: `« ${item.titre} » classé dans Déjà vus.`, a_voir: `« ${item.titre} » ajouté à la liste À voir.`, a_revoir: `« ${item.titre} » ajouté à la liste À revoir.` }[liste];
@@ -239,11 +245,18 @@ export async function recherche(page) {
         ${etat ? `<div class="meta">${item.nb_saisons ? `${e(item.nb_saisons)} saison${item.nb_saisons > 1 ? "s" : ""} · ` : ""}${e(etat.ligne)}</div>` : ""}
         ${c.nouveautes && arriveeSur(item, c.plateformes) ? `<div class="meta">${e(ligneArrivee(item, catalogue))}</div>` : ""}</button>
         <div class="etiquettes">${l ? `<span class="etiquette accent">${e(NOMS_LISTES[l])}</span>` : ""}${item.type === "tv" && suivie(item.id) ? '<span class="etiquette accent">Suivie</span>' : ""}${etiquettesAcces(item, catalogue, c.acces, c.plateformes)}</div>
-        <div class="actions compactes">${boutonsListes(item, false)}</div>
+        <div class="actions compactes${item.type === "tv" ? " trois" : ""}">${boutonsListes(item, false)}${item.type === "tv" ? boutonSuivre(item) : ""}</div>
       </div>
     </div>`);
     el.addEventListener("click", (ev) => {
       const b = ev.target.closest("[data-a]");
+      if (b?.dataset.a === "suivre") {
+        // La carte reste visible (jusqu'à la recherche suivante) pour pouvoir corriger.
+        const ajoute = basculerSuivi(item);
+        toast(ajoute ? `${item.titre} ajoutée à vos séries (onglet Mes listes).` : `${item.titre} n'est plus suivie.`);
+        el.replaceWith(carte(item));
+        return;
+      }
       if (b) {
         const ajoute = basculerMasque(b.dataset.a, item);
         toast(messageListe(b.dataset.a, ajoute, item));
