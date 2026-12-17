@@ -51,6 +51,30 @@
 },
 "t": "2026-12-17"
 },
+"movie:1001684": {
+"r": {
+"id": 1001684,
+"type": "movie",
+"titre": "Niki",
+"titre_original": "Niki",
+"genres": [
+18,
+36
+],
+"langue": "fr",
+"note": 6.2,
+"votes": 57,
+"affiche": "https://image.tmdb.org/t/p/w185/m2Do2c0tWxXRUCeqYkUzXb68FgV.jpg",
+"resume": "Paris 1952, Niki s’est installée en France avec son mari et sa fille loin d’une Amérique et d’une famille étouffantes. Mais malgré la distance, Niki se voit régulièrement ébranlée par des réminiscences de son enfance qui envahissent ses pensées. Depuis l’enfer qu’elle va découvrir, Niki trouvera dans l’art une arme…",
+"annee": 2024,
+"duree": 98,
+"pays": [
+"FR",
+"BE"
+]
+},
+"t": "2026-12-17"
+},
 "movie:10020": {
 "r": {
 "id": 10020,
@@ -101,6 +125,32 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:1002155": {
+"r": {
+"id": 1002155,
+"type": "movie",
+"titre": "Monsieur Aznavour",
+"titre_original": "Monsieur Aznavour",
+"genres": [
+36,
+10402,
+18
+],
+"langue": "fr",
+"note": 7.2,
+"votes": 380,
+"affiche": "https://image.tmdb.org/t/p/w185/23FkaTaAosaTcTgyuJdTf7TvcJu.jpg",
+"resume": "Fils de réfugiés, petit, pauvre, à la voix voilée, on disait de lui qu’il n’avait rien pour réussir. À force de travail, de persévérance et d’une volonté hors norme, Charles Aznavour est devenu un monument de la chanson, et un symbole de la culture française. Avec près de 1200 titres interprétés dans le monde entier…",
+"annee": 2024,
+"duree": 133,
+"pays": [
+"BE",
+"FR",
+"BG"
+]
+},
+"t": "2026-12-17"
 },
 "movie:100402": {
 "r": {
@@ -1775,6 +1825,32 @@
 },
 "t": "2026-12-15"
 },
+"movie:1063574": {
+"r": {
+"id": 1063574,
+"type": "movie",
+"titre": "Miséricorde",
+"titre_original": "Miséricorde",
+"genres": [
+18,
+53,
+35
+],
+"langue": "fr",
+"note": 6.4,
+"votes": 190,
+"affiche": "https://image.tmdb.org/t/p/w185/ybktthvcTszSME5PPMM8rzy2ZL9.jpg",
+"resume": "Jérémie revient à Saint-Martial pour l’enterrement de son ancien patron boulanger. Il s'installe quelques jours chez Martine, sa veuve. Mais entre une disparition mystérieuse, un voisin menaçant et un abbé aux intentions étranges, son court séjour au village prend une tournure inattendue...",
+"annee": 2024,
+"duree": 102,
+"pays": [
+"FR",
+"PT",
+"ES"
+]
+},
+"t": "2026-12-17"
+},
 "movie:1063875": {
 "r": {
 "id": 1063875,
@@ -2615,6 +2691,30 @@
 },
 "t": "2026-12-15"
 },
+"movie:1091": {
+"r": {
+"id": 1091,
+"type": "movie",
+"titre": "The Thing",
+"titre_original": "The Thing",
+"genres": [
+27,
+9648,
+878
+],
+"langue": "en",
+"note": 8.1,
+"votes": 8561,
+"affiche": "https://image.tmdb.org/t/p/w185/gajOIkrWq10MDjpHwCmIt4Yip2z.jpg",
+"resume": "Hiver 1982 au cœur de l’Antarctique. Une équipe de recherche composée de 12 hommes, découvre un corps enfoui sous la neige depuis plus de 100 000 ans. Décongelée, la créature retourne à la vie et témoigne très vite de sa capacité à parasiter puis assimiler toute forme de vie. Isolés du monde, ne sachant plus qui est…",
+"annee": 1982,
+"duree": 109,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
+},
 "movie:1091275": {
 "r": {
 "id": 1091275,
@@ -2664,6 +2764,30 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:1094473": {
+"r": {
+"id": 1094473,
+"type": "movie",
+"titre": "Bambi, l'histoire d'une vie dans les bois",
+"titre_original": "Bambi, l'histoire d'une vie dans les bois",
+"genres": [
+99,
+10751,
+12
+],
+"langue": "fr",
+"note": 6.5,
+"votes": 83,
+"affiche": "https://image.tmdb.org/t/p/w185/Pu1aE0UbpuAL0rTr3bjMEoFt58.jpg",
+"resume": "Adapté du livre « Bambi, l’histoire d’une vie dans les bois » de Felix Salten, le film raconte les aventures d’un jeune faon, entouré de sa mère et des animaux de la forêt : son ami le corbeau, le lapin, le raton laveur… Il découvre le monde des arbres et leurs secrets. Chaque jour, sa mère l’éduque pour qu’il puisse…",
+"annee": 2024,
+"duree": 77,
+"pays": [
+"FR"
+]
+},
+"t": "2026-12-17"
 },
 "movie:1094556": {
 "r": {
@@ -2817,6 +2941,29 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:1100782": {
+"r": {
+"id": 1100782,
+"type": "movie",
+"titre": "Smile 2",
+"titre_original": "Smile 2",
+"genres": [
+27,
+9648
+],
+"langue": "en",
+"note": 6.6,
+"votes": 2506,
+"affiche": "https://image.tmdb.org/t/p/w185/bZQweCDilXNvF8KuaEHcghM3Nwf.jpg",
+"resume": "Sur le point d’entamer une nouvelle tournée mondiale, la star planétaire de la pop, Skye Riley, commence à vivre des événements de plus en plus terrifiants et inexplicables. Dépassée par l’horreur croissante et la pression de la célébrité, Skye doit affronter son sombre passé pour reprendre le contrôle sur sa vie…",
+"annee": 2024,
+"duree": 127,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
 },
 "movie:11009": {
 "r": {
@@ -3064,6 +3211,29 @@
 },
 "t": "2026-12-15"
 },
+"movie:1106739": {
+"r": {
+"id": 1106739,
+"type": "movie",
+"titre": "Juré n°2",
+"titre_original": "Juror #2",
+"genres": [
+18,
+53
+],
+"langue": "en",
+"note": 6.9,
+"votes": 2772,
+"affiche": "https://image.tmdb.org/t/p/w185/ttQ4ooQ5mzFLhlAtDUqvBDBXyQ5.jpg",
+"resume": "Justin Kemp, un père de famille, qui est juré d’un procès très médiatisé pour meurtre. Il se retrouve alors aux prises avec un grave dilemme moral... Il a le pouvoir d’influencer le verdict du jury, qui pourrait décider de condamner ou de libérer l’assassin présumé.",
+"annee": 2024,
+"duree": 114,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
+},
 "movie:1107166": {
 "r": {
 "id": 1107166,
@@ -3090,6 +3260,28 @@
 },
 "t": "2026-12-15"
 },
+"movie:1108336": {
+"r": {
+"id": 1108336,
+"type": "movie",
+"titre": "Diamant brut",
+"titre_original": "Diamant brut",
+"genres": [
+18
+],
+"langue": "fr",
+"note": 6.4,
+"votes": 110,
+"affiche": "https://image.tmdb.org/t/p/w185/jxpcCCtQOqGj02mVBVyVtUSHI7X.jpg",
+"resume": "Liane, 19 ans, téméraire et incandescente, vit avec sa mère et sa petite sœur sous le soleil poussiéreux de Fréjus. Obsédée par la beauté et le besoin de devenir quelqu’un, elle voit en la télé-réalité la possibilité d’être aimée. Le destin semble enfin lui sourire lorsqu’elle passe un casting pour « Miracle Island ».",
+"annee": 2024,
+"duree": 103,
+"pays": [
+"FR"
+]
+},
+"t": "2026-12-17"
+},
 "movie:1108427": {
 "r": {
 "id": 1108427,
@@ -3109,6 +3301,30 @@
 "resume": "Répondant à l'appel de l'océan, Vaiana s'aventure pour la première fois par-delà le récif de son île de Motunui. Accompagnée du célèbre demi-dieu Maui, elle embarque pour un voyage inoubliable destiné à permettre à son peuple de retrouver sa prospérité.",
 "annee": 2026,
 "duree": 115,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
+},
+"movie:111": {
+"r": {
+"id": 111,
+"type": "movie",
+"titre": "Scarface",
+"titre_original": "Scarface",
+"genres": [
+28,
+80,
+18
+],
+"langue": "en",
+"note": 8.2,
+"votes": 13817,
+"affiche": "https://image.tmdb.org/t/p/w185/9gp0H9EG8XVFtDk3s6IJZd97bEY.jpg",
+"resume": "En 1980, le gouvernement cubain expulse plusieurs centaines de prisonniers dangereux vers la Floride. Parmi eux, Tony Montana : ambitieux et sans scrupules, il élabore un plan pour prendre la place d'un caïd de la drogue.",
+"annee": 1983,
+"duree": 165,
 "pays": [
 "US"
 ]
@@ -3806,6 +4022,30 @@
 },
 "t": "2026-12-15"
 },
+"movie:1139713": {
+"r": {
+"id": 1139713,
+"type": "movie",
+"titre": "Les Radley",
+"titre_original": "The Radleys",
+"genres": [
+35,
+27,
+53
+],
+"langue": "en",
+"note": 5.2,
+"votes": 110,
+"affiche": "https://image.tmdb.org/t/p/w185/y15Zz5qGke52ANhaqFafJTzwUqa.jpg",
+"resume": "La famille Radley semble tout ce qu'il y a de plus ordinaire. Mais les parents Peter et Helen cachent un secret à leurs enfants, Rowan et Clara. Ils sont des vampires abstinents, qui choisissent de ne pas boire de sang malgré leurs envies naturelles, ce qui les rend de plus en plus assoiffés de sang chaque jour.…",
+"annee": 2024,
+"duree": 112,
+"pays": [
+"GB"
+]
+},
+"t": "2026-12-17"
+},
 "movie:1140498": {
 "r": {
 "id": 1140498,
@@ -4234,6 +4474,28 @@
 },
 "t": "2026-12-17"
 },
+"movie:1158996": {
+"r": {
+"id": 1158996,
+"type": "movie",
+"titre": "L'Histoire de Souleymane",
+"titre_original": "L'Histoire de Souleymane",
+"genres": [
+18
+],
+"langue": "fr",
+"note": 7.5,
+"votes": 425,
+"affiche": "https://image.tmdb.org/t/p/w185/jUVmSuqiJ4FTBpkeJe89khym116.jpg",
+"resume": "Tandis qu’il pédale dans les rues de Paris pour livrer des repas, Souleymane répète son histoire. Dans deux jours, il doit passer son entretien de demande d’asile, le sésame pour obtenir des papiers. Mais Souleymane n’est pas prêt.",
+"annee": 2024,
+"duree": 93,
+"pays": [
+"FR"
+]
+},
+"t": "2026-12-17"
+},
 "movie:1159206": {
 "r": {
 "id": 1159206,
@@ -4640,6 +4902,30 @@
 },
 "t": "2026-12-15"
 },
+"movie:1171634": {
+"r": {
+"id": 1171634,
+"type": "movie",
+"titre": "Quand vient l'automne",
+"titre_original": "Quand vient l'automne",
+"genres": [
+18,
+53,
+35
+],
+"langue": "fr",
+"note": 6.6,
+"votes": 265,
+"affiche": "https://image.tmdb.org/t/p/w185/zEhKOyBjwIVAulYMBge09p7zIFy.jpg",
+"resume": "Michelle, une grand-mère bien sous tous rapports, vit sa retraite paisible dans un petit village de Bourgogne, pas loin de sa meilleure amie Marie-Claude. À la Toussaint, sa fille Valérie vient lui rendre visite et déposer son fils Lucas pour la semaine de vacances. Mais rien ne se passe comme prévu.",
+"annee": 2024,
+"duree": 102,
+"pays": [
+"FR"
+]
+},
+"t": "2026-12-17"
+},
 "movie:1174382": {
 "r": {
 "id": 1174382,
@@ -4768,6 +5054,33 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:1182047": {
+"r": {
+"id": 1182047,
+"type": "movie",
+"titre": "The Apprentice",
+"titre_original": "The Apprentice",
+"genres": [
+18
+],
+"langue": "en",
+"note": 6.8,
+"votes": 1122,
+"affiche": "https://image.tmdb.org/t/p/w185/emZVhD9XqHikbmgEPpG2gIphCDs.jpg",
+"resume": "The Apprentice revient sur la vie de Donald Trump pendant ses jeunes années en tant qu’entrepreneur immobilier. Il s’agit de la période pendant laquelle Trump fait ses premiers pas dans l’entreprenariat, secteur en perpétuelle évolution. Il commence alors à fonder son empire immobilier avec l’aide de son mentor,…",
+"annee": 2024,
+"duree": 117,
+"pays": [
+"US",
+"GB",
+"DK",
+"IE",
+"CA",
+"SE"
+]
+},
+"t": "2026-12-17"
 },
 "movie:118340": {
 "r": {
@@ -6217,6 +6530,29 @@
 },
 "t": "2026-12-15"
 },
+"movie:1235922": {
+"r": {
+"id": 1235922,
+"type": "movie",
+"titre": "L'affaire Nevenka",
+"titre_original": "Soy Nevenka",
+"genres": [
+18,
+36
+],
+"langue": "es",
+"note": 6.9,
+"votes": 82,
+"affiche": "https://image.tmdb.org/t/p/w185/tJTxMUHdCZVjccIAbMmp5lNfGSk.jpg",
+"resume": "Le cas réel d'une pionnière, Nevenka Fernández : la première femme qui est parvenue à faire traduire en justice un homme politique influent et populaire pour harcèlement sexuel au travail.",
+"annee": 2024,
+"duree": 110,
+"pays": [
+"ES"
+]
+},
+"t": "2026-12-17"
+},
 "movie:1236045": {
 "r": {
 "id": 1236045,
@@ -6268,6 +6604,30 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:1236419": {
+"r": {
+"id": 1236419,
+"type": "movie",
+"titre": "Piece by Piece",
+"titre_original": "Piece by Piece",
+"genres": [
+16,
+10402,
+99
+],
+"langue": "en",
+"note": 7.2,
+"votes": 180,
+"affiche": "https://image.tmdb.org/t/p/w185/lVGJrdXMohhGjVFHI5LJhwZaIsy.jpg",
+"resume": "Pharrell Williams raconte son histoire personnelle et son parcours professionnel, dictés par sa passion et son talent pour la musique. Ses proches et ses collaborateurs témoignent également de leurs expériences avec cet artiste de renom.",
+"annee": 2024,
+"duree": 94,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
 },
 "movie:1236470": {
 "r": {
@@ -8569,6 +8929,51 @@
 },
 "t": "2026-12-15"
 },
+"movie:1314481": {
+"r": {
+"id": 1314481,
+"type": "movie",
+"titre": "Le Diable s'habille en Prada 2",
+"titre_original": "The Devil Wears Prada 2",
+"genres": [
+35,
+18
+],
+"langue": "en",
+"note": 7.0,
+"votes": 2654,
+"affiche": "https://image.tmdb.org/t/p/w185/pD5fSVgDW2L5993eAlDd2GFXwIp.jpg",
+"resume": "Près de vingt ans après, Meryl Streep, Anne Hathaway, Emily Blunt et Stanley Tucci reprennent leurs rôles emblématiques de Miranda, Andy, Emily et Nigel, et nous replongent dans l’univers impitoyable et glamour du magazine Runway et des rues new-yorkaises où l’élégance est une arme redoutable.",
+"annee": 2026,
+"duree": 119,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
+},
+"movie:1314829": {
+"r": {
+"id": 1314829,
+"type": "movie",
+"titre": "Monkey’s Magic Merry Go Round",
+"titre_original": "Monkey’s Magic Merry Go Round",
+"genres": [
+27
+],
+"langue": "en",
+"note": 7.2,
+"votes": 70,
+"affiche": "https://image.tmdb.org/t/p/w185/g1v1ogfa8PCvcYJ1JSmrqbcHMAP.jpg",
+"resume": "Un animateur d'une émission de télévision pour enfants, frappé d’amnésie, tente de reconstituer son passé trouble. Mais lorsque ses marionnettes se retournent contre lui, ses souvenirs refont surface sous une forme de plus en plus inquiétante.",
+"annee": 2026,
+"duree": 92,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
+},
 "movie:1315303": {
 "r": {
 "id": 1315303,
@@ -8962,6 +9367,30 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:1325734": {
+"r": {
+"id": 1325734,
+"type": "movie",
+"titre": "The Drama",
+"titre_original": "The Drama",
+"genres": [
+10749,
+35,
+18
+],
+"langue": "en",
+"note": 6.9,
+"votes": 2225,
+"affiche": "https://image.tmdb.org/t/p/w185/37r0FZuv9OAQgMApDoJ8gvd5LWs.jpg",
+"resume": "Un couple comblé voit son bonheur mis à l’épreuve lorsqu’un rebondissement inattendu vient tout bouleverser à une semaine de son mariage.",
+"annee": 2026,
+"duree": 105,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
 },
 "movie:1327688": {
 "r": {
@@ -9513,6 +9942,32 @@
 },
 "t": "2026-12-17"
 },
+"movie:1364953": {
+"r": {
+"id": 1364953,
+"type": "movie",
+"titre": "Mārama",
+"titre_original": "Mārama",
+"genres": [
+27,
+18,
+9648
+],
+"langue": "en",
+"note": 6.3,
+"votes": 60,
+"affiche": "https://image.tmdb.org/t/p/w185/7T7a2ybdD7l7YSlofgDvgJKPduO.jpg",
+"resume": "Dans les landes désolées du Yorkshire du Nord en 1859 à l’époque de l’Angleterre victorienne, Mary Stevens, une femme māorie en quête de vérité sur ses origines, rejoint le manoir Hawkser. Entre les couloirs lugubres, apparaissent alors d’ancestrales visions qui révèlent peu à peu un mystère terrifiant.",
+"annee": 2026,
+"duree": 89,
+"pays": [
+"AU",
+"NZ",
+"US"
+]
+},
+"t": "2026-12-17"
+},
 "movie:1365378": {
 "r": {
 "id": 1365378,
@@ -9678,6 +10133,29 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:1369286": {
+"r": {
+"id": 1369286,
+"type": "movie",
+"titre": "C’est quoi l’amour ?",
+"titre_original": "C’est quoi l’amour ?",
+"genres": [
+35,
+18
+],
+"langue": "fr",
+"note": 5.9,
+"votes": 63,
+"affiche": "https://image.tmdb.org/t/p/w185/rCESGHvM0XCPoTUMkqG7E9pDYPq.jpg",
+"resume": "Lorsque Fred demande à son ex-femme, Marguerite, de faire annuler leur mariage à l'Église pour pouvoir s’y remarier, elle se réjouit de le voir refaire sa vie. Mais ce qui devait être une simple formalité s’avère plus compliqué que prévu et va les mener jusqu’à Rome avec leurs enfants et leurs nouveaux conjoints. Un…",
+"annee": 2026,
+"duree": 100,
+"pays": [
+"FR"
+]
+},
+"t": "2026-12-17"
 },
 "movie:137": {
 "r": {
@@ -10028,6 +10506,33 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:1382513": {
+"r": {
+"id": 1382513,
+"type": "movie",
+"titre": "Cocotte",
+"titre_original": "Κότα",
+"genres": [
+12,
+35,
+18,
+53
+],
+"langue": "el",
+"note": 6.9,
+"votes": 50,
+"affiche": "https://image.tmdb.org/t/p/w185/5EZ8GvrxXG3Y8pQBUIP8XFiL6Ux.jpg",
+"resume": "À grand pouvoir, grandes responsabilités - mais si l’héroïne était une poule ? Échappée d’un élevage industriel, elle trouve refuge dans la cour d’un restaurant en ruine. Là, elle découvre l’amour, défie la loi du bec et se bat pour protéger ses œufs. Sa quête, tendre et ironique, résonne avec les combats silencieux…",
+"annee": 2026,
+"duree": 96,
+"pays": [
+"DE",
+"HU",
+"GR"
+]
+},
+"t": "2026-12-17"
 },
 "movie:1382832": {
 "r": {
@@ -10400,6 +10905,30 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:1404604": {
+"r": {
+"id": 1404604,
+"type": "movie",
+"titre": "Compostelle",
+"titre_original": "Compostelle",
+"genres": [
+18,
+35
+],
+"langue": "fr",
+"note": 6.8,
+"votes": 54,
+"affiche": "https://image.tmdb.org/t/p/w185/4FaoBpDtzhZk9R907epSN5WCelq.jpg",
+"resume": "Fred et Adam, un adolescent en rupture, ne se connaissent pas. Pourtant, grâce à une association, ils entreprennent ensemble le pèlerinage de Saint-Jacques-de-Compostelle. Elle cherche à apaiser son passé, il tente de canaliser sa colère et son sentiment d’abandon. Au fil des kilomètres, entre affrontements et…",
+"annee": 2026,
+"duree": 113,
+"pays": [
+"FR",
+"BE"
+]
+},
+"t": "2026-12-17"
 },
 "movie:1404684": {
 "r": {
@@ -10797,6 +11326,30 @@
 },
 "t": "2026-12-15"
 },
+"movie:1418709": {
+"r": {
+"id": 1418709,
+"type": "movie",
+"titre": "Bagarre",
+"titre_original": "Bagarre",
+"genres": [
+28,
+12,
+35
+],
+"langue": "fr",
+"note": 6.4,
+"votes": 68,
+"affiche": "https://image.tmdb.org/t/p/w185/lQRKadGZSBUjkFfjF7kDV047MUN.jpg",
+"resume": "Naim, un homme au physique hors norme mais au tempérament doux, voit sa vie basculer lorsque sa chienne Chipie tombe gravement malade. Incapable de payer les frais vétérinaires, il rejoint « Allô bagarre », un service qui propose des combattants pour régler des conflits dans la rue. Mais au fil des affrontements,…",
+"annee": 2026,
+"duree": 98,
+"pays": [
+"FR"
+]
+},
+"t": "2026-12-17"
+},
 "movie:1419406": {
 "r": {
 "id": 1419406,
@@ -10945,6 +11498,32 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:1430077": {
+"r": {
+"id": 1430077,
+"type": "movie",
+"titre": "Hokum",
+"titre_original": "Hokum",
+"genres": [
+27,
+53
+],
+"langue": "en",
+"note": 6.8,
+"votes": 1154,
+"affiche": "https://image.tmdb.org/t/p/w185/2sq0GooVOtvGAQRyuYsSg9GA8Fy.jpg",
+"resume": "Peinant à terminer son dernier roman, l'Américain Ohm Bauman décide de se rendre en Irlande afin de s'acquitter d'une promesse longtemps différée: répandre les cendres de ses parents à proximité de l'hôtel où le couple avait passé son voyage de noces. Peu après son inscription dans ce même établissement, l'écrivain…",
+"annee": 2026,
+"duree": 108,
+"pays": [
+"IE",
+"AE",
+"US",
+"HK"
+]
+},
+"t": "2026-12-17"
 },
 "movie:1430820": {
 "r": {
@@ -11183,6 +11762,52 @@
 },
 "t": "2026-12-15"
 },
+"movie:1440304": {
+"r": {
+"id": 1440304,
+"type": "movie",
+"titre": "Mauvaise Pioche",
+"titre_original": "Mauvaise Pioche",
+"genres": [
+35
+],
+"langue": "fr",
+"note": 5.9,
+"votes": 55,
+"affiche": "https://image.tmdb.org/t/p/w185/wRPxSccJw6wckkBUOzM5CHd871w.jpg",
+"resume": "​Arrêté par erreur et confondu avec l’homme le plus recherché de France, Serge Martin, paisible retraité, devient la cible des médias. Pris dans un tourbillon sans fin, il va tout tenter pour prouver son innocence et retrouver sa vie... si c’est encore possible !",
+"annee": 2026,
+"duree": 92,
+"pays": [
+"FR"
+]
+},
+"t": "2026-12-17"
+},
+"movie:1442669": {
+"r": {
+"id": 1442669,
+"type": "movie",
+"titre": "La Vénus électrique",
+"titre_original": "La Vénus électrique",
+"genres": [
+18,
+35
+],
+"langue": "fr",
+"note": 7.2,
+"votes": 107,
+"affiche": "https://image.tmdb.org/t/p/w185/6mGCyYnuGpxGT3Wx4xuRMV20EEi.jpg",
+"resume": "Paris, 1928. Antoine Balestro, jeune peintre en vogue, n’arrive plus à travailler depuis la mort de son épouse et désespère Armand, son galeriste. Un soir d'ivresse, Antoine tente d’entrer en contact avec sa femme par l’intermédiaire d’une voyante. Sans le savoir, il parle en réalité avec Suzanne, une modeste foraine…",
+"annee": 2026,
+"duree": 122,
+"pays": [
+"FR",
+"BE"
+]
+},
+"t": "2026-12-17"
+},
 "movie:1443": {
 "r": {
 "id": 1443,
@@ -11307,6 +11932,29 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:1455079": {
+"r": {
+"id": 1455079,
+"type": "movie",
+"titre": "Toi, Moi et la Toscane",
+"titre_original": "You, Me & Tuscany",
+"genres": [
+10749,
+35
+],
+"langue": "en",
+"note": 7.3,
+"votes": 131,
+"affiche": "https://image.tmdb.org/t/p/w185/bhtutm5FfZNB8opuO9ttF7ueekn.jpg",
+"resume": "L'histoire se déroule en Italie et raconte l'aventure d'une jeune cuisinière qui se retrouve prise dans une histoire enflammée après avoir décidé sur un coup de tête de dormir dans la villa toscane d'un homme qu'elle vient de rencontrer pour une nuit.",
+"annee": 2026,
+"duree": 105,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
 },
 "movie:1456349": {
 "r": {
@@ -11800,6 +12448,31 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:14836": {
+"r": {
+"id": 14836,
+"type": "movie",
+"titre": "Coraline",
+"titre_original": "Coraline",
+"genres": [
+16,
+10751,
+14,
+27
+],
+"langue": "en",
+"note": 8.0,
+"votes": 9887,
+"affiche": "https://image.tmdb.org/t/p/w185/xuUfl07Wdc150rDwKLKCCbLfLGQ.jpg",
+"resume": "Coraline Jones est une fillette intrépide et douée d’une curiosité sans limites. Ses parents, qui ont tout juste emménagé avec elle dans une étrange maison, n’ont guère de temps à lui consacrer. Pour tromper son ennui, Coraline décide donc de jouer les exploratrices. Ouvrant une porte condamnée, elle pénètre dans un…",
+"annee": 2009,
+"duree": 100,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
 },
 "movie:14869": {
 "r": {
@@ -12459,6 +13132,28 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:1516724": {
+"r": {
+"id": 1516724,
+"type": "movie",
+"titre": "Pour le plaisir",
+"titre_original": "Pour le plaisir",
+"genres": [
+35
+],
+"langue": "fr",
+"note": 6.5,
+"votes": 84,
+"affiche": "https://image.tmdb.org/t/p/w185/2cWdr2n7VNrLEAer6hMPASIP7Px.jpg",
+"resume": "Et si on vous racontait l’invention du siècle ? Un couple, une vérité qui explose. Fanny et Tom sont mariés et heureux depuis 20 ans. Mais un jour un secret éclate : Fanny n’a jamais eu d’orgasme. Tom, ingénieur, décide alors de relever un défi audacieux : créer l’objet qui révolutionnera le plaisir féminin.…",
+"annee": 2026,
+"duree": 89,
+"pays": [
+"FR"
+]
+},
+"t": "2026-12-17"
 },
 "movie:1518204": {
 "r": {
@@ -14068,6 +14763,31 @@
 },
 "t": "2026-12-15"
 },
+"movie:1641319": {
+"r": {
+"id": 1641319,
+"type": "movie",
+"titre": "Sniper : No Nation",
+"titre_original": "Sniper: No Nation",
+"genres": [
+28,
+53
+],
+"langue": "en",
+"note": 6.8,
+"votes": 111,
+"affiche": "https://image.tmdb.org/t/p/w185/7JzTyt2GlkZ0bcH3r85iRvcG4Es.jpg",
+"resume": "Brandon Beckett, tireur d'élite hors pair, est accusé de terrorisme et désavoué par son pays. Il est alors contraint de se lancer, aux côtés de son père, dans une mission de sauvetage à haut risque. Pas de renforts, pas de frontières, pas de règles… les Beckett vont devoir affronter la Légion de Fer, une armée de…",
+"annee": 2026,
+"duree": 96,
+"pays": [
+"US",
+"CA",
+"ZA"
+]
+},
+"t": "2026-12-17"
+},
 "movie:1641629": {
 "r": {
 "id": 1641629,
@@ -15170,6 +15890,30 @@
 },
 "t": "2026-12-15"
 },
+"movie:18": {
+"r": {
+"id": 18,
+"type": "movie",
+"titre": "Le Cinquième Élément",
+"titre_original": "Le Cinquième Élément",
+"genres": [
+878,
+28,
+12
+],
+"langue": "fr",
+"note": 7.6,
+"votes": 12478,
+"affiche": "https://image.tmdb.org/t/p/w185/8nx8sttha1Zidt73SbNncVfSwqk.jpg",
+"resume": "New York, XXIIIe siècle. Une boule de feu fonce sur la Terre. Pour l'arrêter il faut retrouver le Cinquième Élément, l'être suprême, qui, associé aux quatre éléments vitaux - l'air, l'eau, le feu et la terre - peut seul repousser Le Mal. Cornélius reçoit l'aide de Korben, taxi et ancien agent secret, et de Leeloo,…",
+"annee": 1997,
+"duree": 126,
+"pays": [
+"FR"
+]
+},
+"t": "2026-12-17"
+},
 "movie:180": {
 "r": {
 "id": 180,
@@ -15649,6 +16393,30 @@
 },
 "t": "2026-12-15"
 },
+"movie:194": {
+"r": {
+"id": 194,
+"type": "movie",
+"titre": "Le Fabuleux Destin d'Amélie Poulain",
+"titre_original": "Le Fabuleux Destin d'Amélie Poulain",
+"genres": [
+35,
+10749
+],
+"langue": "fr",
+"note": 7.9,
+"votes": 12935,
+"affiche": "https://image.tmdb.org/t/p/w185/tdXtLG6L1QMwrv0MNdW6B9IwC8B.jpg",
+"resume": "Amélie, une jeune serveuse dans un bar de Montmartre, passe son temps à observer les gens et à laisser son imagination divaguer. Elle s'est fixée un but : faire le bien de ceux qui l'entourent. Elle invente alors des stratagèmes pour intervenir incognito dans leur existence. Le chemin d'Amélie est jalonné de…",
+"annee": 2001,
+"duree": 120,
+"pays": [
+"FR",
+"DE"
+]
+},
+"t": "2026-12-17"
+},
 "movie:194662": {
 "r": {
 "id": 194662,
@@ -16055,6 +16823,32 @@
 },
 "t": "2026-12-15"
 },
+"movie:205596": {
+"r": {
+"id": 205596,
+"type": "movie",
+"titre": "Imitation Game",
+"titre_original": "The Imitation Game",
+"genres": [
+36,
+18,
+53,
+10752
+],
+"langue": "en",
+"note": 8.0,
+"votes": 18811,
+"affiche": "https://image.tmdb.org/t/p/w185/gBxCZuieAe8KClWWP1vVijXBlTp.jpg",
+"resume": "1940 : Alan Turing, mathématicien, cryptologue, est chargé par le gouvernement Britannique de percer le secret de la célèbre machine de cryptage allemande Enigma, réputée inviolable. À la tête d'une équipe improbable de savants, linguistes, champions d'échecs et agents du renseignement, Turing s'attaque au…",
+"annee": 2014,
+"duree": 115,
+"pays": [
+"US",
+"GB"
+]
+},
+"t": "2026-12-17"
+},
 "movie:2062": {
 "r": {
 "id": 2062,
@@ -16356,6 +17150,31 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:218": {
+"r": {
+"id": 218,
+"type": "movie",
+"titre": "Terminator",
+"titre_original": "The Terminator",
+"genres": [
+28,
+53,
+878
+],
+"langue": "en",
+"note": 7.7,
+"votes": 15588,
+"affiche": "https://image.tmdb.org/t/p/w185/oShNrYScpLBi4pyOjytPy9BerRr.jpg",
+"resume": "À Los Angeles en 1984, un Terminator, cyborg surgi du futur, a pour mission d'exécuter Sarah Connor, une jeune femme dont l'enfant à naître doit sauver l'humanité. Kyle Reese, un résistant humain, débarque lui aussi pour combattre le robot, et aider la jeune femme…",
+"annee": 1984,
+"duree": 108,
+"pays": [
+"GB",
+"US"
+]
+},
+"t": "2026-12-17"
 },
 "movie:22": {
 "r": {
@@ -18717,6 +19536,32 @@
 },
 "t": "2026-12-17"
 },
+"movie:315162": {
+"r": {
+"id": 315162,
+"type": "movie",
+"titre": "Le Chat Potté 2 : la dernière quête",
+"titre_original": "Puss in Boots: The Last Wish",
+"genres": [
+16,
+12,
+14,
+35,
+10751
+],
+"langue": "en",
+"note": 8.2,
+"votes": 9480,
+"affiche": "https://image.tmdb.org/t/p/w185/kO35BwoKHyP1VRulxZJVeEl5dvS.jpg",
+"resume": "Le Chat Potté découvre que sa passion pour l'aventure et son mépris du danger ont fini par lui coûter cher : il a épuisé huit de ses neuf vies, et en a perdu le compte au passage. Afin de retomber sur ses pattes notre héros velu se lance littéralement dans la quête de sa vie. Il s'embarque dans une aventure épique…",
+"annee": 2022,
+"duree": 102,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
+},
 "movie:315635": {
 "r": {
 "id": 315635,
@@ -19520,6 +20365,29 @@
 },
 "t": "2026-12-15"
 },
+"movie:346": {
+"r": {
+"id": 346,
+"type": "movie",
+"titre": "Les Sept Samouraïs",
+"titre_original": "七人の侍",
+"genres": [
+28,
+18
+],
+"langue": "ja",
+"note": 8.5,
+"votes": 4529,
+"affiche": "https://image.tmdb.org/t/p/w185/4y5AUH8oN9iRP1oRymxIgXkvWqy.jpg",
+"resume": "Au XVIe siècle, au Japon, des paysans décident d'embaucher des samouraïs pour protéger leur village, et en trouvent sept. Ces hommes organisent la défense du village contre quarante brigands.",
+"annee": 1954,
+"duree": 207,
+"pays": [
+"JP"
+]
+},
+"t": "2026-12-17"
+},
 "movie:346364": {
 "r": {
 "id": 346364,
@@ -20095,6 +20963,31 @@
 },
 "t": "2026-12-15"
 },
+"movie:370172": {
+"r": {
+"id": 370172,
+"type": "movie",
+"titre": "Mourir peut attendre",
+"titre_original": "No Time to Die",
+"genres": [
+28,
+53,
+12
+],
+"langue": "en",
+"note": 7.3,
+"votes": 7677,
+"affiche": "https://image.tmdb.org/t/p/w185/qseURFLjRBCqFCNCKmS2uwM9IOj.jpg",
+"resume": "James Bond a quitté les services secrets et coule des jours heureux en Jamaïque. Mais sa tranquillité est de courte durée car son vieil ami Felix Leiter de la CIA débarque pour solliciter son aide : il s'agit de sauver un scientifique qui vient d'être kidnappé. Mais la mission se révèle bien plus dangereuse que prévu…",
+"annee": 2021,
+"duree": 163,
+"pays": [
+"GB",
+"US"
+]
+},
+"t": "2026-12-17"
+},
 "movie:37136": {
 "r": {
 "id": 37136,
@@ -20391,6 +21284,30 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:38": {
+"r": {
+"id": 38,
+"type": "movie",
+"titre": "Eternal Sunshine of the Spotless Mind",
+"titre_original": "Eternal Sunshine of the Spotless Mind",
+"genres": [
+878,
+18,
+10749
+],
+"langue": "en",
+"note": 8.1,
+"votes": 17137,
+"affiche": "https://image.tmdb.org/t/p/w185/qCjJlDn3Pn6V4hwdsayM1plPcy1.jpg",
+"resume": "Joel et Clementine ne voient plus que les mauvais côtés de leur tumultueuse histoire d’amour, au point que celle‐ci fait effacer de sa mémoire toute trace de cette relation. Effondré, Joël contacte l’inventeur du procédé Lacuna, le Dr. Mierzwiak, pour qu’il extirpe également de sa mémoire tout ce qui le rattachait à…",
+"annee": 2004,
+"duree": 108,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
 },
 "movie:381288": {
 "r": {
@@ -20725,6 +21642,31 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:396535": {
+"r": {
+"id": 396535,
+"type": "movie",
+"titre": "Dernier train pour Busan",
+"titre_original": "부산행",
+"genres": [
+28,
+27,
+53,
+12
+],
+"langue": "ko",
+"note": 7.7,
+"votes": 9035,
+"affiche": "https://image.tmdb.org/t/p/w185/9FiRluXOwGJZhb1BPSvJYO7SB7y.jpg",
+"resume": "Tandis qu'un virus qui transforme tous les êtres vivants en zombies ravage la Corée du Sud, un père et sa fille tentent de survivre dans le dernier train pour Busan, l'unique ville à n'avoir pas encore été contaminée.",
+"annee": 2016,
+"duree": 118,
+"pays": [
+"KR"
+]
+},
+"t": "2026-12-17"
 },
 "movie:397243": {
 "r": {
@@ -21415,6 +22357,32 @@
 },
 "t": "2026-12-15"
 },
+"movie:423": {
+"r": {
+"id": 423,
+"type": "movie",
+"titre": "Le Pianiste",
+"titre_original": "The Pianist",
+"genres": [
+18,
+10752
+],
+"langue": "en",
+"note": 8.4,
+"votes": 10753,
+"affiche": "https://image.tmdb.org/t/p/w185/vI05JxU356MciaQeYHjXlqfjQe0.jpg",
+"resume": "Varsovie, au mois d’octobre 1939. Un jeune pianiste juif, Wladyslaw Szpilman, est enfermé dans le ghetto avec sa famille. Il assiste, impuissant, aux humiliations que subissent quotidiennement les siens. Grâce à une aide extérieure, il échappe de justesse à la déportation mais voit partir toute sa famille. Le jeune…",
+"annee": 2002,
+"duree": 149,
+"pays": [
+"FR",
+"DE",
+"PL",
+"GB"
+]
+},
+"t": "2026-12-17"
+},
 "movie:4232": {
 "r": {
 "id": 4232,
@@ -21751,6 +22719,31 @@
 "duree": 127,
 "pays": [
 "US"
+]
+},
+"t": "2026-12-17"
+},
+"movie:429": {
+"r": {
+"id": 429,
+"type": "movie",
+"titre": "Le Bon, la Brute et le Truand",
+"titre_original": "Il buono, il brutto, il cattivo",
+"genres": [
+37
+],
+"langue": "it",
+"note": 8.5,
+"votes": 10255,
+"affiche": "https://image.tmdb.org/t/p/w185/qEr65B4yGlsmLQjcM0xjSUMfZS2.jpg",
+"resume": "Pendant la guerre de Sécession, Tuco et Joe se lancent à la recherche d'un coffre contenant 200 000 dollars en pièces d'or volés à l'armée sudiste. Ayant des indices complémentaires sur la cache, chacun a besoin de l'autre. Mais un troisième homme entre dans la course : Sentenza, un tueur qui ne recule devant rien…",
+"annee": 1966,
+"duree": 161,
+"pays": [
+"US",
+"IT",
+"ES",
+"DE"
 ]
 },
 "t": "2026-12-17"
@@ -22375,6 +23368,31 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:45612": {
+"r": {
+"id": 45612,
+"type": "movie",
+"titre": "Source Code",
+"titre_original": "Source Code",
+"genres": [
+53,
+878,
+9648
+],
+"langue": "en",
+"note": 7.3,
+"votes": 9683,
+"affiche": "https://image.tmdb.org/t/p/w185/4z8PEhDJ38OepZcKaDN38GJ0jXv.jpg",
+"resume": "Colter Stevens se réveille en sursaut dans un train à destination de Chicago. Amnésique, il n’a aucun souvenir d’être monté dedans. Pire encore, les passagers du train se comportent avec lui avec familiarité alors qu’il ne les a jamais vus. Désorienté, il cherche à comprendre ce qui se passe mais une bombe explose…",
+"annee": 2011,
+"duree": 93,
+"pays": [
+"US",
+"FR"
+]
+},
+"t": "2026-12-17"
 },
 "movie:458156": {
 "r": {
@@ -23742,6 +24760,32 @@
 },
 "t": "2026-12-15"
 },
+"movie:519182": {
+"r": {
+"id": 519182,
+"type": "movie",
+"titre": "Moi, moche et méchant 4",
+"titre_original": "Despicable Me 4",
+"genres": [
+16,
+35,
+28,
+878,
+10751
+],
+"langue": "en",
+"note": 6.9,
+"votes": 3505,
+"affiche": "https://image.tmdb.org/t/p/w185/bYovCvLV1RxB0zAR5cXu699P9P7.jpg",
+"resume": "Gru, Lucy et les filles, Margo, Édith et Agnès accueillent le petit dernier de la famille, Gru Junior, qui semble n’avoir qu’une passion : faire tourner son père en bourrique. Mais Gru est confronté à un nouvel ennemi, Maxime Le Mal, qui avec l’aide de sa petite amie, la fatale Valentina, va obliger toute la famille…",
+"annee": 2024,
+"duree": 95,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
+},
 "movie:51940": {
 "r": {
 "id": 51940,
@@ -24029,6 +25073,33 @@
 },
 "t": "2026-12-15"
 },
+"movie:530915": {
+"r": {
+"id": 530915,
+"type": "movie",
+"titre": "1917",
+"titre_original": "1917",
+"genres": [
+10752,
+18,
+36
+],
+"langue": "en",
+"note": 8.0,
+"votes": 14294,
+"affiche": "https://image.tmdb.org/t/p/w185/zppHKKEkHg9ZGzOdzZwW8lZYYqy.jpg",
+"resume": "Pris dans la tourmente de la Première Guerre Mondiale, Schofield et Blake, deux jeunes soldats britanniques, se voient assigner une mission à proprement parler impossible. Porteurs d’un message qui pourrait empêcher une attaque dévastatrice et la mort de centaines de soldats, dont le frère de Blake, ils se lancent…",
+"annee": 2019,
+"duree": 115,
+"pays": [
+"US",
+"GB",
+"ES",
+"IN"
+]
+},
+"t": "2026-12-17"
+},
 "movie:53182": {
 "r": {
 "id": 53182,
@@ -24176,6 +25247,30 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:539": {
+"r": {
+"id": 539,
+"type": "movie",
+"titre": "Psychose",
+"titre_original": "Psycho",
+"genres": [
+27,
+53,
+9648
+],
+"langue": "en",
+"note": 8.4,
+"votes": 11557,
+"affiche": "https://image.tmdb.org/t/p/w185/lzF8b44dAvXFagQnB1UZa2AF87q.jpg",
+"resume": "Marion Crane en a assez de ne pouvoir mener sa vie comme elle l'entend. Son travail ne la passionne plus, son amant ne peut l'épouser car il doit verser une énorme pension alimentaire le laissant sans le sou… Mais un beau jour, son patron lui demande de déposer 40 000 dollars à la banque. La tentation est trop…",
+"annee": 1960,
+"duree": 109,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
 },
 "movie:539892": {
 "r": {
@@ -24372,6 +25467,30 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:546554": {
+"r": {
+"id": 546554,
+"type": "movie",
+"titre": "À couteaux tirés",
+"titre_original": "Knives Out",
+"genres": [
+35,
+80,
+9648
+],
+"langue": "en",
+"note": 7.8,
+"votes": 14985,
+"affiche": "https://image.tmdb.org/t/p/w185/4kxVUW4hMurLs7ascwahF7blEUs.jpg",
+"resume": "Célèbre auteur de polars, Harlan Thrombey est retrouvé mort dans sa somptueuse propriété, le soir de ses 85 ans. L’esprit affûté et la mine débonnaire, le détective Benoit Blanc est alors engagé par un commanditaire anonyme afin d’élucider l’affaire. Mais entre la famille d’Harlan qui s'entre-déchire et son personnel…",
+"annee": 2019,
+"duree": 130,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
 },
 "movie:549509": {
 "r": {
@@ -26483,6 +27602,30 @@
 },
 "t": "2026-12-15"
 },
+"movie:630": {
+"r": {
+"id": 630,
+"type": "movie",
+"titre": "Le Magicien d'Oz",
+"titre_original": "The Wizard of Oz",
+"genres": [
+12,
+14,
+10751
+],
+"langue": "en",
+"note": 7.6,
+"votes": 6443,
+"affiche": "https://image.tmdb.org/t/p/w185/jBIVN3Ot73d4eGlL34T3jI5W0au.jpg",
+"resume": "Dorothy Gale est emportée par une tornade loin de sa ferme du Kansas et se retrouve au pays magique d'Oz. Elle se lance alors dans une quête avec ses nouveaux amis pour voir le magicien qui pourra aider ses amis et l'aider à rentrer chez elle au Kansas.",
+"annee": 1939,
+"duree": 101,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
+},
 "movie:6312": {
 "r": {
 "id": 6312,
@@ -26581,6 +27724,29 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:637": {
+"r": {
+"id": 637,
+"type": "movie",
+"titre": "La vie est belle",
+"titre_original": "La vita è bella",
+"genres": [
+35,
+18
+],
+"langue": "it",
+"note": 8.4,
+"votes": 14513,
+"affiche": "https://image.tmdb.org/t/p/w185/c6NveyskoKlwAvouqEmKBRU0Pkp.jpg",
+"resume": "En 1938, Guido, jeune homme plein de gaieté, rêve d'ouvrir une librairie, malgré les tracasseries de l'administration fasciste. Il tombe amoureux de Dora, institutrice étouffée par le conformisme familial et l'enlève le jour de ses fiançailles avec un bureaucrate du régime. Cinq ans plus tard, Guido et Dora ont un…",
+"annee": 1997,
+"duree": 117,
+"pays": [
+"IT"
+]
+},
+"t": "2026-12-17"
 },
 "movie:639933": {
 "r": {
@@ -27326,6 +28492,29 @@
 },
 "t": "2026-12-15"
 },
+"movie:670": {
+"r": {
+"id": 670,
+"type": "movie",
+"titre": "Old Boy",
+"titre_original": "올드보이",
+"genres": [
+53,
+9648
+],
+"langue": "ko",
+"note": 8.2,
+"votes": 10546,
+"affiche": "https://image.tmdb.org/t/p/w185/u0Ct3708zXaoJCkF65bLfenQmhM.jpg",
+"resume": "À la fin des années 80, Oh Dae-Soo, père de famille sans histoire, est enlevé un jour devant chez lui. Séquestré pendant plusieurs années dans une cellule privée, son seul lien avec l'extérieur est une télévision. Par le biais de cette télévision, il apprend le meurtre de sa femme, meurtre dont il est le principal…",
+"annee": 2003,
+"duree": 120,
+"pays": [
+"KR"
+]
+},
+"t": "2026-12-17"
+},
 "movie:670292": {
 "r": {
 "id": 670292,
@@ -28030,6 +29219,30 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:6977": {
+"r": {
+"id": 6977,
+"type": "movie",
+"titre": "No Country for Old Men",
+"titre_original": "No Country for Old Men",
+"genres": [
+80,
+53,
+37
+],
+"langue": "en",
+"note": 8.0,
+"votes": 14242,
+"affiche": "https://image.tmdb.org/t/p/w185/TIIk6p8BziUM5dh8DD048PmcHX.jpg",
+"resume": "1980, États-Unis, à la frontière qui sépare le Texas du Mexique, les trafiquants mexicains de drogue ont depuis longtemps remplacé les voleurs de bétail. Lorsque Llewelyn Moss découvre dans une plaine des véhicules abandonnés, cernée de cadavres ensanglantés, il ne sait rien de ce qui a conduit à ce drame. Mais il…",
+"annee": 2007,
+"duree": 122,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
 },
 "movie:701387": {
 "r": {
@@ -29240,6 +30453,29 @@
 },
 "t": "2026-12-17"
 },
+"movie:77": {
+"r": {
+"id": 77,
+"type": "movie",
+"titre": "Memento",
+"titre_original": "Memento",
+"genres": [
+9648,
+53
+],
+"langue": "en",
+"note": 8.2,
+"votes": 17221,
+"affiche": "https://image.tmdb.org/t/p/w185/nK3cJaUWx1iaQ9Cs08JPtZqVzQ6.jpg",
+"resume": "Leonard Shelby ne porte que des costumes de grands couturiers et ne se déplace qu’au volant de sa Jaguar. En revanche, il habite dans des motels miteux et règle ses notes avec d’épaisses liasses de billets. Leonard n’a qu’une idée en tête: traquer l’homme qui a violé et assassiné sa femme afin de se venger. Sa…",
+"annee": 2000,
+"duree": 116,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
+},
 "movie:771": {
 "r": {
 "id": 771,
@@ -29436,6 +30672,31 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:786892": {
+"r": {
+"id": 786892,
+"type": "movie",
+"titre": "Furiosa — Une saga Mad Max",
+"titre_original": "Furiosa: A Mad Max Saga",
+"genres": [
+28,
+878,
+12
+],
+"langue": "en",
+"note": 7.4,
+"votes": 5499,
+"affiche": "https://image.tmdb.org/t/p/w185/hbxqFdWXHeLIJfagMMhVG5SV5tb.jpg",
+"resume": "Alors que le monde s'écroule, la jeune Furiosa tombe entre les mains d'une horde de motards dirigée par le seigneur de la guerre Dementus. En traversant le Wasteland, ils tombent sur la Citadelle présidée par l'Immortan Joe. Alors que les deux tyrans se battent pour la domination, Furiosa doit survivre à de…",
+"annee": 2024,
+"duree": 149,
+"pays": [
+"AU",
+"US"
+]
+},
+"t": "2026-12-17"
 },
 "movie:787": {
 "r": {
@@ -30237,6 +31498,30 @@
 },
 "t": "2026-12-15"
 },
+"movie:823464": {
+"r": {
+"id": 823464,
+"type": "movie",
+"titre": "Godzilla x Kong : Le Nouvel Empire",
+"titre_original": "Godzilla x Kong: The New Empire",
+"genres": [
+28,
+12,
+878
+],
+"langue": "en",
+"note": 7.0,
+"votes": 5053,
+"affiche": "https://image.tmdb.org/t/p/w185/nKnWr062zhRvk48NtK27zz3oLgS.jpg",
+"resume": "Le surpuissant Kong et le redoutable Godzilla sont opposés à une force colossale terrée dans notre monde, qui menace leur existence et la nôtre. « Godzilla x Kong : Le Nouvel Empire » approfondit l'histoire de ces titans et leurs origines, ainsi que les mystères de Skull Island et au-delà, tout en levant le voile sur…",
+"annee": 2024,
+"duree": 115,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
+},
 "movie:82690": {
 "r": {
 "id": 82690,
@@ -30641,6 +31926,29 @@
 },
 "t": "2026-12-15"
 },
+"movie:840430": {
+"r": {
+"id": 840430,
+"type": "movie",
+"titre": "Winter Break",
+"titre_original": "The Holdovers",
+"genres": [
+18,
+35
+],
+"langue": "en",
+"note": 7.7,
+"votes": 2874,
+"affiche": "https://image.tmdb.org/t/p/w185/8M1uKLT2Pd3ysLDpikUb5XwGSNQ.jpg",
+"resume": "Un instructeur maussade d'une école préparatoire de la Nouvelle-Angleterre reste sur le campus pendant les vacances de Noël pour garder une poignée d'étudiants qui n'ont nulle part où aller. Il noue bientôt un lien improbable avec un fauteur de troubles intelligent, mais endommagé, et avec la cuisinière en chef de…",
+"annee": 2023,
+"duree": 133,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
+},
 "movie:840464": {
 "r": {
 "id": 840464,
@@ -30971,6 +32279,29 @@
 },
 "t": "2026-12-15"
 },
+"movie:85": {
+"r": {
+"id": 85,
+"type": "movie",
+"titre": "Les Aventuriers de l'arche perdue",
+"titre_original": "Raiders of the Lost Ark",
+"genres": [
+12,
+28
+],
+"langue": "en",
+"note": 7.9,
+"votes": 14369,
+"affiche": "https://image.tmdb.org/t/p/w185/by5xmwAUVzXc3WyIyjMYCVaL5Lj.jpg",
+"resume": "L'Arche d'Alliance contenant les tables de la Loi brisées par Moïse, voici 3.000 ans, est l'objet de la convoitise des nazis. L'archéologue aventurier Indiana Jones se lance à sa recherche, poursuivi par son ennemi Belloq.",
+"annee": 1981,
+"duree": 115,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
+},
 "movie:850920": {
 "r": {
 "id": 850920,
@@ -31046,6 +32377,30 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:857": {
+"r": {
+"id": 857,
+"type": "movie",
+"titre": "Il faut sauver le soldat Ryan",
+"titre_original": "Saving Private Ryan",
+"genres": [
+10752,
+18,
+36
+],
+"langue": "en",
+"note": 8.2,
+"votes": 18258,
+"affiche": "https://image.tmdb.org/t/p/w185/mlSsQWIQV0NKIqqRQRI0yi9gqk8.jpg",
+"resume": "Vue à travers le regard d’une escouade de soldats américains, l’histoire débute le jour du Débarquement au cours de la 2ème Guerre Mondiale, le long des plages de Normandie. Le capitaine John Miller a pour mission de retrouver le soldat James Ryan, dont les trois frères sont morts au combat et il s’expose ainsi à de…",
+"annee": 1998,
+"duree": 169,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
 },
 "movie:858024": {
 "r": {
@@ -31761,6 +33116,30 @@
 },
 "t": "2026-12-15"
 },
+"movie:889737": {
+"r": {
+"id": 889737,
+"type": "movie",
+"titre": "Joker : Folie à deux",
+"titre_original": "Joker: Folie à Deux",
+"genres": [
+18,
+80,
+53
+],
+"langue": "en",
+"note": 5.4,
+"votes": 3215,
+"affiche": "https://image.tmdb.org/t/p/w185/cWJGZAozNQFKLCD8vv4ukw4nJP8.jpg",
+"resume": "Arthur Fleck, alors interné dans l'asile d'Arkham, attend d'être jugé pour les crimes qu'il a commis sous les traits de Joker. Déchiré entre ses deux identités, Arthur ne trouve pas seulement le grand amour, mais aussi la mélodie qui a toujours sommeillé en lui.",
+"annee": 2024,
+"duree": 138,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
+},
 "movie:892": {
 "r": {
 "id": 892,
@@ -31919,6 +33298,29 @@
 },
 "t": "2026-12-15"
 },
+"movie:899112": {
+"r": {
+"id": 899112,
+"type": "movie",
+"titre": "Violent Night",
+"titre_original": "Violent Night",
+"genres": [
+28,
+35
+],
+"langue": "en",
+"note": 7.2,
+"votes": 2786,
+"affiche": "https://image.tmdb.org/t/p/w185/bUWncunJts6fxTnPR7BtMRkJmVj.jpg",
+"resume": "Le soir de Noël, quand un groupe de mercenaires entre par effraction sur la propriété d’une famille aisée qu’ils prennent en otage, ils vont devoir affronter un adversaire auquel ils ne s’attendaient pas : Le Père Noël est dans la place et il va leur montrer que ce bon vieux Saint Nicolas a plus d’un tour dans sa…",
+"annee": 2022,
+"duree": 112,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
+},
 "movie:90": {
 "r": {
 "id": 90,
@@ -32018,6 +33420,30 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:912649": {
+"r": {
+"id": 912649,
+"type": "movie",
+"titre": "Venom : The Last Dance",
+"titre_original": "Venom: The Last Dance",
+"genres": [
+878,
+28,
+12
+],
+"langue": "en",
+"note": 6.7,
+"votes": 4750,
+"affiche": "https://image.tmdb.org/t/p/w185/2MF4OlbMg22Wd8yKJ0HL5HHdjgS.jpg",
+"resume": "Dans Venom 3 : The Last Dance, ultime opus de la trilogie, Tom Hardy est de retour sous les traits de Venom, l'un des personnages les plus complexes de l'univers Marvel.Eddie et Venom sont en cavale. Chacun est traqué par ses semblables et, alors que l'étau se resserre, le duo doit prendre une décision dévastatrice…",
+"annee": 2024,
+"duree": 104,
+"pays": [
+"US"
+]
+},
+"t": "2026-12-17"
 },
 "movie:91314": {
 "r": {
@@ -32546,6 +33972,31 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:933260": {
+"r": {
+"id": 933260,
+"type": "movie",
+"titre": "The Substance",
+"titre_original": "The Substance",
+"genres": [
+27,
+878
+],
+"langue": "en",
+"note": 7.1,
+"votes": 6945,
+"affiche": "https://image.tmdb.org/t/p/w185/5Jfj6LqxOludXg454Vxef8dCJln.jpg",
+"resume": "Elisabeth Sparkle, vedette d’une émission d’aérobic, est licenciée le jour de ses 50 ans à cause de son âge. Le moral au plus bas, elle reçoit une proposition inattendue, celle d'un mystérieux laboratoire lui proposant une « substance » miraculeuse : si elle se l’injecte, elle deviendra la meilleure version…",
+"annee": 2024,
+"duree": 141,
+"pays": [
+"FR",
+"GB",
+"US"
+]
+},
+"t": "2026-12-17"
 },
 "movie:934433": {
 "r": {
@@ -33516,6 +34967,31 @@
 },
 "t": "2026-12-15"
 },
+"movie:959604": {
+"r": {
+"id": 959604,
+"type": "movie",
+"titre": "L'Amour ouf",
+"titre_original": "L'Amour ouf",
+"genres": [
+10749,
+80,
+18
+],
+"langue": "fr",
+"note": 7.2,
+"votes": 1093,
+"affiche": "https://image.tmdb.org/t/p/w185/6akNNv4KyrguZUiG4uemfV6toVq.jpg",
+"resume": "• La rencontre (années 1980). Dans une ville industrielle du Nord, Jackie, une adolescente studieuse et vive d'esprit, croise le chemin de Clotaire, un jeune rebelle issu d'un milieu défavorisé. Malgré tout ce qui les sépare, ils tombent éperdument amoureux. • La rupture brutale. Leur histoire d'amour est fauchée net…",
+"annee": 2024,
+"duree": 161,
+"pays": [
+"FR",
+"BE"
+]
+},
+"t": "2026-12-17"
+},
 "movie:96": {
 "r": {
 "id": 96,
@@ -33715,6 +35191,30 @@
 "LT",
 "FR",
 "GB"
+]
+},
+"t": "2026-12-17"
+},
+"movie:964876": {
+"r": {
+"id": 964876,
+"type": "movie",
+"titre": "C'est le monde à l'envers !",
+"titre_original": "C'est le monde à l'envers !",
+"genres": [
+35,
+18
+],
+"langue": "fr",
+"note": 5.3,
+"votes": 60,
+"affiche": "https://image.tmdb.org/t/p/w185/nkr6azlwyVuc2ImT9xXDdTxgLQB.jpg",
+"resume": "C’est la crise, tout s’arrête : plus d’eau, plus d’électricité, plus de réseau… Stanislas, homme d’affaire parisien, perd tout y compris sa fortune. Lui qui déteste la campagne est contraint de partir se réfugier avec sa femme et son fils dans une des exploitations agricoles qu’il avait acquise dans un but…",
+"annee": 2024,
+"duree": 109,
+"pays": [
+"BE",
+"FR"
 ]
 },
 "t": "2026-12-17"
@@ -34012,6 +35512,30 @@
 },
 "t": "2026-12-15"
 },
+"movie:974576": {
+"r": {
+"id": 974576,
+"type": "movie",
+"titre": "Conclave",
+"titre_original": "Conclave",
+"genres": [
+18,
+53
+],
+"langue": "en",
+"note": 7.2,
+"votes": 3841,
+"affiche": "https://image.tmdb.org/t/p/w185/8BPRVN1oajfhnDFJiaN3cc4nhso.jpg",
+"resume": "Le Cardinal Lawrence est chargé de gérer ce processus confidentiel après la mort inattendue du Pape bien-aimé. Lorsque tous les dirigeants les plus puissants de l’Église catholique sont réunis et enfermés dans le Vatican, Lawrence se retrouve au centre d’une conspiration et découvre un secret qui pourrait changer à…",
+"annee": 2024,
+"duree": 120,
+"pays": [
+"GB",
+"US"
+]
+},
+"t": "2026-12-17"
+},
 "movie:975902": {
 "r": {
 "id": 975902,
@@ -34061,6 +35585,28 @@
 ]
 },
 "t": "2026-12-15"
+},
+"movie:979473": {
+"r": {
+"id": 979473,
+"type": "movie",
+"titre": "4 Zéros",
+"titre_original": "4 Zéros",
+"genres": [
+35
+],
+"langue": "fr",
+"note": 4.3,
+"votes": 83,
+"affiche": "https://image.tmdb.org/t/p/w185/ePNu4AuhdisRLTxm8Hup8NUN6UJ.jpg",
+"resume": "Sylvie Colonna, présidente du club de foot des Haricots d’Arpajon, a refait sa vie avec José Pinto. Ensemble, ils tiennent un restaurant portugais à Pontault-Combault : le Churrasco. Mais les affaires vont mal. Leur fils, Manu, trentenaire un peu paumé, rêve de devenir agent de joueur. Un jour, il tombe sur une…",
+"annee": 2024,
+"duree": 102,
+"pays": [
+"FR"
+]
+},
+"t": "2026-12-17"
 },
 "movie:98": {
 "r": {
@@ -35006,6 +36552,57 @@
 },
 "t": "2026-12-17"
 },
+"tv:101048": {
+"r": {
+"id": 101048,
+"type": "tv",
+"titre": "Doc",
+"titre_original": "Doc – Nelle tue mani",
+"genres": [
+18,
+10759
+],
+"langue": "it",
+"note": 8.1,
+"votes": 217,
+"affiche": "https://image.tmdb.org/t/p/w185/sq7oh2a88oNfMdlKsvbtwqA1S59.jpg",
+"resume": "À la suite d'une tentative de meurtre, Andréa Fanti, chef de service de médecine interne de l'hôpital de Milan, perd la mémoire de ses douze dernières années. Il continue à exercer en tant que consultant et enquête sur son accident. Il se bat pour retrouver son indépendance. Il reconstruit sa vie passée, présente et…",
+"annee": 2020,
+"pays": [
+"IT"
+],
+"statut": "Returning Series",
+"nb_saisons": 4,
+"_dernier": {
+"date": "2026-11-26",
+"saison": 4,
+"episode": 16
+},
+"_saisons": [
+[
+1,
+"2020-03-26",
+16
+],
+[
+2,
+"2022-01-13",
+16
+],
+[
+3,
+"2024-01-11",
+16
+],
+[
+4,
+"2026-10-01",
+16
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:101172": {
 "r": {
 "id": 101172,
@@ -35617,6 +37214,146 @@
 46,
 "2026-04-25",
 12
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:10222": {
+"r": {
+"id": 10222,
+"type": "tv",
+"titre": "Les Real Housewives d'Orange County",
+"titre_original": "The Real Housewives of Orange County",
+"genres": [
+10764
+],
+"langue": "en",
+"note": 5.4,
+"votes": 73,
+"affiche": "https://image.tmdb.org/t/p/w185/wleWUf4gIE8Fr1PS4z9hwQAaLb1.jpg",
+"resume": "Vous pensiez que pour les Real Housewives, tout n'était que calme, luxe et volupté ? Détrompez-vous ! Entre extravagances en tous genres, scandales et disputes, bienvenue dans la vie privée de l'élite sud-californienne d'Orange County...",
+"annee": 2006,
+"pays": [
+"US"
+],
+"statut": "Returning Series",
+"nb_saisons": 21,
+"_prochain": {
+"date": "2027-06-03",
+"saison": 21,
+"episode": 1
+},
+"_dernier": {
+"date": "2026-11-12",
+"saison": 20,
+"episode": 19
+},
+"_saisons": [
+[
+1,
+"2006-03-21",
+8
+],
+[
+2,
+"2007-01-16",
+10
+],
+[
+3,
+"2007-11-06",
+12
+],
+[
+4,
+"2008-11-25",
+15
+],
+[
+5,
+"2009-11-05",
+17
+],
+[
+6,
+"2011-03-05",
+16
+],
+[
+7,
+"2012-02-07",
+23
+],
+[
+8,
+"2013-04-01",
+22
+],
+[
+9,
+"2014-04-14",
+21
+],
+[
+10,
+"2015-06-08",
+24
+],
+[
+11,
+"2016-06-20",
+21
+],
+[
+12,
+"2017-07-10",
+21
+],
+[
+13,
+"2018-07-16",
+21
+],
+[
+14,
+"2019-08-06",
+23
+],
+[
+15,
+"2020-10-07",
+16
+],
+[
+16,
+"2021-12-01",
+19
+],
+[
+17,
+"2023-06-07",
+18
+],
+[
+18,
+"2024-07-11",
+20
+],
+[
+19,
+"2025-07-10",
+20
+],
+[
+20,
+"2026-07-09",
+19
+],
+[
+21,
+"2027-06-03",
+1
 ]
 ]
 },
@@ -37648,6 +39385,63 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:106158": {
+"r": {
+"id": 106158,
+"type": "tv",
+"titre": "New York, crime organisé",
+"titre_original": "Law & Order: Organized Crime",
+"genres": [
+80,
+18
+],
+"langue": "en",
+"note": 7.9,
+"votes": 317,
+"affiche": "https://image.tmdb.org/t/p/w185/6NH3VH7vB9jGV05wyvpPNTwMWBA.jpg",
+"resume": "Après 10 ans d'absence et un drame personnel, Elliot Stabler réintègre la police de New York dans une nouvelle unité chargée de démanteler de l'intérieur les groupes mafieux de la Grosse Pomme.",
+"annee": 2021,
+"duree": 42,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 5,
+"_dernier": {
+"date": "2025-06-12",
+"saison": 5,
+"episode": 10
+},
+"_saisons": [
+[
+1,
+"2021-04-01",
+8
+],
+[
+2,
+"2021-09-23",
+22
+],
+[
+3,
+"2022-09-22",
+22
+],
+[
+4,
+"2024-01-18",
+13
+],
+[
+5,
+"2025-04-17",
+10
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:106349": {
 "r": {
 "id": 106349,
@@ -37778,6 +39572,48 @@ null,
 1,
 "2022-04-28",
 8
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:106393": {
+"r": {
+"id": 106393,
+"type": "tv",
+"titre": "Star Trek: Prodigy",
+"titre_original": "Star Trek: Prodigy",
+"genres": [
+16,
+10765,
+10762
+],
+"langue": "en",
+"note": 7.2,
+"votes": 214,
+"affiche": "https://image.tmdb.org/t/p/w185/Aqub3PSzLm2F398vitkbkxjopjO.jpg",
+"resume": "Pour échapper aux griffes d'un cruel tyran, une bande de jeunes aventuriers insolites part explorer la galaxie après avoir découvert un vaisseau de Starfleet abandonné.",
+"annee": 2021,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2024-07-01",
+"saison": 2,
+"episode": 20
+},
+"_saisons": [
+[
+1,
+"2021-10-28",
+19
+],
+[
+2,
+"2024-07-01",
+20
 ]
 ]
 },
@@ -39148,6 +40984,43 @@ null,
 [
 3,
 "2025-09-25",
+6
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:110333": {
+"r": {
+"id": 110333,
+"type": "tv",
+"titre": "L'affaire Kim Wall",
+"titre_original": "Efterforskningen",
+"genres": [
+80,
+18
+],
+"langue": "da",
+"note": 7.1,
+"votes": 106,
+"affiche": "https://image.tmdb.org/t/p/w185/fuHEgnoGczhEwoP5juCBGQgCKOa.jpg",
+"resume": "L'unité Homicide de la police de Copenhague, dirigée par Jens Møller, tente de résoudre le meurtre de la journaliste suédoise Kim Wall survenu en 2017. Basé sur un événement réel, cette série recrée de manière détaillée, l'ensemble de l'enquête.",
+"annee": 2020,
+"duree": 42,
+"pays": [
+"DK"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2020-11-02",
+"saison": 1,
+"episode": 6
+},
+"_saisons": [
+[
+1,
+"2020-09-28",
 6
 ]
 ]
@@ -42508,6 +44381,47 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:120998": {
+"r": {
+"id": 120998,
+"type": "tv",
+"titre": "Poker Face",
+"titre_original": "Poker Face",
+"genres": [
+80,
+9648
+],
+"langue": "en",
+"note": 7.4,
+"votes": 586,
+"affiche": "https://image.tmdb.org/t/p/w185/8Xm5dyMQC9whMJKnGdFugUAW73C.jpg",
+"resume": "Engagée dans un long périple au volant de sa Plymouth Barracuda, Charlie Cale rencontre de nouvelles personnes à chaque arrêt et ne peut s’empêcher de résoudre des crimes grâce à une extraordinaire capacité à repérer lorsque quelqu’un ment.",
+"annee": 2023,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2025-07-10",
+"saison": 2,
+"episode": 12
+},
+"_saisons": [
+[
+1,
+"2023-01-26",
+10
+],
+[
+2,
+"2025-05-08",
+12
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:121": {
 "r": {
 "id": 121,
@@ -43402,6 +45316,69 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:1232": {
+"r": {
+"id": 1232,
+"type": "tv",
+"titre": "Babar",
+"titre_original": "Babar",
+"genres": [
+16,
+10751
+],
+"langue": "en",
+"note": 6.4,
+"votes": 80,
+"affiche": "https://image.tmdb.org/t/p/w185/2c1O1SHWi7rGS6qWSM41yomDGzm.jpg",
+"resume": "Après que sa mère a été tuée par un chasseur, Babar l'éléphanteau quitte sa jungle et arrive épuisé dans une grande ville, où il se lie d'amitié avec la Vieille Dame qui pourvoit à son éducation. Après peu de temps, il retourne finalement dans le clan des éléphants fuyant le chasseur. À la suite de la mort du roi…",
+"annee": 1989,
+"duree": 26,
+"pays": [
+"FR",
+"CA"
+],
+"statut": "Ended",
+"nb_saisons": 6,
+"_dernier": {
+"date": "1995-12-16",
+"saison": 6,
+"episode": 13
+},
+"_saisons": [
+[
+1,
+"1989-01-03",
+13
+],
+[
+2,
+"1989-08-21",
+13
+],
+[
+3,
+"1992-11-19",
+13
+],
+[
+4,
+"1991-01-07",
+13
+],
+[
+5,
+"1991-04-08",
+13
+],
+[
+6,
+"1995-09-23",
+13
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:123249": {
 "r": {
 "id": 123249,
@@ -43436,6 +45413,43 @@ null,
 1,
 "2022-01-09",
 24
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:123348": {
+"r": {
+"id": 123348,
+"type": "tv",
+"titre": "La montagne aux secrets",
+"titre_original": "Wild Republic",
+"genres": [
+18,
+10759
+],
+"langue": "de",
+"note": 5.7,
+"votes": 25,
+"affiche": "https://image.tmdb.org/t/p/w185/aq0Y8Qpbt5GGZAaaPddZFxnvC18.jpg",
+"resume": "Au milieu d'un paysage infranchissable au pied des Alpes, un jeune groupe de grands délinquants suit un programme éducatif expérientiel destiné à les réhabiliter. Tout à coup, un membre du programme meurt de mort violente. Personne ne sait exactement ce qui s'est passé et les jeunes font face à une décision…",
+"annee": 2021,
+"duree": 50,
+"pays": [
+"DE"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2021-05-06",
+"saison": 1,
+"episode": 8
+},
+"_saisons": [
+[
+1,
+"2021-04-15",
+8
 ]
 ]
 },
@@ -43839,6 +45853,53 @@ null,
 [
 5,
 "2026-04-09",
+10
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:124271": {
+"r": {
+"id": 124271,
+"type": "tv",
+"titre": "NCIS : Hawaï",
+"titre_original": "NCIS: Hawaiʻi",
+"genres": [
+80,
+18
+],
+"langue": "en",
+"note": 7.8,
+"votes": 338,
+"affiche": "https://image.tmdb.org/t/p/w185/OtqOyeoOnNsgkoTT4cFhHTY8aP.jpg",
+"resume": "L'agent spécial Jane Tennant dirige une équipe d'agents du NCIS. Elle est la première femme à occuper ce poste. Elle et son équipe travaillent au bureau de Pearl Harbor, à Hawaï. Ils enquêtent sur des crimes liés à l'armée et à la sécurité nationale.",
+"annee": 2021,
+"duree": 45,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 3,
+"_dernier": {
+"date": "2024-05-06",
+"saison": 3,
+"episode": 10
+},
+"_saisons": [
+[
+1,
+"2021-09-20",
+22
+],
+[
+2,
+"2022-09-19",
+22
+],
+[
+3,
+"2024-02-12",
 10
 ]
 ]
@@ -47279,6 +49340,47 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:133748": {
+"r": {
+"id": 133748,
+"type": "tv",
+"titre": "Twisted Metal",
+"titre_original": "Twisted Metal",
+"genres": [
+10759,
+35
+],
+"langue": "en",
+"note": 7.6,
+"votes": 587,
+"affiche": "https://image.tmdb.org/t/p/w185/zMwMClR9y7RBeVWMEmNn8LwUJHz.jpg",
+"resume": "Un homme peut voir son mode de vie s'améliorer s’il accepte de livrer un colis en traversant une contrée sauvage et désolée. Seulement sur le trajet, il faudra compter sur le terrifiant Sweet Tooth et son camion, qui viendront perturber le parcours pour donner lieu à des combats entre véhicules.",
+"annee": 2023,
+"pays": [
+"US"
+],
+"statut": "Returning Series",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2025-08-28",
+"saison": 2,
+"episode": 12
+},
+"_saisons": [
+[
+1,
+"2023-07-27",
+10
+],
+[
+2,
+"2025-07-31",
+12
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:1338": {
 "r": {
 "id": 1338,
@@ -48573,6 +50675,49 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:139060": {
+"r": {
+"id": 139060,
+"type": "tv",
+"titre": "Demon Slave",
+"titre_original": "魔都精兵のスレイブ",
+"genres": [
+16,
+10759,
+10765
+],
+"langue": "ja",
+"note": 8.0,
+"votes": 131,
+"affiche": "https://image.tmdb.org/t/p/w185/ieI3bn3oBKkqbJtYEPiaCV22Gps.jpg",
+"resume": "Pour faire face à l’apparition de la cité démoniaque Mato, constituée de redoutables créatures, le gouvernement a mis en place des escadrons uniquement féminins, composés de spécialistes ayant mangé une « pêche », un fruit leur conférant des pouvoirs surpuissants. Yûki Wadara se retrouve plongé par accident dans la…",
+"annee": 2024,
+"duree": 24,
+"pays": [
+"JP"
+],
+"statut": "Returning Series",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2026-03-26",
+"saison": 2,
+"episode": 12
+},
+"_saisons": [
+[
+1,
+"2024-01-04",
+12
+],
+[
+2,
+"2026-01-08",
+12
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:13916": {
 "r": {
 "id": 13916,
@@ -49377,6 +51522,64 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:1404": {
+"r": {
+"id": 1404,
+"type": "tv",
+"titre": "Chuck",
+"titre_original": "Chuck",
+"genres": [
+10759,
+35,
+18
+],
+"langue": "en",
+"note": 7.7,
+"votes": 1290,
+"affiche": "https://image.tmdb.org/t/p/w185/vEZvGVVMjk1TRs59nfypTI5lAXj.jpg",
+"resume": "Chuck Bartowski, un as de l'informatique chez BuyMore, n'a plus toute sa tête. Mais c'est une bonne nouvelle. En effet, depuis qu'il a involontairement stocké dans son cerveau des informations secrètes du gouvernement, l'action, l'adrénaline ainsi qu'une superbe petite amie agent secret ont fait irruption dans sa…",
+"annee": 2007,
+"duree": 43,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 5,
+"_dernier": {
+"date": "2012-01-27",
+"saison": 5,
+"episode": 13
+},
+"_saisons": [
+[
+1,
+"2007-09-24",
+13
+],
+[
+2,
+"2008-09-29",
+22
+],
+[
+3,
+"2010-01-10",
+19
+],
+[
+4,
+"2010-09-20",
+24
+],
+[
+5,
+"2011-10-28",
+13
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:1405": {
 "r": {
 "id": 1405,
@@ -49843,6 +52046,48 @@ null,
 11,
 "1992-09-24",
 25
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:1410": {
+"r": {
+"id": 1410,
+"type": "tv",
+"titre": "Revolution",
+"titre_original": "Revolution",
+"genres": [
+10765,
+18
+],
+"langue": "en",
+"note": 6.4,
+"votes": 665,
+"affiche": "https://image.tmdb.org/t/p/w185/pNyg4V6kuDstSSxk6Q9GgaBn4B8.jpg",
+"resume": "Le monde bascule dans une ère sombre lorsque l'électricité cesse soudainement de fonctionner. Sans technologie moderne, les hôpitaux, les transports et les moyens de communication ne sont plus opérationnels. La population doit réapprendre à vivre… 15 ans plus tard, la vie a repris son cours. Lentement. Sereinement ?…",
+"annee": 2012,
+"duree": 42,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2014-05-21",
+"saison": 2,
+"episode": 22
+},
+"_saisons": [
+[
+1,
+"2012-09-17",
+20
+],
+[
+2,
+"2013-09-25",
+22
 ]
 ]
 },
@@ -53554,6 +55799,268 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:14951": {
+"r": {
+"id": 14951,
+"type": "tv",
+"titre": "Nature",
+"titre_original": "Nature",
+"genres": [
+99,
+10751
+],
+"langue": "en",
+"note": 7.9,
+"votes": 47,
+"affiche": "https://image.tmdb.org/t/p/w185/dmsnC5rDVGeBvjCUGPXhvoGw5Qx.jpg",
+"resume": "Des documentaires époustouflants transportent les téléspectateurs vers des endroits éloignés allant des plaines africaines torrides aux splendeurs glaciales de l'Antarctique glacial. L'émission se concentre principalement sur les animaux et les écosystèmes du monde entier.",
+"annee": 1982,
+"duree": 53,
+"pays": [
+"US"
+],
+"statut": "Returning Series",
+"nb_saisons": 45,
+"_prochain": {
+"date": "2027-01-13",
+"saison": 45,
+"episode": 6
+},
+"_dernier": {
+"date": "2026-11-25",
+"saison": 45,
+"episode": 5
+},
+"_saisons": [
+[
+1,
+"1982-10-10",
+13
+],
+[
+2,
+"1983-10-09",
+13
+],
+[
+3,
+"1984-09-30",
+18
+],
+[
+4,
+"1985-10-20",
+20
+],
+[
+5,
+"1986-10-19",
+20
+],
+[
+6,
+"1987-09-20",
+21
+],
+[
+7,
+"1988-10-09",
+20
+],
+[
+8,
+"1989-10-08",
+20
+],
+[
+9,
+"1990-09-30",
+21
+],
+[
+10,
+"1991-09-28",
+21
+],
+[
+11,
+"1992-10-05",
+18
+],
+[
+12,
+"1993-10-03",
+14
+],
+[
+13,
+"1994-10-02",
+15
+],
+[
+14,
+"1995-10-08",
+14
+],
+[
+15,
+"1996-10-13",
+14
+],
+[
+16,
+"1997-10-12",
+16
+],
+[
+17,
+"1998-10-11",
+16
+],
+[
+18,
+"1999-10-24",
+18
+],
+[
+19,
+"2000-10-22",
+16
+],
+[
+20,
+"2001-09-09",
+17
+],
+[
+21,
+"2002-10-13",
+14
+],
+[
+22,
+"2003-10-19",
+13
+],
+[
+23,
+"2004-11-07",
+13
+],
+[
+24,
+"2005-11-06",
+13
+],
+[
+25,
+"2006-10-24",
+16
+],
+[
+26,
+"2007-10-28",
+13
+],
+[
+27,
+"2008-10-26",
+13
+],
+[
+28,
+"2009-10-25",
+10
+],
+[
+29,
+"2010-09-26",
+16
+],
+[
+30,
+"2011-10-19",
+13
+],
+[
+31,
+"2012-10-10",
+13
+],
+[
+32,
+"2013-09-04",
+19
+],
+[
+33,
+"2014-09-24",
+17
+],
+[
+34,
+"2015-09-23",
+16
+],
+[
+35,
+"2016-10-12",
+17
+],
+[
+36,
+"2017-10-04",
+16
+],
+[
+37,
+"2018-10-24",
+15
+],
+[
+38,
+"2019-10-02",
+18
+],
+[
+39,
+"2020-10-21",
+13
+],
+[
+40,
+"2021-10-20",
+13
+],
+[
+41,
+"2022-10-19",
+13
+],
+[
+42,
+"2023-10-18",
+17
+],
+[
+43,
+"2024-10-23",
+13
+],
+[
+44,
+"2025-10-22",
+13
+],
+[
+45,
+"2026-10-14",
+8
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:14981": {
 "r": {
 "id": 14981,
@@ -55605,6 +58112,42 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:156819": {
+"r": {
+"id": 156819,
+"type": "tv",
+"titre": "Rabbit Hole",
+"titre_original": "Rabbit Hole",
+"genres": [
+18,
+9648
+],
+"langue": "en",
+"note": 7.1,
+"votes": 269,
+"affiche": "https://image.tmdb.org/t/p/w185/by7ljojEuZlVt9a8SjFwwyFcLDK.jpg",
+"resume": "Dans Rabbit Hole, rien n'est conforme aux apparences lorsque John Weir, maître de la tromperie dans le monde de l'espionnage d'entreprise, est accusé de meurtre par des forces puissantes ayant la capacité d'influencer et de contrôler les populations.",
+"annee": 2023,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2023-05-07",
+"saison": 1,
+"episode": 8
+},
+"_saisons": [
+[
+1,
+"2023-03-26",
+8
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:156820": {
 "r": {
 "id": 156820,
@@ -56269,6 +58812,65 @@ null,
 4,
 "2027-01-26",
 10
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:15819": {
+"r": {
+"id": 15819,
+"type": "tv",
+"titre": "Warehouse 13",
+"titre_original": "Warehouse 13",
+"genres": [
+10765,
+35,
+10759,
+18
+],
+"langue": "en",
+"note": 7.7,
+"votes": 813,
+"affiche": "https://image.tmdb.org/t/p/w185/2AIi7giGzw4Jt709FaL8gOe9GQu.jpg",
+"resume": "Après avoir sauvé la vie du président des États-Unis, deux agents du FBI sont nommés à un nouveau poste baptisé « Warehouse 13 », un service qui abrite les objets surnaturels que le gouvernement américain a collectés à travers les siècles. Le duo se voit confier la mission de récupérer d'éventuels nouveaux artefacts…",
+"annee": 2009,
+"duree": 60,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 5,
+"_dernier": {
+"date": "2014-05-19",
+"saison": 5,
+"episode": 6
+},
+"_saisons": [
+[
+1,
+"2009-07-07",
+12
+],
+[
+2,
+"2010-07-06",
+13
+],
+[
+3,
+"2011-07-11",
+13
+],
+[
+4,
+"2012-07-23",
+20
+],
+[
+5,
+"2014-04-14",
+6
 ]
 ]
 },
@@ -60063,6 +62665,117 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:18204": {
+"r": {
+"id": 18204,
+"type": "tv",
+"titre": "Les Real Housewives de New Jersey",
+"titre_original": "The Real Housewives of New Jersey",
+"genres": [
+10764
+],
+"langue": "en",
+"note": 5.9,
+"votes": 67,
+"affiche": "https://image.tmdb.org/t/p/w185/815ZTqNbTgHAD4PLcJstErZQwKj.jpg",
+"resume": "Dans le New Jersey, tout est grandiose : les maisons, les coiffures, les portefeuilles… et les drames. Les femmes parfaites du New Jersey font toujours les choses en grand. Mais tout ne se passe pas toujours comme prévu.",
+"annee": 2009,
+"duree": 43,
+"pays": [
+"US"
+],
+"statut": "Returning Series",
+"nb_saisons": 15,
+"_prochain": {
+"date": "2027-01-19",
+"saison": 15,
+"episode": 1
+},
+"_dernier": {
+"date": "2024-08-11",
+"saison": 14,
+"episode": 14
+},
+"_saisons": [
+[
+1,
+"2009-05-12",
+10
+],
+[
+2,
+"2010-05-03",
+18
+],
+[
+3,
+"2011-05-16",
+21
+],
+[
+4,
+"2012-04-22",
+24
+],
+[
+5,
+"2013-06-02",
+22
+],
+[
+6,
+"2014-07-13",
+19
+],
+[
+7,
+"2016-07-10",
+18
+],
+[
+8,
+"2017-10-04",
+16
+],
+[
+9,
+"2018-11-07",
+18
+],
+[
+10,
+"2019-11-06",
+19
+],
+[
+11,
+"2021-02-17",
+15
+],
+[
+12,
+"2022-02-01",
+16
+],
+[
+13,
+"2023-02-07",
+19
+],
+[
+14,
+"2024-05-05",
+14
+],
+[
+15,
+"2027-01-19",
+5
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:1823": {
 "r": {
 "id": 1823,
@@ -61508,6 +64221,47 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:19077": {
+"r": {
+"id": 19077,
+"type": "tv",
+"titre": "The Forsyte Saga",
+"titre_original": "The Forsyte Saga",
+"genres": [
+18
+],
+"langue": "en",
+"note": 7.9,
+"votes": 47,
+"affiche": "https://image.tmdb.org/t/p/w185/rvcdVpJjUMb086r6y9eR9YxTQVJ.jpg",
+"annee": 2002,
+"duree": 75,
+"pays": [
+"GB",
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2003-06-15",
+"saison": 2,
+"episode": 4
+},
+"_saisons": [
+[
+1,
+"2002-04-07",
+6
+],
+[
+2,
+"2003-05-25",
+4
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:1908": {
 "r": {
 "id": 1908,
@@ -62096,6 +64850,41 @@ null,
 2,
 "2024-04-23",
 10
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:194741": {
+"r": {
+"id": 194741,
+"type": "tv",
+"titre": "Parish",
+"titre_original": "Parish",
+"genres": [
+18
+],
+"langue": "en",
+"note": 6.3,
+"votes": 74,
+"affiche": "https://image.tmdb.org/t/p/w185/iV1YDLXuJHwhxF85zwaTxXyrzN6.jpg",
+"resume": "Après avoir renoncé à ses activités criminelles, un chef d'entreprise en deuil accepte un dernier coup pour payer ses dettes et se retrouve aux prises avec un gang.",
+"annee": 2024,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2024-05-05",
+"saison": 1,
+"episode": 6
+},
+"_saisons": [
+[
+1,
+"2024-03-31",
+6
 ]
 ]
 },
@@ -63252,6 +66041,48 @@ null,
 9,
 "2014-05-05",
 12
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:197368": {
+"r": {
+"id": 197368,
+"type": "tv",
+"titre": "Blue Orchestra",
+"titre_original": "青のオーケストラ",
+"genres": [
+16,
+18
+],
+"langue": "ja",
+"note": 7.0,
+"votes": 20,
+"affiche": "https://image.tmdb.org/t/p/w185/wB3tZ1vRuPa1vvOsd70xhthYKD8.jpg",
+"resume": "Véritable virtuose du violon depuis l’enfance, Hajime Aono était prédestiné à une carrière internationale, jusqu’à ce qu’un drame personnel le contraint à abandonner la musique. À l’aube de sa dernière année de collège, alors qu’il est en proie à de nombreux questionnements quant à son orientation future, sa…",
+"annee": 2023,
+"duree": 25,
+"pays": [
+"JP"
+],
+"statut": "Ended",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2026-03-01",
+"saison": 2,
+"episode": 21
+},
+"_saisons": [
+[
+1,
+"2023-04-09",
+24
+],
+[
+2,
+"2025-10-05",
+21
 ]
 ]
 },
@@ -64452,6 +67283,46 @@ null,
 2,
 "2023-06-16",
 7
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:201834": {
+"r": {
+"id": 201834,
+"type": "tv",
+"titre": "ted",
+"titre_original": "ted",
+"genres": [
+35
+],
+"langue": "en",
+"note": 8.0,
+"votes": 801,
+"affiche": "https://image.tmdb.org/t/p/w185/cPn71YFDENH0JkWUezlsLyWmLfN.jpg",
+"resume": "En 1993, l’ours Ted vit dans un quartier ouvrier de Boston avec son meilleur ami, John Bennett, 16 ans, ses parents et sa cousine. Ted n’a peut-être pas la meilleure influence sur John, mais au bout du compte, il est prêt à prendre tous les risques pour aider son ami et sa famille.",
+"annee": 2024,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2026-03-05",
+"saison": 2,
+"episode": 8
+},
+"_saisons": [
+[
+1,
+"2024-01-11",
+7
+],
+[
+2,
+"2026-03-05",
+8
 ]
 ]
 },
@@ -66306,6 +69177,42 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:206586": {
+"r": {
+"id": 206586,
+"type": "tv",
+"titre": "The Walking Dead : The Ones Who Live",
+"titre_original": "The Walking Dead: The Ones Who Live",
+"genres": [
+10765,
+18
+],
+"langue": "en",
+"note": 8.0,
+"votes": 767,
+"affiche": "https://image.tmdb.org/t/p/w185/74aOc0caMTY0ILo7TezHernNXL2.jpg",
+"resume": "Séparés par la distance et par les fantômes de ceux qu'ils étaient avant, Rick et Michonne tentent de se retrouver dans un autre monde régi par la guerre contre les morts.",
+"annee": 2024,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2024-03-31",
+"saison": 1,
+"episode": 6
+},
+"_saisons": [
+[
+1,
+"2024-02-25",
+6
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:206828": {
 "r": {
 "id": 206828,
@@ -66339,6 +69246,80 @@ null,
 1,
 "2026-03-01",
 7
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:206829": {
+"r": {
+"id": 206829,
+"type": "tv",
+"titre": "Le Régime",
+"titre_original": "The Regime",
+"genres": [
+18,
+35
+],
+"langue": "en",
+"note": 6.1,
+"votes": 165,
+"affiche": "https://image.tmdb.org/t/p/w185/jLq01oBDbyXEFoLmVUme1qDJTda.jpg",
+"resume": "Histoire d'une année au cœur du palais d'un régime européen moderne dont la déchéance est amorcée.",
+"annee": 2024,
+"duree": 50,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2024-04-07",
+"saison": 1,
+"episode": 6
+},
+"_saisons": [
+[
+1,
+"2024-03-03",
+6
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:207250": {
+"r": {
+"id": 207250,
+"type": "tv",
+"titre": "The Dangers in My Heart",
+"titre_original": "僕の心のヤバイやつ",
+"genres": [
+16,
+35
+],
+"langue": "ja",
+"note": 8.6,
+"votes": 278,
+"affiche": "https://image.tmdb.org/t/p/w185/hkzRP40C6yhBxZ63Z7pBHNhqdAs.jpg",
+"resume": "Kyotaro Ichikawa est un garçon qui pense être secrètement le personnage principal torturé d'un thriller psychologique. Il passe ses journées à observer ses camarades de classe et en particulier Anna Yamada, l'idole de la classe, qui est la personne qu'il veut le plus tuer. Mais Kyotaro est loin d'être l'adolescent…",
+"annee": 2023,
+"duree": 23,
+"pays": [
+"JP"
+],
+"statut": "Returning Series",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2024-03-31",
+"saison": 1,
+"episode": 25
+},
+"_saisons": [
+[
+1,
+"2023-04-02",
+25
 ]
 ]
 },
@@ -68660,6 +71641,83 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:216074": {
+"r": {
+"id": 216074,
+"type": "tv",
+"titre": "2.5 Dimensional Seduction",
+"titre_original": "2.5次元の誘惑",
+"genres": [
+16,
+35
+],
+"langue": "ja",
+"note": 8.0,
+"votes": 75,
+"affiche": "https://image.tmdb.org/t/p/w185/mScRmknR5OTOxaRdbzNxnJkG4Zo.jpg",
+"resume": "Masamune Okumura n’a d’yeux que pour la belle Lilliel. D’une douceur inégalée, la jeune fille comble ses rêves les plus fous, mais un problème subsiste : cet être d’encre et de papier n’existe qu’au travers de son écran. Alors quand il fait la rencontre providentielle de Ririsa, fan de son personnage favori et…",
+"annee": 2024,
+"duree": 24,
+"pays": [
+"JP"
+],
+"statut": "Ended",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2024-12-13",
+"saison": 1,
+"episode": 24
+},
+"_saisons": [
+[
+1,
+"2024-07-05",
+24
+],
+[
+2,
+null,
+0
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:216089": {
+"r": {
+"id": 216089,
+"type": "tv",
+"titre": "Fellow Travelers",
+"titre_original": "Fellow Travelers",
+"genres": [
+18
+],
+"langue": "en",
+"note": 8.4,
+"votes": 220,
+"affiche": "https://image.tmdb.org/t/p/w185/7MZ912GEt2K6vWZD5W46H9jjlBG.jpg",
+"resume": "Le charismatique, Hawkins Fuller, mène une carrière politique et évite les relations sentimentales, jusqu'à ce qu'il rencontre Tim Laughlin, un jeune homme débordant d'idéalisme. Ils entament une romance au moment où Joseph McCarthy et Roy Cohn déclarent la guerre aux \"subversifs et aux déviants sexuels\", initiant…",
+"annee": 2023,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2023-12-17",
+"saison": 1,
+"episode": 8
+},
+"_saisons": [
+[
+1,
+"2023-10-29",
+8
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:21641": {
 "r": {
 "id": 21641,
@@ -68900,6 +71958,42 @@ null,
 1,
 "2023-01-12",
 6
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:217216": {
+"r": {
+"id": 217216,
+"type": "tv",
+"titre": "Flor Sem Tempo",
+"titre_original": "Flor Sem Tempo",
+"genres": [
+18,
+10766,
+10751
+],
+"langue": "pt",
+"note": 6.7,
+"votes": 50,
+"affiche": "https://image.tmdb.org/t/p/w185/bclnfDXvx7UydFSk83B258vRRvI.jpg",
+"annee": 2023,
+"pays": [
+"PT"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2024-03-29",
+"saison": 1,
+"episode": 300
+},
+"_saisons": [
+[
+1,
+"2023-01-30",
+300
 ]
 ]
 },
@@ -70137,6 +73231,42 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:222031": {
+"r": {
+"id": 222031,
+"type": "tv",
+"titre": "Apples Never Fall",
+"titre_original": "Apples Never Fall",
+"genres": [
+18,
+9648
+],
+"langue": "en",
+"note": 6.1,
+"votes": 71,
+"affiche": "https://image.tmdb.org/t/p/w185/w1COQHg10EsyjNa0D0KK5yOqYFN.jpg",
+"resume": "Après cinquante ans de vie commune, Joy et Stan Delaney, parents de quatre enfants désormais adultes, vendent leur école de tennis très réputée, prêts à goûter à un repos mérité et vivre leurs plus belles années. Lorsque leur mère disparaît subitement, ses enfants sont forcés de réexaminer le mariage de leurs parents…",
+"annee": 2024,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2024-03-14",
+"saison": 1,
+"episode": 7
+},
+"_saisons": [
+[
+1,
+"2024-03-14",
+7
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:2221": {
 "r": {
 "id": 2221,
@@ -70714,6 +73844,43 @@ null,
 2,
 null,
 0
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:222923": {
+"r": {
+"id": 222923,
+"type": "tv",
+"titre": "Jellyfish Can't Swim in the Night",
+"titre_original": "夜のクラゲは泳げない",
+"genres": [
+16,
+18
+],
+"langue": "ja",
+"note": 7.2,
+"votes": 45,
+"affiche": "https://image.tmdb.org/t/p/w185/kxwxoj6z0HHzrKSZzNrjWtUvbnn.jpg",
+"resume": "Dans une société régie par le diktat des réseaux sociaux, quatre jeunes femmes s’efforcent de trouver un sens à leur existence en plein cœur du quartier de Shibuya. Au fil de ses déambulations nocturnes, Mahiru Kôzuki, ancienne icône de la musique cherchant à renouer avec son passé, croise le chemin de l’énigmatique…",
+"annee": 2024,
+"duree": 24,
+"pays": [
+"JP"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2024-06-23",
+"saison": 1,
+"episode": 12
+},
+"_saisons": [
+[
+1,
+"2024-04-07",
+12
 ]
 ]
 },
@@ -72004,6 +75171,56 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:22634": {
+"r": {
+"id": 22634,
+"type": "tv",
+"titre": "Shakugan no Shana",
+"titre_original": "灼眼のシャナ",
+"genres": [
+10759,
+16,
+18,
+10765,
+35
+],
+"langue": "ja",
+"note": 7.3,
+"votes": 112,
+"affiche": "https://image.tmdb.org/t/p/w185/1V98igFU3su5VEXvcCNMd2JuLAD.jpg",
+"resume": "Un jeune lycéen, Yuuji Sakai, voit le monde se figer autour de lui alors qu'il rentrait tranquillement de l'école. Apparaissent alors 2 monstres dévorant les gens, comme suspendus dans le temps, autour de Yuuji. Alors que le monstre s'intéresse à cet humain qui peut encore se déplacer, une jeune fille à l'aura de…",
+"annee": 2005,
+"duree": 25,
+"pays": [
+"JP"
+],
+"statut": "Ended",
+"nb_saisons": 3,
+"_dernier": {
+"date": "2012-03-23",
+"saison": 3,
+"episode": 24
+},
+"_saisons": [
+[
+1,
+"2005-10-06",
+24
+],
+[
+2,
+"2007-10-05",
+24
+],
+[
+3,
+"2011-10-08",
+24
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:226637": {
 "r": {
 "id": 226637,
@@ -72258,6 +75475,58 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:228026": {
+"r": {
+"id": 228026,
+"type": "tv",
+"titre": "Toronto: Section Criminelle",
+"titre_original": "Law & Order Toronto: Criminal Intent",
+"genres": [
+80,
+18
+],
+"langue": "en",
+"note": 7.6,
+"votes": 49,
+"affiche": "https://image.tmdb.org/t/p/w185/bYKbKfmxHZvbyHYce8BpoNDHZ6n.jpg",
+"resume": "Faites la connaissance des lieutenants Henry Graff et Frankie Bateman, deux flics d'élite qui forment une équipe hors du commun. Graff est un homme aux multiples talents à l'esprit toujours en ébullition, passionné de psychocriminologie. Bateman est exceptionnellement intuitive. Elle est pragmatique et empathique et…",
+"annee": 2024,
+"duree": 43,
+"pays": [
+"CA"
+],
+"statut": "Returning Series",
+"nb_saisons": 4,
+"_dernier": {
+"date": "2026-12-03",
+"saison": 4,
+"episode": 10
+},
+"_saisons": [
+[
+1,
+"2024-02-22",
+10
+],
+[
+2,
+"2025-02-20",
+10
+],
+[
+3,
+"2026-03-05",
+10
+],
+[
+4,
+"2026-10-01",
+10
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:228305": {
 "r": {
 "id": 228305,
@@ -72383,6 +75652,42 @@ null,
 1,
 "2023-06-24",
 202
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:228477": {
+"r": {
+"id": 228477,
+"type": "tv",
+"titre": "Zorro",
+"titre_original": "Zorro",
+"genres": [
+10759,
+18
+],
+"langue": "es",
+"note": 7.3,
+"votes": 147,
+"affiche": "https://image.tmdb.org/t/p/w185/pWnuHnjseVStjwz69IFenolGkRK.jpg",
+"resume": "Diego de la Vega revient en Californie pour venger le meurtre de son père. Après avoir pris le titre de Zorro, il affronte le gouverneur, le chef malveillant de la communauté chinoise et une société secrète, en plaçant le bien commun au-dessus de tout.",
+"annee": 2024,
+"pays": [
+"ES"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2024-01-25",
+"saison": 1,
+"episode": 10
+},
+"_saisons": [
+[
+1,
+"2024-01-25",
+10
 ]
 ]
 },
@@ -74645,6 +77950,43 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:236": {
+"r": {
+"id": 236,
+"type": "tv",
+"titre": "Flash",
+"titre_original": "The Flash",
+"genres": [
+10759,
+10765
+],
+"langue": "en",
+"note": 7.4,
+"votes": 539,
+"affiche": "https://image.tmdb.org/t/p/w185/fx9k0UZLywp2WvB3Af8J0cIfZj0.jpg",
+"resume": "Un soir, alors qu'il travaille dans son laboratoire, Barry Allen est victime d'un accident. Electrocuté et aspergé de produits chimiques, il perd conscience. A son réveil, il découvre qu'il a le pouvoir de se déplacer à une vitesse extraordinaire. Christina McGee, une de ses collègues, va désormais l'aider à…",
+"annee": 1990,
+"duree": 45,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 1,
+"_dernier": {
+"date": "1991-05-18",
+"saison": 1,
+"episode": 22
+},
+"_saisons": [
+[
+1,
+"1990-09-20",
+22
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:236235": {
 "r": {
 "id": 236235,
@@ -75128,6 +78470,48 @@ null,
 1,
 "2025-04-18",
 5
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:238892": {
+"r": {
+"id": 238892,
+"type": "tv",
+"titre": "I Parry Everything!",
+"titre_original": "俺は全てを【パリイ】する〜逆勘違いの世界最強は冒険者になりたい〜",
+"genres": [
+16,
+10759
+],
+"langue": "ja",
+"note": 7.9,
+"votes": 109,
+"affiche": "https://image.tmdb.org/t/p/w185/gS9QZFCdgRt9tJLpTTGrx0W55Te.jpg",
+"resume": "Depuis qu’une tentative d’assassinat a été perpétrée contre la princesse Lynneburg, le Royaume de Clays est en proie à de profonds bouleversements, vivant sous le joug des nations voisines. Résidant dans une région reculée à proximité du massif montagneux, Noor s’entraîne sans relâche depuis près de dix ans afin de…",
+"annee": 2024,
+"duree": 24,
+"pays": [
+"JP"
+],
+"statut": "Ended",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2024-09-20",
+"saison": 1,
+"episode": 12
+},
+"_saisons": [
+[
+1,
+"2024-07-05",
+12
+],
+[
+2,
+null,
+1
 ]
 ]
 },
@@ -76051,6 +79435,63 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:240936": {
+"r": {
+"id": 240936,
+"type": "tv",
+"titre": "Allegiance",
+"titre_original": "Allegiance",
+"genres": [
+18,
+80,
+9648
+],
+"langue": "en",
+"note": 5.4,
+"votes": 20,
+"affiche": "https://image.tmdb.org/t/p/w185/1lNNxOTDoGkwhDU7UsPWrc2RNyg.jpg",
+"resume": "Sabrina Sohal est la nouvelle coqueluche de la police. Elle doit faire face aux limites du système judiciaire alors qu'elle se bat pour disculper son père politicien, accusé à tort, et pour servir sa ville natale multiculturelle aux côtés d'un officier formateur chevronné qui voit son potentiel mais n'est pas…",
+"annee": 2024,
+"pays": [
+"CA"
+],
+"statut": "Returning Series",
+"nb_saisons": 4,
+"_prochain": {
+"date": "2027-01-06",
+"saison": 4,
+"episode": 1
+},
+"_dernier": {
+"date": "2026-04-08",
+"saison": 3,
+"episode": 10
+},
+"_saisons": [
+[
+1,
+"2024-02-07",
+10
+],
+[
+2,
+"2025-01-15",
+10
+],
+[
+3,
+"2026-01-07",
+10
+],
+[
+4,
+"2027-01-06",
+1
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:241099": {
 "r": {
 "id": 241099,
@@ -76278,6 +79719,44 @@ null,
 2,
 "2026-04-02",
 10
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:241811": {
+"r": {
+"id": 241811,
+"type": "tv",
+"titre": "Puniru is a Kawaii Slime",
+"titre_original": "ぷにるはかわいいスライム",
+"genres": [
+16,
+35,
+10765
+],
+"langue": "ja",
+"note": 7.6,
+"votes": 21,
+"affiche": "https://image.tmdb.org/t/p/w185/cDETqaoawgnt6ShUDqfVhyNVVLW.jpg",
+"resume": "Il y a sept ans, Kotaro a fabriqué Puniru, un slime qui a pris vie de façon inattendue. Les deux amis ont beaucoup grandi au fil des ans et Puniru est à présent une jolie fille insouciante pouvant se métamorphoser en n'importe quoi de mignon. Mais ses frasques et son comportement spontané entraînent souvent Kotaro…",
+"annee": 2024,
+"duree": 24,
+"pays": [
+"JP"
+],
+"statut": "Returning Series",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2025-09-21",
+"saison": 1,
+"episode": 24
+},
+"_saisons": [
+[
+1,
+"2024-10-06",
+24
 ]
 ]
 },
@@ -78050,6 +81529,44 @@ null,
 1,
 "2025-09-01",
 8
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:248866": {
+"r": {
+"id": 248866,
+"type": "tv",
+"titre": "My Deer Friend Nokotan",
+"titre_original": "しかのこのこのここしたんたん",
+"genres": [
+16,
+35,
+10765
+],
+"langue": "ja",
+"note": 7.6,
+"votes": 93,
+"affiche": "https://image.tmdb.org/t/p/w185/kClBHXEZjJfING72fzoO9Eyb8yR.jpg",
+"resume": "Adulée par ses camarades pour son assiduité et sa beauté, Torako cache pour autant un lourd passé de délinquante. Mais lorsque la pétillante Nokotan est transférée dans sa classe, c’est la panique. Avec son nez capable de flairer les reliquats de sa vie antérieure, le chaos s’immisce peu à peu dans son quotidien. Qui…",
+"annee": 2024,
+"duree": 24,
+"pays": [
+"JP"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2024-09-22",
+"saison": 1,
+"episode": 12
+},
+"_saisons": [
+[
+1,
+"2024-07-07",
+12
 ]
 ]
 },
@@ -81327,6 +84844,43 @@ null,
 1,
 "2026-03-23",
 8
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:259558": {
+"r": {
+"id": 259558,
+"type": "tv",
+"titre": "Loner Life in Another World",
+"titre_original": "ひとりぼっちの異世界攻略",
+"genres": [
+16,
+10759,
+10765
+],
+"langue": "ja",
+"note": 7.0,
+"votes": 66,
+"affiche": "https://image.tmdb.org/t/p/w185/nwRPRg2J8pQyUNnJFg4QIZiW3oX.jpg",
+"resume": "Haruka, un lycéen marginalisé et ignoré par ses pairs, se retrouve soudainement projeté avec toute sa classe dans un univers inconnu. Alors qu’un étrange dieu leur offre à chacun une aptitude qui leur permettra de survivre, quand vient le tour de l’adolescent, il constate avec amertume qu’il ne reste que des…",
+"annee": 2024,
+"pays": [
+"JP"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2024-12-13",
+"saison": 1,
+"episode": 12
+},
+"_saisons": [
+[
+1,
+"2024-09-27",
+12
 ]
 ]
 },
@@ -93539,6 +97093,68 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:31585": {
+"r": {
+"id": 31585,
+"type": "tv",
+"titre": "Rookie Blue",
+"titre_original": "Rookie Blue",
+"genres": [
+18,
+80
+],
+"langue": "en",
+"note": 7.7,
+"votes": 231,
+"affiche": "https://image.tmdb.org/t/p/w185/osKCm2PoXS9pRQ6yITqPEVCRJuK.jpg",
+"resume": "Cinq jeunes bleus inexpérimentés qui sortent à peine de l'académie de police sont affectés dans le même commissariat de la 15e division de la ville de Toronto. Ces jeunes font des gaffes, comme griller un policier sous couverture, ou actionner une arme de service dans les vestiaires. La moindre petite erreur pour les…",
+"annee": 2010,
+"duree": 44,
+"pays": [
+"CA"
+],
+"statut": "Canceled",
+"nb_saisons": 6,
+"_dernier": {
+"date": "2015-07-29",
+"saison": 6,
+"episode": 11
+},
+"_saisons": [
+[
+1,
+"2010-06-24",
+13
+],
+[
+2,
+"2011-06-23",
+13
+],
+[
+3,
+"2012-05-24",
+13
+],
+[
+4,
+"2013-05-23",
+13
+],
+[
+5,
+"2014-05-19",
+11
+],
+[
+6,
+"2015-05-21",
+11
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:31586": {
 "r": {
 "id": 31586,
@@ -96130,6 +99746,54 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:32910": {
+"r": {
+"id": 32910,
+"type": "tv",
+"titre": "Transformers: Prime",
+"titre_original": "Transformers: Prime",
+"genres": [
+10759,
+16,
+10762
+],
+"langue": "en",
+"note": 8.1,
+"votes": 494,
+"affiche": "https://image.tmdb.org/t/p/w185/ilOKsGRHYc78R2tSMusAd3xGJWq.jpg",
+"resume": "Après leur fuite de Cybertron détruite par des siècles de guerre, Optimus Prime et ses Autobots ont trouvé refuge sur une petite planète à l'autre bout de la galaxie : la Terre. Depuis leur arrivée, ils maintiennent leur véritable identité dissimulée en étant des \"robots déguisés\". Les Decepticons les ont suivis et…",
+"annee": 2010,
+"duree": 21,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 3,
+"_dernier": {
+"date": "2013-07-26",
+"saison": 3,
+"episode": 13
+},
+"_saisons": [
+[
+1,
+"2010-11-26",
+26
+],
+[
+2,
+"2012-02-18",
+26
+],
+[
+3,
+"2013-03-22",
+13
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:329274": {
 "r": {
 "id": 329274,
@@ -96747,6 +100411,41 @@ null,
 1,
 "2026-09-16",
 9
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:33234": {
+"r": {
+"id": 33234,
+"type": "tv",
+"titre": "Les Piliers de la Terre",
+"titre_original": "The Pillars of the Earth",
+"genres": [
+18
+],
+"langue": "en",
+"note": 7.6,
+"votes": 435,
+"affiche": "https://image.tmdb.org/t/p/w185/A1tyaDw7U3aaYwMZdXI3DwnWm3f.jpg",
+"resume": "Passion et complots dans l'Angleterre du XIIème siècle. Maud, la fille du monarque Henri 1er, se dispute la succession au trône avec son cousin, Stephen. Une lutte de pouvoir qui cause des tensions et déchire le royaume. L'évêque Waleran Bigot et les Hamleigh en profitent pour tirer avantage de la situation et…",
+"annee": 2010,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2010-08-27",
+"saison": 1,
+"episode": 8
+},
+"_saisons": [
+[
+1,
+"2010-07-23",
+8
 ]
 ]
 },
@@ -98549,6 +102248,59 @@ null,
 17,
 "2026-10-02",
 12
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:34742": {
+"r": {
+"id": 34742,
+"type": "tv",
+"titre": "To Love-Ru",
+"titre_original": "To LOVEる -とらぶる-",
+"genres": [
+16,
+35,
+10765
+],
+"langue": "ja",
+"note": 8.2,
+"votes": 423,
+"affiche": "https://image.tmdb.org/t/p/w185/bOJRApP65FO787UWqRQqXCe1XNs.jpg",
+"resume": "Rito Yûki, un lycéen de quinze ans, est amoureux depuis longtemps de Haruna Sairenji, une camarade de sa classe. Malheureusement, Rito n'a jamais eu le courage de parler à Haruna, mais très motivé, notre Rito se décide enfin à lui parler. Après de multiples tentatives interrompues par diverses raisons, Rito est…",
+"annee": 2008,
+"duree": 24,
+"pays": [
+"JP"
+],
+"statut": "Ended",
+"nb_saisons": 4,
+"_dernier": {
+"date": "2015-10-29",
+"saison": 4,
+"episode": 14
+},
+"_saisons": [
+[
+1,
+"2008-04-04",
+26
+],
+[
+2,
+"2010-10-06",
+12
+],
+[
+3,
+"2012-10-06",
+12
+],
+[
+4,
+"2015-07-07",
+14
 ]
 ]
 },
@@ -101137,6 +104889,107 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:37759": {
+"r": {
+"id": 37759,
+"type": "tv",
+"titre": "Dallas",
+"titre_original": "Dallas",
+"genres": [
+18
+],
+"langue": "en",
+"note": 6.9,
+"votes": 80,
+"affiche": "https://image.tmdb.org/t/p/w185/c76QP3y5PnZ5L1wUvRDqUuP2bd.jpg",
+"resume": "Au ranch de Southfork, 20 ans plus tard, les Ewing se déchirent toujours sur fond de trahisons, secrets et autres drames. John Ross et Christopher, les fils respectifs de J.R. et Bobby, reprennent les affaires familiales, poursuivant par la même occasion les querelles de leurs pères...",
+"annee": 2012,
+"duree": 45,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 3,
+"_dernier": {
+"date": "2014-09-22",
+"saison": 3,
+"episode": 15
+},
+"_saisons": [
+[
+1,
+"2012-06-12",
+10
+],
+[
+2,
+"2013-01-27",
+15
+],
+[
+3,
+"2014-02-23",
+15
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:37807": {
+"r": {
+"id": 37807,
+"type": "tv",
+"titre": "Beyblade Metal",
+"titre_original": "メタルファイト ベイブレード",
+"genres": [
+16,
+9648,
+10759,
+10762,
+10765
+],
+"langue": "ja",
+"note": 7.4,
+"votes": 45,
+"affiche": "https://image.tmdb.org/t/p/w185/8WWTb5sVADcxar0RXUJRE4XBB5L.jpg",
+"resume": "Beyblade: Metal Fusion est un spin-off de la série originale Beyblade, et a été créé par Tatsunoko Pro, Synergy SP et co-produite par Nelvana et D-Rights. Metal Fight Beyblade a été diffusée chaque dimanche à 8h30 sur TV Tokyo au Japon. La série suit un nouveau protagoniste, Gingka Hagane, bladeur incroyablement doué…",
+"annee": 2009,
+"duree": 21,
+"pays": [
+"JP"
+],
+"statut": "Ended",
+"nb_saisons": 4,
+"_dernier": {
+"date": "2012-12-23",
+"saison": 4,
+"episode": 38
+},
+"_saisons": [
+[
+1,
+"2009-04-05",
+51
+],
+[
+2,
+"2010-04-04",
+51
+],
+[
+3,
+"2011-04-03",
+52
+],
+[
+4,
+"2012-04-08",
+38
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:37854": {
 "r": {
 "id": 37854,
@@ -101427,6 +105280,48 @@ null,
 [
 23,
 "2019-01-06",
+13
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:38239": {
+"r": {
+"id": 38239,
+"type": "tv",
+"titre": "True Justice",
+"titre_original": "True Justice",
+"genres": [
+80,
+10759,
+18
+],
+"langue": "en",
+"note": 5.8,
+"votes": 41,
+"affiche": "https://image.tmdb.org/t/p/w185/pbbqoF5tQXxIp4AvV2NnfMLJZe7.jpg",
+"resume": "Elijah Kane dirige une unité d'élite de la police de Seattle, spécialisée dans l'infiltration.",
+"annee": 2011,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2012-09-26",
+"saison": 2,
+"episode": 13
+},
+"_saisons": [
+[
+1,
+"2011-07-06",
+13
+],
+[
+2,
+"2012-07-04",
 13
 ]
 ]
@@ -102275,6 +106170,61 @@ null,
 4,
 "2015-03-18",
 24
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:38881": {
+"r": {
+"id": 38881,
+"type": "tv",
+"titre": "Transformers Rescue Bots : Mission protection",
+"titre_original": "Transformers: Rescue Bots",
+"genres": [
+10759,
+16,
+10762,
+10765
+],
+"langue": "en",
+"note": 7.3,
+"votes": 40,
+"affiche": "https://image.tmdb.org/t/p/w185/wtugHPxksnORftAs7EOGK3Oy0I5.jpg",
+"resume": "Optimus Prime confie à une équipe d'Autobots spécialisés qui ne sont pas tout à fait prêts pour des batailles aux heures de grande écoute contre les Decepticons une mission vitale. Le but des Bots est d'en apprendre davantage sur l'humanité et comment aider les autres à découvrir ce que cela signifie vraiment d'être…",
+"annee": 2012,
+"duree": 20,
+"pays": [
+"CA",
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 4,
+"_dernier": {
+"date": "2016-10-22",
+"saison": 4,
+"episode": 26
+},
+"_saisons": [
+[
+1,
+"2012-02-18",
+26
+],
+[
+2,
+"2014-03-01",
+24
+],
+[
+3,
+"2014-11-01",
+28
+],
+[
+4,
+"2016-04-23",
+26
 ]
 ]
 },
@@ -103819,6 +107769,75 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:397": {
+"r": {
+"id": 397,
+"type": "tv",
+"titre": "Shérif, fais-moi peur !",
+"titre_original": "The Dukes of Hazzard",
+"genres": [
+10759,
+18,
+35,
+80
+],
+"langue": "en",
+"note": 7.4,
+"votes": 376,
+"affiche": "https://image.tmdb.org/t/p/w185/5rIRULweomqFGcNtAGL2rMBqGmL.jpg",
+"resume": "À bord de leur bolide baptisé General Lee, les cousins Duke règnent sur les routes de leur comté de Hazzard. Aidés par leur cousine Daisy et leur oncle Jesse, ils rétablissent la justice, mise à mal par les agissements de l'ignoble Boss Hogg, en n'oubliant jamais de tourner en ridicule Rosco, le shérif.",
+"annee": 1979,
+"duree": 60,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 7,
+"_dernier": {
+"date": "1985-02-08",
+"saison": 7,
+"episode": 17
+},
+"_saisons": [
+[
+1,
+"1979-01-26",
+13
+],
+[
+2,
+"1979-09-21",
+23
+],
+[
+3,
+"1980-09-16",
+23
+],
+[
+4,
+"1981-10-09",
+27
+],
+[
+5,
+"1982-09-24",
+22
+],
+[
+6,
+"1983-09-23",
+22
+],
+[
+7,
+"1984-09-21",
+17
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:39702": {
 "r": {
 "id": 39702,
@@ -104357,6 +108376,42 @@ null,
 2,
 "2014-08-01",
 20
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:40161": {
+"r": {
+"id": 40161,
+"type": "tv",
+"titre": "Titanic : De sang et d'acier",
+"titre_original": "Titanic: Blood and Steel",
+"genres": [
+18
+],
+"langue": "en",
+"note": 7.2,
+"votes": 31,
+"affiche": "https://image.tmdb.org/t/p/w185/5awTemzEgzOvsopOk92vmLRwhhu.jpg",
+"resume": "Marc Muir arrive à convaincre JP Morgan, un financier, et Lord Pirrie, un homme d’affaires, que ses compétences seront indispensables à la construction du Titanic qui vient de débuter. Il s’aperçoit que ses employeurs sont plus préoccupés par les questions financières et le prestige de leur nom que par la sécurité et…",
+"annee": 2012,
+"duree": 60,
+"pays": [
+"DE"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2012-08-15",
+"saison": 1,
+"episode": 12
+},
+"_saisons": [
+[
+1,
+"2012-05-13",
+12
 ]
 ]
 },
@@ -106391,6 +110446,44 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:41676": {
+"r": {
+"id": 41676,
+"type": "tv",
+"titre": "Prenez garde à Batman",
+"titre_original": "Beware the Batman",
+"genres": [
+10759,
+16,
+10762
+],
+"langue": "en",
+"note": 7.3,
+"votes": 102,
+"affiche": "https://image.tmdb.org/t/p/w185/15n6S1B4A7i21bjUgZrL6rD7D54.jpg",
+"resume": "Une nouvelle série où l'on retrouve Bruce Wayne endossant pour la première fois le costume du Batman pour combattre le crime organisé. Dans ces aventures, le chevalier noir de Gotham City fait équipe avec Katana, son acolyte experte en arts martiaux, et l'ancien agent secret Alfred pour combattre des criminels tels…",
+"annee": 2013,
+"duree": 22,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2014-11-02",
+"saison": 1,
+"episode": 26
+},
+"_saisons": [
+[
+1,
+"2013-07-13",
+26
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:41693": {
 "r": {
 "id": 41693,
@@ -106850,6 +110943,48 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:42253": {
+"r": {
+"id": 42253,
+"type": "tv",
+"titre": "K-ON !",
+"titre_original": "けいおん!",
+"genres": [
+16,
+35
+],
+"langue": "ja",
+"note": 8.0,
+"votes": 210,
+"affiche": "https://image.tmdb.org/t/p/w185/bdOc8sVK5B0mE16BLyiI9hNEdic.jpg",
+"resume": "Au comble de l’excitation, Yui Hirasawa, adolescente pétillante mais maladroite, s’apprête à faire son entrée en seconde. Sous l’impulsion de son amie d’enfance, Nodoka Manabe, elle rejoint le club de musique sur le point d’être dissous, faute de membres. Seule ombre au tableau : Yui ne sait jouer d’aucun instrument.…",
+"annee": 2009,
+"duree": 24,
+"pays": [
+"JP"
+],
+"statut": "Ended",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2010-09-15",
+"saison": 2,
+"episode": 24
+},
+"_saisons": [
+[
+1,
+"2009-04-03",
+12
+],
+[
+2,
+"2010-04-07",
+24
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:42282": {
 "r": {
 "id": 42282,
@@ -107259,6 +111394,48 @@ null,
 1,
 "2011-04-06",
 24
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:42531": {
+"r": {
+"id": 42531,
+"type": "tv",
+"titre": "Powers",
+"titre_original": "Powers",
+"genres": [
+18,
+10765
+],
+"langue": "en",
+"note": 6.7,
+"votes": 203,
+"affiche": "https://image.tmdb.org/t/p/w185/7imMR8ySLCPG3LsNlGej8GGtXBg.jpg",
+"resume": "Les inspecteurs Christian Walker et Deena Pilgrim enquêtent sur des affaires impliquant des personnes ayant des capacités surhumaines mais ne possédant aucune particularité physique permettant de les dissocier des autres individus ordinaires. Ils font tous deux partie de la division spéciale, intitulée Powers, créée…",
+"annee": 2015,
+"duree": 40,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2016-07-19",
+"saison": 2,
+"episode": 10
+},
+"_saisons": [
+[
+1,
+"2015-03-10",
+10
+],
+[
+2,
+"2016-05-31",
+10
 ]
 ]
 },
@@ -107870,6 +112047,96 @@ null,
 1,
 "1990-01-01",
 14
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:433": {
+"r": {
+"id": 433,
+"type": "tv",
+"titre": "Terminator : Les Chroniques de Sarah Connor",
+"titre_original": "Terminator: The Sarah Connor Chronicles",
+"genres": [
+10765,
+18,
+10759
+],
+"langue": "en",
+"note": 7.5,
+"votes": 1067,
+"affiche": "https://image.tmdb.org/t/p/w185/hF0gHUfEYSzwZb0W7PLQ4QgI208.jpg",
+"resume": "La série reprend quatre ans après les événements de Terminator 2 : Le Jugement dernier, avec John et Sarah Connor essayant de rester sous le radar du gouvernement, alors qu'ils complotent pour détruire le réseau informatique, Skynet, dans l'espoir d'empêcher l'Armageddon. Sarah Connor et son fils John se retrouvent…",
+"annee": 2008,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2009-04-10",
+"saison": 2,
+"episode": 22
+},
+"_saisons": [
+[
+1,
+"2008-01-13",
+9
+],
+[
+2,
+"2008-09-08",
+22
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:4331": {
+"r": {
+"id": 4331,
+"type": "tv",
+"titre": "Wonder Woman",
+"titre_original": "Wonder Woman",
+"genres": [
+10765,
+10759,
+18
+],
+"langue": "en",
+"note": 7.0,
+"votes": 509,
+"affiche": "https://image.tmdb.org/t/p/w185/tPexyOpOfE1fL9or72VfohAHxWy.jpg",
+"resume": "Son avion s'étant écrasé sur une île perdue au milieu du Triangle des Bermudes, le Major Steve Trevor est retrouvé inconscient par Diana, une princesse Amazone. Tombée sous le charme, elle décide de le ramener à Washington et, pour veiller sur lui, se fait engager à ses côtés sous le nom de Diana Prince. Dotée des…",
+"annee": 1975,
+"duree": 50,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 3,
+"_dernier": {
+"date": "1979-09-11",
+"saison": 3,
+"episode": 24
+},
+"_saisons": [
+[
+1,
+"1975-11-07",
+14
+],
+[
+2,
+"1977-09-16",
+22
+],
+[
+3,
+"1978-09-22",
+24
 ]
 ]
 },
@@ -108820,6 +113087,42 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:43899": {
+"r": {
+"id": 43899,
+"type": "tv",
+"titre": "La Bible",
+"titre_original": "The Bible",
+"genres": [
+18
+],
+"langue": "en",
+"note": 7.4,
+"votes": 952,
+"affiche": "https://image.tmdb.org/t/p/w185/2oJ0ds2oRSOd8IhxsDFnTsMN3JW.jpg",
+"resume": "De la Genèse aux Révélations, suivez les événements de l'Ancien et du Nouveau Testament, comme l'arche de Noé, l'Exode, la naissance, la mort et la Résurrection de Jésus-Christ…",
+"annee": 2013,
+"duree": 96,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2013-03-31",
+"saison": 1,
+"episode": 5
+},
+"_saisons": [
+[
+1,
+"2013-03-03",
+5
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:43901": {
 "r": {
 "id": 43901,
@@ -108934,6 +113237,68 @@ null,
 5,
 "2011-01-16",
 10
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:4396": {
+"r": {
+"id": 4396,
+"type": "tv",
+"titre": "Bienvenue en Alaska",
+"titre_original": "Northern Exposure",
+"genres": [
+35,
+18,
+10765
+],
+"langue": "en",
+"note": 7.8,
+"votes": 217,
+"affiche": "https://image.tmdb.org/t/p/w185/wV0PrzjgmCFQcoxDcx4xYc3RhZM.jpg",
+"resume": "Après avoir reçu une bourse de l'État, un récent diplômé de la faculté de médecine de l'Université de Columbia doit établir son cabinet dans une ville excentrique de l'Alaska.",
+"annee": 1990,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 6,
+"_dernier": {
+"date": "1995-07-26",
+"saison": 6,
+"episode": 23
+},
+"_saisons": [
+[
+1,
+"1990-07-12",
+8
+],
+[
+2,
+"1991-04-08",
+7
+],
+[
+3,
+"1991-09-23",
+23
+],
+[
+4,
+"1992-09-28",
+25
+],
+[
+5,
+"1993-09-20",
+24
+],
+[
+6,
+"1994-09-19",
+23
 ]
 ]
 },
@@ -109990,6 +114355,67 @@ null,
 12,
 "1993-02-02",
 68
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:44857": {
+"r": {
+"id": 44857,
+"type": "tv",
+"titre": "The Mindy Project",
+"titre_original": "The Mindy Project",
+"genres": [
+35
+],
+"langue": "en",
+"note": 6.3,
+"votes": 195,
+"affiche": "https://image.tmdb.org/t/p/w185/A3txgCPox6hJlOZ0TDTOxch7rVa.jpg",
+"resume": "Mindy Lahiri, une femme médecin trentenaire, gaffeuse, impatiente et désespérément romantique, estime que le moment est venu pour elle de prendre de bonnes résolutions afin que la chance puisse enfin lui sourire en amour et dans tous les autres domaines. Elle a l'intention d'être plus ponctuelle et moins dépensière,…",
+"annee": 2012,
+"duree": 22,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 6,
+"_dernier": {
+"date": "2017-11-14",
+"saison": 6,
+"episode": 10
+},
+"_saisons": [
+[
+1,
+"2012-09-25",
+24
+],
+[
+2,
+"2013-09-17",
+22
+],
+[
+3,
+"2014-09-16",
+21
+],
+[
+4,
+"2015-09-15",
+26
+],
+[
+5,
+"2016-10-04",
+14
+],
+[
+6,
+"2017-09-12",
+10
 ]
 ]
 },
@@ -111325,6 +115751,48 @@ null,
 11,
 "2006-09-25",
 22
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:45501": {
+"r": {
+"id": 45501,
+"type": "tv",
+"titre": "Love, Chunibyo & Other Delusions !",
+"titre_original": "中二病でも恋がしたい!",
+"genres": [
+16,
+35
+],
+"langue": "ja",
+"note": 8.1,
+"votes": 447,
+"affiche": "https://image.tmdb.org/t/p/w185/3K20upYT0fyGUEVbOPQgxN5FSFU.jpg",
+"resume": "N’avez-vous jamais imaginé, lorsque vous étiez enfant, être le dernier rempart de l’humanité contre une terrible invasion extraterrestre ou être pourvu de pouvoirs mystiques ? La Chûnibiyô est une affection ayant contraint Yûta Togashi, autoproclamé “Dark Flame Master”, à faire fi de son passé. Déterminé à devenir un…",
+"annee": 2012,
+"duree": 24,
+"pays": [
+"JP"
+],
+"statut": "Ended",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2014-03-27",
+"saison": 2,
+"episode": 12
+},
+"_saisons": [
+[
+1,
+"2012-10-04",
+12
+],
+[
+2,
+"2014-01-09",
+12
 ]
 ]
 },
@@ -113824,6 +118292,61 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:4622": {
+"r": {
+"id": 4622,
+"type": "tv",
+"titre": "Code Lyoko",
+"titre_original": "Code Lyoko",
+"genres": [
+10765,
+16,
+35,
+10759,
+10762
+],
+"langue": "fr",
+"note": 7.6,
+"votes": 111,
+"affiche": "https://image.tmdb.org/t/p/w185/tnbDoaiVjD6svXDIxJ6dMUTEBVK.jpg",
+"resume": "Après avoir découvert un univers parallèle caché à l'intérieur d'un supercalculateur, quatre ados doivent empêcher un dangereux virus de détruire le monde.",
+"annee": 2003,
+"duree": 23,
+"pays": [
+"FR"
+],
+"statut": "Ended",
+"nb_saisons": 4,
+"_dernier": {
+"date": "2007-11-10",
+"saison": 4,
+"episode": 30
+},
+"_saisons": [
+[
+1,
+"2003-09-03",
+26
+],
+[
+2,
+"2005-08-31",
+26
+],
+[
+3,
+"2006-09-09",
+13
+],
+[
+4,
+"2007-08-13",
+30
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:4626": {
 "r": {
 "id": 4626,
@@ -114653,6 +119176,42 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:46434": {
+"r": {
+"id": 46434,
+"type": "tv",
+"titre": "Vietnam",
+"titre_original": "The Vietnam War",
+"genres": [
+99,
+10768
+],
+"langue": "en",
+"note": 8.3,
+"votes": 240,
+"affiche": "https://image.tmdb.org/t/p/w185/r8gEQWb1OjSJ4UxuwWMSTK0mbT6.jpg",
+"resume": "Initialement, la série documentaire américaine \"The Vietnam War\" retrace les trente années de soulèvements et de destructions de la guerre du Vietnam, qui firent plus de trois millions de morts, à travers les récits intimes de près d’une centaine de témoins. Elle est constituée de 10 épisodes d'une durée de 88 à 118…",
+"annee": 2017,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2017-09-28",
+"saison": 1,
+"episode": 10
+},
+"_saisons": [
+[
+1,
+"2017-09-17",
+10
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:46437": {
 "r": {
 "id": 46437,
@@ -114712,6 +119271,52 @@ null,
 6,
 "2025-10-05",
 14
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:4650": {
+"r": {
+"id": 4650,
+"type": "tv",
+"titre": "Chasseurs de Dragons",
+"titre_original": "Chasseurs de Dragons",
+"genres": [
+16,
+10759,
+35,
+10751,
+10765
+],
+"langue": "fr",
+"note": 7.2,
+"votes": 29,
+"affiche": "https://image.tmdb.org/t/p/w185/Autv17Pk5zs7k7AOYw7pKlSDBSi.jpg",
+"resume": "Les aventures des chasseurs de dragons Lian-Chu, Gwizdo et Hector, un petit dragon, dans un monde d'îles flottante dans les airs.",
+"annee": 2006,
+"duree": 24,
+"pays": [
+"CA",
+"FR"
+],
+"statut": "Ended",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2008-06-01",
+"saison": 2,
+"episode": 26
+},
+"_saisons": [
+[
+1,
+"2006-11-06",
+26
+],
+[
+2,
+"2007-08-18",
+26
 ]
 ]
 },
@@ -116190,6 +120795,109 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:46975": {
+"r": {
+"id": 46975,
+"type": "tv",
+"titre": "Crossing Lines",
+"titre_original": "Crossing Lines",
+"genres": [
+10759,
+80,
+18
+],
+"langue": "en",
+"note": 6.7,
+"votes": 133,
+"affiche": "https://image.tmdb.org/t/p/w185/1uXIyof473uaVeHfgxIonotr8x.jpg",
+"resume": "Le commissaire Louis Daniel, membre d'Europol, recrute des membres pour faire partie d'une unité d'élite composée des meilleurs spécialistes européens. Louis demande à un ancien collègue, Carl Hickman -- un ex-policier de New York, qui est tombé en morceaux après qu'un criminel international lui ait tiré sur la main…",
+"annee": 2013,
+"duree": 44,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 3,
+"_dernier": {
+"date": "2015-12-04",
+"saison": 3,
+"episode": 12
+},
+"_saisons": [
+[
+1,
+"2013-06-23",
+10
+],
+[
+2,
+"2014-09-11",
+12
+],
+[
+3,
+"2015-09-30",
+12
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:46994": {
+"r": {
+"id": 46994,
+"type": "tv",
+"titre": "Slugterra",
+"titre_original": "Slugterra",
+"genres": [
+10759,
+16,
+35,
+10765,
+10751
+],
+"langue": "en",
+"note": 8.4,
+"votes": 928,
+"affiche": "https://image.tmdb.org/t/p/w185/hbAHSGKr0aJStev8w5ebWWZboh1.jpg",
+"resume": "Dans les profondeurs du monde souterrain de Slugterra, Eli Shane est déterminé à devenir le plus grand lanceur de slugs de tous les temps. Pour espérer vaincre les forces du mal, Eli et son équipe doivent enrôler, entraîner et combattre avec de petites bestioles appelées les Slugs, qui se transforment en bêtes de…",
+"annee": 2012,
+"duree": 22,
+"pays": [
+"CA"
+],
+"statut": "Ended",
+"nb_saisons": 4,
+"_dernier": {
+"date": "2016-10-25",
+"saison": 4,
+"episode": 4
+},
+"_saisons": [
+[
+1,
+"2012-10-15",
+39
+],
+[
+2,
+"2014-03-30",
+3
+],
+[
+3,
+"2016-01-17",
+13
+],
+[
+4,
+"2016-10-04",
+4
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:47": {
 "r": {
 "id": 47,
@@ -116784,6 +121492,57 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:48865": {
+"r": {
+"id": 48865,
+"type": "tv",
+"titre": "Reign : Le Destin d'une reine",
+"titre_original": "Reign",
+"genres": [
+18
+],
+"langue": "en",
+"note": 8.1,
+"votes": 901,
+"affiche": "https://image.tmdb.org/t/p/w185/qj9HRV9tW9Mjte3ROuhVozjort6.jpg",
+"resume": "1557, Après avoir passé plusieurs années dans un couvent sur le Mont St Michel, Mary Stuart, 15 ans, Reine d'Ecosse depuis la mort de son père alors qu'elle n'avait que six jours, fait son entrée à la Cour de France où son futur mari, le Prince Francis, l'attend. Accompagnée de ses meilleures amies, Kenna, Greer,…",
+"annee": 2013,
+"duree": 42,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 4,
+"_dernier": {
+"date": "2017-06-16",
+"saison": 4,
+"episode": 16
+},
+"_saisons": [
+[
+1,
+"2013-10-17",
+22
+],
+[
+2,
+"2014-10-02",
+22
+],
+[
+3,
+"2015-10-09",
+18
+],
+[
+4,
+"2017-02-10",
+16
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:48866": {
 "r": {
 "id": 48866,
@@ -117122,6 +121881,63 @@ null,
 8,
 "2020-11-05",
 18
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:4920": {
+"r": {
+"id": 4920,
+"type": "tv",
+"titre": "Damages",
+"titre_original": "Damages",
+"genres": [
+9648,
+18,
+80
+],
+"langue": "en",
+"note": 7.5,
+"votes": 258,
+"affiche": "https://image.tmdb.org/t/p/w185/bowEbW8Q3Oc02BvHBKTL5gWv9Nx.jpg",
+"resume": "Vous ne voudriez pas vous mettre à dos Patty Hewes... Cette femme élégante dirige l'un des cabinets judiciaires les plus puissants de New York, gérant les affaires les plus sensibles avec une poigne de fer et ne reculant devant rien pour atteindre ses objectifs. Entourée des meilleurs, elle recrute une jeune et…",
+"annee": 2007,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 5,
+"_dernier": {
+"date": "2012-09-12",
+"saison": 5,
+"episode": 10
+},
+"_saisons": [
+[
+1,
+"2007-07-24",
+13
+],
+[
+2,
+"2009-01-07",
+13
+],
+[
+3,
+"2010-01-25",
+13
+],
+[
+4,
+"2011-07-13",
+10
+],
+[
+5,
+"2012-07-11",
+10
 ]
 ]
 },
@@ -117868,6 +122684,43 @@ null,
 9,
 "1980-11-20",
 22
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:50664": {
+"r": {
+"id": 50664,
+"type": "tv",
+"titre": "Secrets & Lies",
+"titre_original": "Secrets & Lies",
+"genres": [
+18,
+9648
+],
+"langue": "en",
+"note": 7.2,
+"votes": 38,
+"affiche": "https://image.tmdb.org/t/p/w185/2xuxGYAuK9mK1p2T59RYfSd1Fzh.jpg",
+"resume": "Ben Gundelach, un père de famille ordinaire, retrouve le corps d'un jeune homme assassiné. La police le suspecte d'être le meurtrier, il n'a d'autre choix que d'enquêter lui-même afin de retrouver le vrai tueur et de prouver son innocence...",
+"annee": 2014,
+"duree": 43,
+"pays": [
+"AU"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2014-04-07",
+"saison": 1,
+"episode": 6
+},
+"_saisons": [
+[
+1,
+"2014-03-03",
+6
 ]
 ]
 },
@@ -119083,6 +123936,65 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:537": {
+"r": {
+"id": 537,
+"type": "tv",
+"titre": "Hé Arnold !",
+"titre_original": "Hey Arnold!",
+"genres": [
+16,
+35,
+18,
+10751
+],
+"langue": "en",
+"note": 8.0,
+"votes": 1020,
+"affiche": "https://image.tmdb.org/t/p/w185/kMKSWSUf3kDujpG3e7vg9nczJHw.jpg",
+"resume": "Les aventures d'une bande de gamins dont les héros sont Arnold, toujours prêt à aider son prochain, et son meilleur ami Gérald. Chaque épisode met en scène une nouvelle aventure assez décalée et amusante pour nos héros. Ils ont souvent maille à partir avec l'odieuse Helga, une fille de leur âge, détestable, mais qui…",
+"annee": 1996,
+"duree": 12,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 5,
+"_dernier": {
+"date": "2004-06-08",
+"saison": 5,
+"episode": 42
+},
+"_saisons": [
+[
+1,
+"1996-10-07",
+38
+],
+[
+2,
+"1997-09-22",
+37
+],
+[
+3,
+"1998-08-31",
+38
+],
+[
+4,
+"1999-03-10",
+31
+],
+[
+5,
+"2001-03-04",
+42
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:5371": {
 "r": {
 "id": 5371,
@@ -119545,6 +124457,98 @@ null,
 18,
 "2026-08-24",
 100
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:55270": {
+"r": {
+"id": 55270,
+"type": "tv",
+"titre": "Meurtres à Sandhamn",
+"titre_original": "Morden i Sandhamn",
+"genres": [
+18,
+80,
+9648
+],
+"langue": "sv",
+"note": 7.2,
+"votes": 55,
+"affiche": "https://image.tmdb.org/t/p/w185/2m3BBKDgm2Xx6WUOhXGxES7xZcd.jpg",
+"resume": "Après de mystérieux assassinats sur une île suédoise, un policier déphasé mène l’enquête dans un décor balnéaire.",
+"annee": 2010,
+"pays": [
+"SE"
+],
+"statut": "Returning Series",
+"nb_saisons": 12,
+"_dernier": {
+"date": "2025-08-24",
+"saison": 11,
+"episode": 6
+},
+"_saisons": [
+[
+1,
+"2010-12-20",
+3
+],
+[
+2,
+"2012-12-17",
+3
+],
+[
+3,
+"2013-09-25",
+3
+],
+[
+4,
+"2014-11-07",
+3
+],
+[
+5,
+"2015-11-18",
+3
+],
+[
+6,
+"2018-04-12",
+8
+],
+[
+7,
+"2020-08-03",
+8
+],
+[
+8,
+"2022-08-08",
+6
+],
+[
+9,
+"2023-04-03",
+6
+],
+[
+10,
+"2024-08-07",
+6
+],
+[
+11,
+"2025-08-10",
+6
+],
+[
+12,
+null,
+0
 ]
 ]
 },
@@ -120523,6 +125527,48 @@ null,
 3,
 "2015-11-08",
 6
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:57774": {
+"r": {
+"id": 57774,
+"type": "tv",
+"titre": "Looking",
+"titre_original": "Looking",
+"genres": [
+35,
+18
+],
+"langue": "en",
+"note": 7.5,
+"votes": 183,
+"affiche": "https://image.tmdb.org/t/p/w185/tybGS210GyKRRispLEc98y21G18.jpg",
+"resume": "Les amours, les joies et les peines de trois amis gays à San Francisco. Entre regrets, valses hésitations et autres impulsions du moment, Patrick, Agustin et Dom partagent leurs déceptions, leurs rêves, leurs désirs, la vie en somme.",
+"annee": 2014,
+"duree": 30,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2015-03-22",
+"saison": 2,
+"episode": 10
+},
+"_saisons": [
+[
+1,
+"2014-01-19",
+8
+],
+[
+2,
+"2015-01-11",
+10
 ]
 ]
 },
@@ -122535,6 +127581,53 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:60605": {
+"r": {
+"id": 60605,
+"type": "tv",
+"titre": "Hinterland",
+"titre_original": "Y Gwyll",
+"genres": [
+80,
+18,
+9648
+],
+"langue": "cy",
+"note": 7.2,
+"votes": 116,
+"affiche": "https://image.tmdb.org/t/p/w185/uyYp5sZqTkviCtRjQNuOuqWTssM.jpg",
+"resume": "Quittant le tumulte londonien pour les prairies galloises, un enquêteur de la police criminelle tourmenté se retrouve propulsé dans un univers aux multiples secrets.",
+"annee": 2013,
+"pays": [
+"GB"
+],
+"statut": "Ended",
+"nb_saisons": 3,
+"_dernier": {
+"date": "2016-12-18",
+"saison": 3,
+"episode": 8
+},
+"_saisons": [
+[
+1,
+"2013-10-29",
+8
+],
+[
+2,
+"2015-09-13",
+8
+],
+[
+3,
+"2016-10-28",
+8
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:60622": {
 "r": {
 "id": 60622,
@@ -122894,6 +127987,45 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:60726": {
+"r": {
+"id": 60726,
+"type": "tv",
+"titre": "Forever",
+"titre_original": "Forever",
+"genres": [
+18,
+80,
+9648,
+10765
+],
+"langue": "en",
+"note": 7.8,
+"votes": 690,
+"affiche": "https://image.tmdb.org/t/p/w185/4OnnU4j2tQEOnsPnRZswW91v9vr.jpg",
+"resume": "Le Dr Henry Morgan, un médecin légiste discret mais brillant, étudie la mort pour une raison bien précise : il est immortel. Depuis deux siècles, il parcourt le monde et cherche un remède à sa condition qu'il considère comme une malédiction, aidé par un son meilleur ami, un vieux chauffeur de taxi roublard. Après un…",
+"annee": 2014,
+"duree": 44,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2015-05-05",
+"saison": 1,
+"episode": 22
+},
+"_saisons": [
+[
+1,
+"2014-09-22",
+22
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:60735": {
 "r": {
 "id": 60735,
@@ -122966,6 +128098,42 @@ null,
 9,
 "2023-02-08",
 13
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:60741": {
+"r": {
+"id": 60741,
+"type": "tv",
+"titre": "Ascension",
+"titre_original": "Ascension",
+"genres": [
+10765,
+18
+],
+"langue": "en",
+"note": 6.6,
+"votes": 376,
+"affiche": "https://image.tmdb.org/t/p/w185/lBfc0PXqQkRYTmIyN2fmbhy365e.jpg",
+"resume": "Une mission spatiale secrète a été lancée en 1963 par le gouvernement américain et des humains partent ainsi pour un voyage qui durera 100 ans. Le but de celle-ci était de peupler un nouveau monde en envoyant des centaines d'hommes, de femmes et d'enfants pour un voyage de cent ans à bord du vaisseau de l'Ascension.…",
+"annee": 2014,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2014-12-17",
+"saison": 1,
+"episode": 3
+},
+"_saisons": [
+[
+1,
+"2014-12-15",
+3
 ]
 ]
 },
@@ -123597,6 +128765,138 @@ null,
 6,
 "2019-10-25",
 16
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:61223": {
+"r": {
+"id": 61223,
+"type": "tv",
+"titre": "Red Eyes Sword : Akame ga Kill!",
+"titre_original": "アカメが斬る！",
+"genres": [
+16,
+18,
+10759
+],
+"langue": "ja",
+"note": 8.2,
+"votes": 1293,
+"affiche": "https://image.tmdb.org/t/p/w185/hDzm2VXxdeK5kztUN3RWTkBsBZg.jpg",
+"resume": "La série anime Red Eyes Sword: Akame Ga Kill! conte le périple d'un jeune guerrier talentueux, Tatsumi, qui rejoint un groupe d'assassins dont l'objectif est de purger l'Empire de la corruption qui gangrène ses élites… Sous l'emblème de la Night Raid, Tatsumi, Akame, Najenda et tous les membres de cette escouade de…",
+"annee": 2014,
+"duree": 24,
+"pays": [
+"JP"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2014-12-15",
+"saison": 1,
+"episode": 24
+},
+"_saisons": [
+[
+1,
+"2014-07-07",
+24
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:61239": {
+"r": {
+"id": 61239,
+"type": "tv",
+"titre": "Aquarius",
+"titre_original": "Aquarius",
+"genres": [
+18,
+80
+],
+"langue": "en",
+"note": 6.5,
+"votes": 196,
+"affiche": "https://image.tmdb.org/t/p/w185/dTihIjUI2ScBXVgcZiyTAq1PBBA.jpg",
+"resume": "Dans les années 60, le sergent Sam Hodiak de la police de Los Angeles traque Charles Manson et sa famille avant qu'il ne commette le massacre de 1969. Aidé par l'agent sous couverture Brian Shafe, le policier doit alors infiltrer le groupe du célèbre tueur.",
+"annee": 2015,
+"duree": 43,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2016-09-10",
+"saison": 2,
+"episode": 13
+},
+"_saisons": [
+[
+1,
+"2015-05-28",
+13
+],
+[
+2,
+"2016-06-16",
+13
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:61260": {
+"r": {
+"id": 61260,
+"type": "tv",
+"titre": "Velvet",
+"titre_original": "Velvet",
+"genres": [
+18,
+10766
+],
+"langue": "es",
+"note": 6.1,
+"votes": 62,
+"affiche": "https://image.tmdb.org/t/p/w185/koveQdsO8d6kgA8pPDdnjxfbt8w.jpg",
+"resume": "Madrid, fin des années 1950. Ana et Alberto, la trentaine, vivent un amour impossible. Elle est orpheline, petite main dans un atelier des riches galeries Velvet, institution de la haute couture espagnole. Il est le fils du propriétaire des lieux, l'autoritaire don Márquez, auquel il doit succéder. Inséparables…",
+"annee": 2014,
+"duree": 90,
+"pays": [
+"ES"
+],
+"statut": "Ended",
+"nb_saisons": 4,
+"_dernier": {
+"date": "2016-12-14",
+"saison": 4,
+"episode": 11
+},
+"_saisons": [
+[
+1,
+"2014-01-17",
+15
+],
+[
+2,
+"2014-10-21",
+13
+],
+[
+3,
+"2015-09-10",
+15
+],
+[
+4,
+"2016-10-05",
+11
 ]
 ]
 },
@@ -124697,6 +129997,107 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:61581": {
+"r": {
+"id": 61581,
+"type": "tv",
+"titre": "Vanderpump Rules",
+"titre_original": "Vanderpump Rules",
+"genres": [
+10764
+],
+"langue": "en",
+"note": 6.2,
+"votes": 51,
+"affiche": "https://image.tmdb.org/t/p/w185/qovZ9pIWArGLTOguUFIWPccErqW.jpg",
+"resume": "Suivez le personnel passionné, volatile et dérangé du pilier SUR de West Hollywood de Lisa Vanderpump. Lisa équilibre ses instincts maternels et son sens aigu des affaires pour garder le contrôle sur ce groupe d'employés sauvages alors qu'ils poursuivent leurs rêves et les uns les autres tout en travaillant dans son…",
+"annee": 2013,
+"duree": 42,
+"pays": [
+"US"
+],
+"statut": "Returning Series",
+"nb_saisons": 13,
+"_prochain": {
+"date": "2027-01-05",
+"saison": 13,
+"episode": 1
+},
+"_dernier": {
+"date": "2026-03-10",
+"saison": 12,
+"episode": 14
+},
+"_saisons": [
+[
+1,
+"2013-01-07",
+10
+],
+[
+2,
+"2013-11-04",
+17
+],
+[
+3,
+"2014-11-03",
+21
+],
+[
+4,
+"2015-11-02",
+24
+],
+[
+5,
+"2016-11-07",
+24
+],
+[
+6,
+"2017-12-04",
+25
+],
+[
+7,
+"2018-12-03",
+24
+],
+[
+8,
+"2020-01-07",
+24
+],
+[
+9,
+"2021-09-28",
+17
+],
+[
+10,
+"2023-02-08",
+19
+],
+[
+11,
+"2024-01-30",
+19
+],
+[
+12,
+"2025-12-02",
+14
+],
+[
+13,
+"2027-01-05",
+3
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:61593": {
 "r": {
 "id": 61593,
@@ -124839,6 +130240,48 @@ null,
 1,
 "2014-11-03",
 10
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:61637": {
+"r": {
+"id": 61637,
+"type": "tv",
+"titre": "Togetherness",
+"titre_original": "Togetherness",
+"genres": [
+35,
+18
+],
+"langue": "en",
+"note": 6.8,
+"votes": 112,
+"affiche": "https://image.tmdb.org/t/p/w185/kp9O5UbP62lEDejICamwuc0rFly.jpg",
+"resume": "Brett et Michelle Pierson ont du mal à raviver l'étincelle dans leur relation, qui s'est enlisée depuis le stress du mariage et les enfants. Lorsque l'ami de Brett, Alex et la sœur de Michelle, Tina, les accompagnent en vacances, le quatuor s'engage dans une lutte tragi-comique pour suivre leurs rêves personnels,…",
+"annee": 2015,
+"duree": 30,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2016-04-10",
+"saison": 2,
+"episode": 8
+},
+"_saisons": [
+[
+1,
+"2015-01-11",
+8
+],
+[
+2,
+"2016-02-21",
+8
 ]
 ]
 },
@@ -125115,6 +130558,54 @@ null,
 6,
 "2019-09-24",
 18
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:61777": {
+"r": {
+"id": 61777,
+"type": "tv",
+"titre": "Les Hommes de l'ombre",
+"titre_original": "Les Hommes de l'ombre",
+"genres": [
+18,
+10768,
+35
+],
+"langue": "fr",
+"note": 6.5,
+"votes": 21,
+"affiche": "https://image.tmdb.org/t/p/w185/aFJxC1xiYrbe19BoWydAzsTNHEY.jpg",
+"resume": "Le président de la République française, en visite à Saint-Étienne, dans la Loire, dans une usine gréviste, décède, victime d'un attentat à la bombe. Le monde politique s'agite : une élection présidentielle anticipée doit se tenir dans les trente-cinq prochains jours. Il ne fait aucun doute que Philippe Deleuvre, le…",
+"annee": 2012,
+"duree": 52,
+"pays": [
+"FR"
+],
+"statut": "Ended",
+"nb_saisons": 3,
+"_dernier": {
+"date": "2016-11-04",
+"saison": 3,
+"episode": 6
+},
+"_saisons": [
+[
+1,
+"2012-01-25",
+6
+],
+[
+2,
+"2014-10-01",
+6
+],
+[
+3,
+"2016-10-21",
+6
 ]
 ]
 },
@@ -127144,6 +132635,105 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:62413": {
+"r": {
+"id": 62413,
+"type": "tv",
+"titre": "Killjoys",
+"titre_original": "Killjoys",
+"genres": [
+10759,
+10765
+],
+"langue": "en",
+"note": 6.9,
+"votes": 551,
+"affiche": "https://image.tmdb.org/t/p/w185/xnQ7WVAxlk9UAVWDLDeYGTKRaOf.jpg",
+"resume": "Une équipe de chasseurs de primes – Dutch, John, et D'avin – appelés Killjoys, opérant dans le système planétaire nommé « Quad », a pour mission de chasser et de capturer des criminels. Ils ont juré entre eux de rester neutres lors d’une guerre sanglante de classes sociales qui menace de détruire le Quad.",
+"annee": 2015,
+"duree": 43,
+"pays": [
+"CA"
+],
+"statut": "Ended",
+"nb_saisons": 5,
+"_dernier": {
+"date": "2019-09-20",
+"saison": 5,
+"episode": 10
+},
+"_saisons": [
+[
+1,
+"2015-06-19",
+10
+],
+[
+2,
+"2016-07-01",
+10
+],
+[
+3,
+"2017-06-30",
+10
+],
+[
+4,
+"2018-07-20",
+10
+],
+[
+5,
+"2019-07-19",
+10
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:62452": {
+"r": {
+"id": 62452,
+"type": "tv",
+"titre": "Safe House",
+"titre_original": "Safe House",
+"genres": [
+80,
+18
+],
+"langue": "en",
+"note": 6.3,
+"votes": 29,
+"affiche": "https://image.tmdb.org/t/p/w185/e4a2jpwMzemN3zZSv8JQKhQEyWY.jpg",
+"resume": "Un couple marié, formé d'un ex-policier et d'une enseignante, se voit demander par un officier de police, ami proche du couple, de transformer leur maison d'hôte de Lake District en maison sécurisée.",
+"annee": 2015,
+"duree": 45,
+"pays": [
+"GB"
+],
+"statut": "Ended",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2017-09-28",
+"saison": 2,
+"episode": 4
+},
+"_saisons": [
+[
+1,
+"2015-04-20",
+4
+],
+[
+2,
+"2017-09-07",
+4
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:62455": {
 "r": {
 "id": 62455,
@@ -127192,6 +132782,42 @@ null,
 4,
 "2018-12-03",
 8
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:62459": {
+"r": {
+"id": 62459,
+"type": "tv",
+"titre": "1992",
+"titre_original": "1992",
+"genres": [
+18
+],
+"langue": "it",
+"note": 7.1,
+"votes": 80,
+"affiche": "https://image.tmdb.org/t/p/w185/7KqUhMCTA6WtrfeN5CfOHwbh1mf.jpg",
+"resume": "Milan, février 1992. Pour mettre fin à la corruption généralisée entre les hommes politiques locaux et les chefs d’entreprises en quête de nouveaux marchés, le procureur de la ville lance l’opération \"Mains Propres\". La mise en cause de Michele Mainaghi, un magnat du secteur médical, aura alors des répercussions sans…",
+"annee": 2015,
+"duree": 50,
+"pays": [
+"IT"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2015-04-21",
+"saison": 1,
+"episode": 10
+},
+"_saisons": [
+[
+1,
+"2015-03-24",
+10
 ]
 ]
 },
@@ -127586,6 +133212,61 @@ null,
 7,
 "2027-01-03",
 1
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:62508": {
+"r": {
+"id": 62508,
+"type": "tv",
+"titre": "Inspecteur Gadget",
+"titre_original": "Inspector Gadget",
+"genres": [
+16,
+10759,
+10751,
+35,
+10762
+],
+"langue": "en",
+"note": 5.9,
+"votes": 35,
+"affiche": "https://image.tmdb.org/t/p/w185/gxVDj5jkIkmoHV0ZXLCqWXZmU0V.jpg",
+"resume": "Le diabolique Dr Gang est décongelé par son neveu Tristan, et revient de sa prison iceberg après avoir disparu des années. Il a toujours les mêmes désirs de conquêtes, alors l'Inspecteur Gadget sort de sa retraite pour le combattre à nouveau. Toujours aussi maladroit, il est heureusement toujours épaulé par Sophie et…",
+"annee": 2015,
+"duree": 22,
+"pays": [
+"CA"
+],
+"statut": "Ended",
+"nb_saisons": 4,
+"_dernier": {
+"date": "2018-05-18",
+"saison": 4,
+"episode": 26
+},
+"_saisons": [
+[
+1,
+"2015-03-27",
+32
+],
+[
+2,
+"2015-08-29",
+20
+],
+[
+3,
+"2017-06-02",
+26
+],
+[
+4,
+"2018-05-18",
+26
 ]
 ]
 },
@@ -129267,6 +134948,57 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:63593": {
+"r": {
+"id": 63593,
+"type": "tv",
+"titre": "Documentary Now!",
+"titre_original": "Documentary Now!",
+"genres": [
+35
+],
+"langue": "en",
+"note": 7.1,
+"votes": 85,
+"affiche": "https://image.tmdb.org/t/p/w185/qqj9BRWRHa0sX7o1qvHGirQ8TNe.jpg",
+"resume": "L'Histoire américaine explorée à travers une série documentaire... ou presque. Chaque épisode est tourné dans un style différent de documentaire parodiant les plus connus et rend hommage à certaines des histoires les plus importantes qui n'ont pas vraiment eu lieu.",
+"annee": 2015,
+"duree": 23,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 4,
+"_dernier": {
+"date": "2022-11-16",
+"saison": 4,
+"episode": 6
+},
+"_saisons": [
+[
+1,
+"2015-08-20",
+7
+],
+[
+2,
+"2016-09-14",
+7
+],
+[
+3,
+"2019-02-20",
+7
+],
+[
+4,
+"2022-10-19",
+6
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:63613": {
 "r": {
 "id": 63613,
@@ -129421,6 +135153,48 @@ null,
 6,
 "2021-12-09",
 6
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:63646": {
+"r": {
+"id": 63646,
+"type": "tv",
+"titre": "Counterpart",
+"titre_original": "Counterpart",
+"genres": [
+10765,
+18
+],
+"langue": "en",
+"note": 7.5,
+"votes": 483,
+"affiche": "https://image.tmdb.org/t/p/w185/fVTpkoTkl7LJSoVCnuoHRPJvS4o.jpg",
+"resume": "Howard Silk, un modeste employé, découvre malgré lui que l'agence pour laquelle il travaille n'est qu'une façade. Lorsque l'existence d'un portail, menant vers une dimension parallèle, avec une autre version de lui-même, lui est révélée, un monde nouveau et dangereux, s'ouvre à lui. Il ignore encore à quel point sa…",
+"annee": 2017,
+"duree": 56,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2019-02-17",
+"saison": 2,
+"episode": 10
+},
+"_saisons": [
+[
+1,
+"2017-12-10",
+10
+],
+[
+2,
+"2018-12-09",
+10
 ]
 ]
 },
@@ -129874,6 +135648,44 @@ null,
 3,
 "2025-10-12",
 13
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:63953": {
+"r": {
+"id": 63953,
+"type": "tv",
+"titre": "P'tit Quinquin",
+"titre_original": "P'tit Quinquin",
+"genres": [
+35,
+18,
+80
+],
+"langue": "fr",
+"note": 7.2,
+"votes": 88,
+"affiche": "https://image.tmdb.org/t/p/w185/xAzsTTSon7FnhzZVbngWmtRyJqx.jpg",
+"resume": "P'tit Quinquin, adolescent vivant dans le Boulonnais, occupe ses vacances comme il peut, avec ses amis. Un jour, ils voient un hélicoptère de la gendarmerie survoler la plage puis sortir une vache d'un blockhaus. Le commandant Van der Weyden, accompagné de Rudy Carpentier, mène l'enquête sur cette découverte macabre…",
+"annee": 2014,
+"duree": 43,
+"pays": [
+"FR"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2014-09-25",
+"saison": 1,
+"episode": 4
+},
+"_saisons": [
+[
+1,
+"2014-09-18",
+4
 ]
 ]
 },
@@ -131747,6 +137559,48 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:65466": {
+"r": {
+"id": 65466,
+"type": "tv",
+"titre": "Marseille",
+"titre_original": "Marseille",
+"genres": [
+18,
+80
+],
+"langue": "fr",
+"note": 6.2,
+"votes": 72,
+"affiche": "https://image.tmdb.org/t/p/w185/VOx76Ww0ixibweOcFabqWuMCGw.jpg",
+"resume": "Robert Taro est maire de Marseille depuis 25 ans. Les prochaines élections municipales vont l'opposer à l'homme qu'il avait choisi pour lui succéder, un jeune loup aux dents longues. Les deux candidats vont se livrer un combat sans merci au terme duquel un seul sortira vainqueur. Une lutte au couteau s'engage,…",
+"annee": 2016,
+"duree": 55,
+"pays": [
+"FR"
+],
+"statut": "Ended",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2018-02-23",
+"saison": 2,
+"episode": 8
+},
+"_saisons": [
+[
+1,
+"2016-05-05",
+8
+],
+[
+2,
+"2018-02-23",
+8
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:65494": {
 "r": {
 "id": 65494,
@@ -132307,6 +138161,43 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:65813": {
+"r": {
+"id": 65813,
+"type": "tv",
+"titre": "Rosemary's Baby",
+"titre_original": "Rosemary's Baby",
+"genres": [
+18,
+9648
+],
+"langue": "en",
+"note": 5.8,
+"votes": 174,
+"affiche": "https://image.tmdb.org/t/p/w185/rJ9lgdZd8qGabCy4HJXSy5nJjYP.jpg",
+"resume": "Un jeune couple d'américains s'installe à Paris pour prendre un nouveau départ après un drame douloureux. Leur rencontre avec un couple de notables va faire basculer leur vie. Si en apparence la chance semble leur sourire, une série d'évènements inquiétants commencent à attirer leur attention. Rosemary devient…",
+"annee": 2014,
+"duree": 84,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2014-05-15",
+"saison": 1,
+"episode": 2
+},
+"_saisons": [
+[
+1,
+"2014-05-09",
+2
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:65817": {
 "r": {
 "id": 65817,
@@ -132781,6 +138672,44 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:66238": {
+"r": {
+"id": 66238,
+"type": "tv",
+"titre": "The Five",
+"titre_original": "The Five",
+"genres": [
+18,
+9648,
+80
+],
+"langue": "en",
+"note": 6.8,
+"votes": 111,
+"affiche": "https://image.tmdb.org/t/p/w185/dAWDDSMkx0A1D9QbiBeUoV954qF.jpg",
+"resume": "Jesse, âgé de 5 ans, s'est enfui du parc alors qu’il était sous la surveillance de son frère Mark et de sa bande de copains. Après sa disparition, plus personne ne l’a jamais revu. Vingt ans plus tard, Danny, un des amis de Mark devenu flic, apprend que l’ADN de Jesse a été retrouvé sur une scène de crime. Il est…",
+"annee": 2016,
+"duree": 45,
+"pays": [
+"GB"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2016-05-13",
+"saison": 1,
+"episode": 10
+},
+"_saisons": [
+[
+1,
+"2016-04-15",
+10
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:66276": {
 "r": {
 "id": 66276,
@@ -132856,6 +138785,52 @@ null,
 2,
 "2019-06-09",
 7
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:66372": {
+"r": {
+"id": 66372,
+"type": "tv",
+"titre": "Mum",
+"titre_original": "Mum",
+"genres": [
+35
+],
+"langue": "en",
+"note": 7.3,
+"votes": 48,
+"affiche": "https://image.tmdb.org/t/p/w185/vRaRhHi7pwPJkiNkVhwRK7RKA9n.jpg",
+"resume": "À l’aube de la soixantaine, Cathy doit faire le deuil de son mari, entourée par une famille aimante mais ultra sans-gêne. « Mum » est une série à l’humour so british tissée à partir des petits riens du quotidien, doublée d’une jolie romance avec Lesley Manville (Phantom Thread, River) et Peter Mullan (Top of the Lake).",
+"annee": 2016,
+"duree": 30,
+"pays": [
+"GB"
+],
+"statut": "Ended",
+"nb_saisons": 3,
+"_dernier": {
+"date": "2019-06-19",
+"saison": 3,
+"episode": 6
+},
+"_saisons": [
+[
+1,
+"2016-05-13",
+6
+],
+[
+2,
+"2018-02-20",
+6
+],
+[
+3,
+"2019-05-15",
+6
 ]
 ]
 },
@@ -133548,6 +139523,44 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:66911": {
+"r": {
+"id": 66911,
+"type": "tv",
+"titre": "Quarry",
+"titre_original": "Quarry",
+"genres": [
+10759,
+80,
+18
+],
+"langue": "en",
+"note": 7.3,
+"votes": 206,
+"affiche": "https://image.tmdb.org/t/p/w185/iRv9QhsnNVwMKJ7Xqmmh4PXWSej.jpg",
+"resume": "Dans les années 70, un tireur de la Marine de retour de la guerre du Vietnam se retrouve rejeté par sa famille et ses amis et diabolisé par le public et les médias. Désenchanté, il est recruté dans un réseau de criminels chargés de nettoyer les rives du Mississippi...",
+"annee": 2016,
+"duree": 52,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2016-10-28",
+"saison": 1,
+"episode": 8
+},
+"_saisons": [
+[
+1,
+"2016-09-09",
+8
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:66980": {
 "r": {
 "id": 66980,
@@ -134111,6 +140124,57 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:67243": {
+"r": {
+"id": 67243,
+"type": "tv",
+"titre": "High Maintenance",
+"titre_original": "High Maintenance",
+"genres": [
+35
+],
+"langue": "en",
+"note": 6.9,
+"votes": 161,
+"affiche": "https://image.tmdb.org/t/p/w185/qmYqwOW0QTkJy1UGUsM2t0Kowpu.jpg",
+"resume": "Un dealer de stupéfiants navigue dans New York pour effectuer ses livraisons pour le moins spéciales auprès de clients tous plus névrosés et atypiques les uns que les autres.",
+"annee": 2016,
+"duree": 30,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 4,
+"_dernier": {
+"date": "2020-04-03",
+"saison": 4,
+"episode": 9
+},
+"_saisons": [
+[
+1,
+"2016-09-16",
+6
+],
+[
+2,
+"2018-01-19",
+10
+],
+[
+3,
+"2019-01-20",
+9
+],
+[
+4,
+"2020-02-07",
+9
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:67280": {
 "r": {
 "id": 67280,
@@ -134583,6 +140647,72 @@ null,
 2,
 "2017-12-25",
 10
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:67667": {
+"r": {
+"id": 67667,
+"type": "tv",
+"titre": "Beyblade Burst",
+"titre_original": "ベイブレードバースト",
+"genres": [
+10759,
+16,
+35,
+10762,
+10765,
+10751
+],
+"langue": "ja",
+"note": 8.3,
+"votes": 348,
+"affiche": "https://image.tmdb.org/t/p/w185/fG7BHxDlntPyB57UuNo9sXmAmLV.jpg",
+"resume": "Bart Aoi est un garçon au sang chaud. Bagarreur, il n'hésite pas à se placer au cœur des combats et manie une Bleyblade qu'il appelle « Valkyrie ». Son ami quant à lui, Shuu Kurenai, est un petit génie qui manie « Spriggan ».",
+"annee": 2016,
+"duree": 24,
+"pays": [
+"JP"
+],
+"statut": "Ended",
+"nb_saisons": 6,
+"_dernier": {
+"date": "2022-03-18",
+"saison": 6,
+"episode": 52
+},
+"_saisons": [
+[
+1,
+"2016-04-04",
+51
+],
+[
+2,
+"2017-04-03",
+51
+],
+[
+3,
+"2018-04-02",
+51
+],
+[
+4,
+"2019-04-05",
+52
+],
+[
+5,
+"2020-04-03",
+52
+],
+[
+6,
+"2021-04-02",
+52
 ]
 ]
 },
@@ -135451,6 +141581,53 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:68898": {
+"r": {
+"id": 68898,
+"type": "tv",
+"titre": "Crashing",
+"titre_original": "Crashing",
+"genres": [
+35,
+18
+],
+"langue": "en",
+"note": 6.8,
+"votes": 82,
+"affiche": "https://image.tmdb.org/t/p/w185/dpgYckYHPIpdKuAczMioNG6Z7E0.jpg",
+"resume": "Un comédien new yorkais est forcé de faire le point sur sa vie et de prendre un nouveau départ sur de meilleures bases lorsque sa femme le quitte.",
+"annee": 2017,
+"duree": 30,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 3,
+"_dernier": {
+"date": "2019-03-10",
+"saison": 3,
+"episode": 8
+},
+"_saisons": [
+[
+1,
+"2017-02-19",
+8
+],
+[
+2,
+"2018-01-14",
+8
+],
+[
+3,
+"2019-01-20",
+8
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:69050": {
 "r": {
 "id": 69050,
@@ -135558,6 +141735,50 @@ null,
 2,
 "2018-09-24",
 8
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:69190": {
+"r": {
+"id": 69190,
+"type": "tv",
+"titre": "Beau Séjour",
+"titre_original": "Beau Séjour",
+"genres": [
+18,
+80,
+9648,
+10765
+],
+"langue": "nl",
+"note": 7.2,
+"votes": 69,
+"affiche": "https://image.tmdb.org/t/p/w185/c6Uf7i07Y97uY6OdvxAySpcJQl9.jpg",
+"resume": "Kato se réveille un matin à l’hôtel Beau séjour, couverte de sang. Elle n’a aucun souvenir de la nuit passée. Peu à peu, elle découvre que les autres, autour d’elle, ne sont plus en mesure de la voir ni de l’entendre. La jeune fille, apparemment assassinée dans des conditions mystérieuses, assiste, impuissante, au…",
+"annee": 2017,
+"duree": 50,
+"pays": [
+"BE"
+],
+"statut": "Ended",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2022-07-01",
+"saison": 2,
+"episode": 10
+},
+"_saisons": [
+[
+1,
+"2017-01-01",
+10
+],
+[
+2,
+"2022-06-16",
+10
 ]
 ]
 },
@@ -135752,6 +141973,43 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:70215": {
+"r": {
+"id": 70215,
+"type": "tv",
+"titre": "The White Princess",
+"titre_original": "The White Princess",
+"genres": [
+18,
+10768
+],
+"langue": "en",
+"note": 7.7,
+"votes": 309,
+"affiche": "https://image.tmdb.org/t/p/w185/8urYFWrEd8ue94Fm4JpHccQg3M7.jpg",
+"resume": "Suite de \"The White Queen\" se déroulant pendant la Guerre des Deux-Roses en Angleterre (XVème siècle), selon le point de vue des femmes.",
+"annee": 2017,
+"duree": 60,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2017-06-04",
+"saison": 1,
+"episode": 8
+},
+"_saisons": [
+[
+1,
+"2017-04-16",
+8
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:70249": {
 "r": {
 "id": 70249,
@@ -135874,6 +142132,42 @@ null,
 [
 19,
 "2026-01-13",
+10
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:70391": {
+"r": {
+"id": 70391,
+"type": "tv",
+"titre": "Electric Dreams",
+"titre_original": "Philip K. Dick's Electric Dreams",
+"genres": [
+10765,
+18
+],
+"langue": "en",
+"note": 7.0,
+"votes": 406,
+"affiche": "https://image.tmdb.org/t/p/w185/tyaNrGepu4HbkjLFkK6vgua1vgn.jpg",
+"resume": "Une série d'anthologie qui trouve sa source dans les nouvelles de l'auteur de science-fiction Philip K. Dick, auquel l'on doit des succès comme Blade Runner, Total Recall, Minority Report ou Planète hurlante.",
+"annee": 2017,
+"pays": [
+"GB"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2018-03-19",
+"saison": 1,
+"episode": 10
+},
+"_saisons": [
+[
+1,
+"2017-09-17",
 10
 ]
 ]
@@ -136974,6 +143268,43 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:71594": {
+"r": {
+"id": 71594,
+"type": "tv",
+"titre": "Berlin '56",
+"titre_original": "Ku'damm 56",
+"genres": [
+35,
+18
+],
+"langue": "de",
+"note": 7.5,
+"votes": 50,
+"affiche": "https://image.tmdb.org/t/p/w185/x4gIaZHwBIWpp7oqhuEKkCwQG8s.jpg",
+"resume": "Caterina Schöllack dirige une prestigieuse école de danse berlinoise. Sa plus grande préoccupation est de marier ses trois filles, Monika, Eva et Helga, à des gentlemen bien établis et de bonne famille, afin de conserver les traditions dans son école de danse “Galant”.",
+"annee": 2016,
+"duree": 90,
+"pays": [
+"DE"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2016-03-23",
+"saison": 1,
+"episode": 3
+},
+"_saisons": [
+[
+1,
+"2016-03-20",
+3
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:71663": {
 "r": {
 "id": 71663,
@@ -137155,6 +143486,43 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:71722": {
+"r": {
+"id": 71722,
+"type": "tv",
+"titre": "Cameron Black : L'Illusionniste",
+"titre_original": "Deception",
+"genres": [
+18,
+80
+],
+"langue": "en",
+"note": 7.7,
+"votes": 264,
+"affiche": "https://image.tmdb.org/t/p/w185/hmpIXlk4r78i48gGRXVx9CYGK9F.jpg",
+"resume": "Cameron Black est le plus grand illusionniste du monde. Au moins, c'est ainsi que les gens le considéraient avant que son plus grand secret ne soit révélé et que sa carrière ne soit détruite. Pire encore, Cameron a de bonnes raisons de croire que ce n'était pas un accident.",
+"annee": 2018,
+"duree": 42,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2018-05-27",
+"saison": 1,
+"episode": 13
+},
+"_saisons": [
+[
+1,
+"2018-03-11",
+13
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:71728": {
 "r": {
 "id": 71728,
@@ -137309,6 +143677,42 @@ null,
 2,
 "2020-07-19",
 8
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:71770": {
+"r": {
+"id": 71770,
+"type": "tv",
+"titre": "Maltese",
+"titre_original": "Maltese - Il Romanzo del Commissario",
+"genres": [
+80,
+18
+],
+"langue": "it",
+"note": 7.3,
+"votes": 21,
+"affiche": "https://image.tmdb.org/t/p/w185/cKfr0j34a2SaTA8Sv4ei9xmPS7k.jpg",
+"resume": "Au début des années 1970, le commissaire Dario Maltese décide de retourner à Trapani, sa ville natale, pour assister au mariage de Gianni, son meilleur ami et collègue. Malheureusement, il n’assistera jamais à la cérémonie, car son ami se fait tuer devant lui. Maltese demande à être transféré en Sicile pour enquêter…",
+"annee": 2017,
+"pays": [
+"IT"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2017-05-16",
+"saison": 1,
+"episode": 4
+},
+"_saisons": [
+[
+1,
+"2017-05-08",
+4
 ]
 ]
 },
@@ -137763,6 +144167,44 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:71967": {
+"r": {
+"id": 71967,
+"type": "tv",
+"titre": "La Forêt",
+"titre_original": "La Forêt",
+"genres": [
+80,
+18,
+9648
+],
+"langue": "fr",
+"note": 6.8,
+"votes": 201,
+"affiche": "https://image.tmdb.org/t/p/w185/4aVkC85KIWcJT6C3oSLp3pkwHKL.jpg",
+"resume": "Dans un petit village tranquille des Ardennes, une jeune fille de seize ans disparaît dans la forêt après avoir appelé sa professeure de français, en plein milieu de la nuit. Le capitaine Gaspard Deker, ancien militaire et père célibataire fraîchement arrivé, mène l’enquête avec Virginie Musso, la gendarme locale.…",
+"annee": 2017,
+"duree": 50,
+"pays": [
+"FR"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2017-06-13",
+"saison": 1,
+"episode": 6
+},
+"_saisons": [
+[
+1,
+"2017-05-30",
+6
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:71969": {
 "r": {
 "id": 71969,
@@ -138151,6 +144593,42 @@ null,
 5,
 "2022-01-14",
 40
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:72340": {
+"r": {
+"id": 72340,
+"type": "tv",
+"titre": "Les quatre filles du docteur March",
+"titre_original": "Little Women",
+"genres": [
+18
+],
+"langue": "en",
+"note": 7.2,
+"votes": 114,
+"affiche": "https://image.tmdb.org/t/p/w185/6qzMhtTyNwpaAthrAbojojfHWrs.jpg",
+"resume": "En pleine guerre de Sécession, quatre jeunes sœurs, Jo, Meg, Beth et Amy March traversent la difficile période de l'enfance à l'adolescence alors que leur père, le docteur March, est au front. Leur mère les aidera à traverser ces temps difficiles.",
+"annee": 2017,
+"duree": 60,
+"pays": [
+"GB"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2017-12-28",
+"saison": 1,
+"episode": 3
+},
+"_saisons": [
+[
+1,
+"2017-12-26",
+3
 ]
 ]
 },
@@ -139774,6 +146252,96 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:74024": {
+"r": {
+"id": 74024,
+"type": "tv",
+"titre": "Velvet Collection",
+"titre_original": "Velvet Colección",
+"genres": [
+18,
+35
+],
+"langue": "es",
+"note": 5.7,
+"votes": 23,
+"affiche": "https://image.tmdb.org/t/p/w185/wgXlnEJ1aYVEZQVyog2S3AqQKNk.jpg",
+"resume": "Ana revient en Espagne pour l'inauguration d'un nouveau magasin. Brigitte Bardot pose pour la collection de bikinis créée par Elena Pons pour Velvet.",
+"annee": 2017,
+"duree": 60,
+"pays": [
+"ES"
+],
+"statut": "Ended",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2018-09-14",
+"saison": 2,
+"episode": 10
+},
+"_saisons": [
+[
+1,
+"2017-09-22",
+10
+],
+[
+2,
+"2018-09-12",
+10
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:74125": {
+"r": {
+"id": 74125,
+"type": "tv",
+"titre": "Cédric",
+"titre_original": "Cédric",
+"genres": [
+16,
+10762
+],
+"langue": "fr",
+"note": 6.4,
+"votes": 23,
+"affiche": "https://image.tmdb.org/t/p/w185/a4ksUAAlMPznq1nwDDmOwF1tp0L.jpg",
+"resume": "Cédric Dupont, un jeune garçon impulsif âgé de 8 ans, voit sa vie basculer par l'arrivée à l'école de Chen, une petite fille chinoise dont il tombe amoureux. Sous les conseils de son pépé et de son meilleur ami Christian, il essayera de gagner son cœur, mais aussi d'avoir de meilleurs bulletins scolaires pour faire…",
+"annee": 2001,
+"duree": 13,
+"pays": [
+"BE",
+"FR"
+],
+"statut": "Ended",
+"nb_saisons": 3,
+"_dernier": {
+"date": "2010-06-18",
+"saison": 3,
+"episode": 51
+},
+"_saisons": [
+[
+1,
+"2001-12-23",
+52
+],
+[
+2,
+"2003-12-21",
+52
+],
+[
+3,
+"2009-09-30",
+52
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:74140": {
 "r": {
 "id": 74140,
@@ -140257,6 +146825,81 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:74630": {
+"r": {
+"id": 74630,
+"type": "tv",
+"titre": "Howards End",
+"titre_original": "Howards End",
+"genres": [
+18
+],
+"langue": "en",
+"note": 6.9,
+"votes": 65,
+"affiche": "https://image.tmdb.org/t/p/w185/ixhPFHnwuYZT0D9UPcE9tyZ8uNU.jpg",
+"resume": "Le changement de paysage social dans l'Angleterre du début du XXe siècle à travers le prisme de trois familles : les Schlegel, intellectuels et idéalistes, les Wilcox, riches hommes d'affaires, et les Bast, de la classe ouvrière.",
+"annee": 2017,
+"duree": 55,
+"pays": [
+"GB"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2017-12-03",
+"saison": 1,
+"episode": 4
+},
+"_saisons": [
+[
+1,
+"2017-11-12",
+4
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:74685": {
+"r": {
+"id": 74685,
+"type": "tv",
+"titre": "La Zona",
+"titre_original": "La Zona",
+"genres": [
+10759,
+80,
+18,
+9648
+],
+"langue": "es",
+"note": 6.4,
+"votes": 35,
+"affiche": "https://image.tmdb.org/t/p/w185/812wu9NJqTAthBd4M64kv1HPk5L.jpg",
+"resume": "A la suite d'un accident nucléaire dans le nord de l'Espagne, une vaste zone est condamnée pour contenir la contamination et éviter tout risque de propagation radioactive. Les survivants ont été relogés dans une nouvelle ville à 50 km de la centrale électrique. Une série de meurtres amène Hector, le chef de la…",
+"annee": 2017,
+"duree": 50,
+"pays": [
+"ES"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2017-12-14",
+"saison": 1,
+"episode": 8
+},
+"_saisons": [
+[
+1,
+"2017-10-27",
+8
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:75006": {
 "r": {
 "id": 75006,
@@ -140609,6 +147252,43 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:75666": {
+"r": {
+"id": 75666,
+"type": "tv",
+"titre": "McMafia",
+"titre_original": "McMafia",
+"genres": [
+80,
+18
+],
+"langue": "en",
+"note": 7.3,
+"votes": 247,
+"affiche": "https://image.tmdb.org/t/p/w185/jdt7RFfVCGWrNnrxeQ0Us9kGhJu.jpg",
+"resume": "McMafia nous plonge dans le monde complexe du crime organisé. Elle suit une famille russe vivant en exil à Londres et met au jour un obscur réseau de blanchisseurs de capitaux à Dubaï, de cybercriminels en Inde, d'acteurs du marché noir à Zagreb, de narcotrafiquants colombiens ou d'oligarques russes à Londres.",
+"annee": 2018,
+"duree": 55,
+"pays": [
+"GB"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2018-02-11",
+"saison": 1,
+"episode": 8
+},
+"_saisons": [
+[
+1,
+"2018-01-01",
+8
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:75758": {
 "r": {
 "id": 75758,
@@ -140741,6 +147421,43 @@ null,
 1,
 "2018-01-13",
 24
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:76177": {
+"r": {
+"id": 76177,
+"type": "tv",
+"titre": "Trust",
+"titre_original": "Trust",
+"genres": [
+80,
+18
+],
+"langue": "en",
+"note": 6.9,
+"votes": 103,
+"affiche": "https://image.tmdb.org/t/p/w185/5refQIjaOyBPuQqmrBp0C9TXPS6.jpg",
+"resume": "Trois générations de la famille de J. Paul Getty s'affrontent en 1973 alors que le petit fils de ce magnat du pétrole est kidnappé en Italie.",
+"annee": 2018,
+"pays": [
+"US",
+"GB"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2018-05-27",
+"saison": 1,
+"episode": 10
+},
+"_saisons": [
+[
+1,
+"2018-03-25",
+10
 ]
 ]
 },
@@ -141579,6 +148296,42 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:76887": {
+"r": {
+"id": 76887,
+"type": "tv",
+"titre": "The Little Drummer Girl",
+"titre_original": "The Little Drummer Girl",
+"genres": [
+18,
+10768
+],
+"langue": "en",
+"note": 7.1,
+"votes": 243,
+"affiche": "https://image.tmdb.org/t/p/w185/8Y137iEKnlBtfBWHRi7aAODdD9Z.jpg",
+"resume": "En vacances en Grèce, Charlie tombe amoureuse du séduisant Becker. Un coup de foudre dangereux, inspiré du roman de John le Carré.",
+"annee": 2018,
+"pays": [
+"GB"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2018-12-02",
+"saison": 1,
+"episode": 6
+},
+"_saisons": [
+[
+1,
+"2018-10-28",
+6
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:76892": {
 "r": {
 "id": 76892,
@@ -141859,6 +148612,42 @@ null,
 2,
 "2023-10-01",
 39
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:77555": {
+"r": {
+"id": 77555,
+"type": "tv",
+"titre": "Fariña",
+"titre_original": "Fariña",
+"genres": [
+18
+],
+"langue": "es",
+"note": 7.4,
+"votes": 77,
+"affiche": "https://image.tmdb.org/t/p/w185/rYHpGglzDjGlRtsqb2O52ktfnmW.jpg",
+"resume": "Dans les années 80, la Galice devient peu à peu la plaque tournante de la contrebande de tabac qui va approvisionner la société durant des années et faire la richesse des narco-trafiquants. Ces entrepreneurs vont entrer en contact avec les cartels colombiens et faire évoluer le trafic vers la cocaïne. Farina raconte…",
+"annee": 2018,
+"duree": 70,
+"pays": [
+"ES"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2019-06-06",
+"saison": 1,
+"episode": 10
+},
+"_saisons": [
+[
+1,
+"2018-02-28",
+10
 ]
 ]
 },
@@ -142429,6 +149218,44 @@ null,
 14,
 "2026-01-12",
 141
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:78309": {
+"r": {
+"id": 78309,
+"type": "tv",
+"titre": "Le Chalet",
+"titre_original": "Le Chalet",
+"genres": [
+80,
+9648,
+18
+],
+"langue": "fr",
+"note": 6.6,
+"votes": 102,
+"affiche": "https://image.tmdb.org/t/p/w185/xg3t4x5KeWztFA2hA9logvu7Akt.jpg",
+"resume": "Eté 2017 : Valmoline : Six habitants. Treize invités se retrouvent dans ce paisible hameau du fin fond des Hautes-Alpes. A peine ont-ils passé le pont, qu’un énorme rocher s'effondre et bloque le passage, écrasant un homme ligoté en contrebas. Le village isolé, le massacre peut commencer…",
+"annee": 2018,
+"duree": 52,
+"pays": [
+"FR"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2018-04-09",
+"saison": 1,
+"episode": 6
+},
+"_saisons": [
+[
+1,
+"2018-03-26",
+6
 ]
 ]
 },
@@ -145799,6 +152626,44 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:82744": {
+"r": {
+"id": 82744,
+"type": "tv",
+"titre": "Catch-22",
+"titre_original": "Catch-22",
+"genres": [
+35,
+18,
+10768
+],
+"langue": "en",
+"note": 7.3,
+"votes": 317,
+"affiche": "https://image.tmdb.org/t/p/w185/1huTLz8UaEeOLJNwqMKCQs76Bl5.jpg",
+"resume": "Durant la Seconde Guerre mondiale, le capitaine John Yossarian, pilote de bombardier, est envoyé en Italie et cherche à se soustraire à ses missions.",
+"annee": 2019,
+"duree": 45,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2019-05-17",
+"saison": 1,
+"episode": 6
+},
+"_saisons": [
+[
+1,
+"2019-05-17",
+6
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:82782": {
 "r": {
 "id": 82782,
@@ -146120,6 +152985,43 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:83256": {
+"r": {
+"id": 83256,
+"type": "tv",
+"titre": "Arde Madrid",
+"titre_original": "Arde Madrid",
+"genres": [
+18,
+35
+],
+"langue": "es",
+"note": 6.9,
+"votes": 50,
+"affiche": "https://image.tmdb.org/t/p/w185/mQrVjU83WYxispobGbwyaEtcF0l.jpg",
+"resume": "Madrid, 1961. Ana Mari est célibataire, boiteuse, franquiste et instructrice de la Sección Femenina. Sur ordre du dictateur Franco, elle doit aller travailler comme domestique chez Ava Gardner et l'espionner, faisant semblant d'être mariée à Manolo, un arnaqueur qui deviendra le chauffeur de l'actrice américaine.",
+"annee": 2018,
+"duree": 30,
+"pays": [
+"ES"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2018-11-08",
+"saison": 1,
+"episode": 8
+},
+"_saisons": [
+[
+1,
+"2018-11-08",
+8
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:8358": {
 "r": {
 "id": 8358,
@@ -146307,6 +153209,43 @@ null,
 2,
 "2025-04-22",
 12
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:83870": {
+"r": {
+"id": 83870,
+"type": "tv",
+"titre": "The Plot Against America",
+"titre_original": "The Plot Against America",
+"genres": [
+10765,
+18
+],
+"langue": "en",
+"note": 6.6,
+"votes": 221,
+"affiche": "https://image.tmdb.org/t/p/w185/rYz5ZvBAzp79wjgRuWpb1UgBgUM.jpg",
+"resume": "Lorsque le célèbre aviateur Charles Lindbergh battit le Président Roosevelt aux élections présidentielles de 1940, la peur s'empara des Juifs américains. Non seulement Lindbergh avait, dans son discours radiophonique à la nation, reproché aux juifs de pousser l'Amérique à entreprendre une guerre inutile avec…",
+"annee": 2020,
+"duree": 61,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2020-04-20",
+"saison": 1,
+"episode": 6
+},
+"_saisons": [
+[
+1,
+"2020-03-16",
+6
 ]
 ]
 },
@@ -146547,6 +153486,43 @@ null,
 21,
 "2026-10-16",
 24
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:84303": {
+"r": {
+"id": 84303,
+"type": "tv",
+"titre": "Jett",
+"titre_original": "Jett",
+"genres": [
+18,
+80
+],
+"langue": "en",
+"note": 6.7,
+"votes": 122,
+"affiche": "https://image.tmdb.org/t/p/w185/oVG2Cjk0qlZKpcRLMNaq5c7KWec.jpg",
+"resume": "A peine sortie de prison, Daisy \"Jett\" Kowalski, une voleuse renommée, se retrouve contrainte à reprendre du service. Des criminels aussi excentriques que dangereux sont déterminés à utiliser ses talents pour parvenir à leurs fins.",
+"annee": 2019,
+"duree": 60,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2019-08-09",
+"saison": 1,
+"episode": 9
+},
+"_saisons": [
+[
+1,
+"2019-06-14",
+9
 ]
 ]
 },
@@ -147611,6 +154587,54 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:85991": {
+"r": {
+"id": 85991,
+"type": "tv",
+"titre": "Fruits Basket",
+"titre_original": "フルーツバスケット",
+"genres": [
+16,
+18,
+10765
+],
+"langue": "ja",
+"note": 8.0,
+"votes": 189,
+"affiche": "https://image.tmdb.org/t/p/w185/wVe8vcSqpJjLib5TWer6kgkGjjM.jpg",
+"resume": "Tohru Honda pensait sa vie vouée au malheur après qu’une tragédie familiale lui impose de vivre seule dans une tente. Lorsque son modeste logis est découvert par le mystérieux clan Soma, elle se retrouve soudain à vivre avec Yuki, Kyo et Shigure Soma. Mais elle découvre rapidement que la famille cache un secret des…",
+"annee": 2019,
+"duree": 24,
+"pays": [
+"JP"
+],
+"statut": "Ended",
+"nb_saisons": 3,
+"_dernier": {
+"date": "2021-07-22",
+"saison": 3,
+"episode": 13
+},
+"_saisons": [
+[
+1,
+"2019-04-06",
+25
+],
+[
+2,
+"2020-04-07",
+25
+],
+[
+3,
+"2021-04-29",
+13
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:86031": {
 "r": {
 "id": 86031,
@@ -147661,6 +154685,46 @@ null,
 4,
 "2025-01-09",
 37
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:86163": {
+"r": {
+"id": 86163,
+"type": "tv",
+"titre": "Gentleman Jack",
+"titre_original": "Gentleman Jack",
+"genres": [
+18
+],
+"langue": "en",
+"note": 7.9,
+"votes": 210,
+"affiche": "https://image.tmdb.org/t/p/w185/hLQl8LKLXdA4gF4ArR8TXzXGRYV.jpg",
+"resume": "Située à Halifax, West Yorkshire, en 1832 et inspirée d’une étonnante histoire vraie, cette nouvelle série dramatique suit la charismatique Anne Lister tentant de raviver son patrimoine et d'épouser une riche héritière.",
+"annee": 2019,
+"pays": [
+"GB"
+],
+"statut": "Canceled",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2022-05-29",
+"saison": 2,
+"episode": 8
+},
+"_saisons": [
+[
+1,
+"2019-05-19",
+8
+],
+[
+2,
+"2022-04-10",
+8
 ]
 ]
 },
@@ -147969,6 +155033,53 @@ null,
 2,
 "2023-01-15",
 10
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:86588": {
+"r": {
+"id": 86588,
+"type": "tv",
+"titre": "Hightown",
+"titre_original": "Hightown",
+"genres": [
+18,
+80
+],
+"langue": "en",
+"note": 6.8,
+"votes": 119,
+"affiche": "https://image.tmdb.org/t/p/w185/69hornrvpKWIzBMCNzsVTZOggOw.jpg",
+"resume": "A Cape Cod, un corps est retrouvé par un agent du Service National des Pêches Maritimes, Jackie Quinones. Elle souhaite découvrir l'identité du meurtrier. Elle est aidée par le détective Ray Abruzzo du groupe de travail antidrogue, qui rêve de vengeance. Le cadavre est celui de son équipier.",
+"annee": 2020,
+"duree": 55,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 3,
+"_dernier": {
+"date": "2024-03-08",
+"saison": 3,
+"episode": 7
+},
+"_saisons": [
+[
+1,
+"2020-05-17",
+8
+],
+[
+2,
+"2021-10-17",
+10
+],
+[
+3,
+"2024-01-26",
+7
 ]
 ]
 },
@@ -148455,6 +155566,43 @@ null,
 2,
 null,
 0
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:87539": {
+"r": {
+"id": 87539,
+"type": "tv",
+"titre": "Katy Keene",
+"titre_original": "Katy Keene",
+"genres": [
+35,
+18
+],
+"langue": "en",
+"note": 8.1,
+"votes": 281,
+"affiche": "https://image.tmdb.org/t/p/w185/bUTZY7EHg9mWrORKFY4piD0PehY.jpg",
+"resume": "Katy Keene suit la vie et l’amour de quatre personnages emblématiques d’Archie Comics - dont la légende de la mode Katy Keene - alors qu’ils poursuivent leurs rêves à New York. Cette comédie musicale raconte les origines et les luttes de quatre artistes en herbe qui tentent de se faire connaître à Broadway, sur les…",
+"annee": 2020,
+"duree": 45,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2020-05-14",
+"saison": 1,
+"episode": 13
+},
+"_saisons": [
+[
+1,
+"2020-02-06",
+13
 ]
 ]
 },
@@ -149418,6 +156566,42 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:88166": {
+"r": {
+"id": 88166,
+"type": "tv",
+"titre": "La Puissance des Vaincus",
+"titre_original": "I Know This Much Is True",
+"genres": [
+18
+],
+"langue": "en",
+"note": 7.7,
+"votes": 310,
+"affiche": "https://image.tmdb.org/t/p/w185/lpZVvT6vXVthQsKYkcc0ntJmloO.jpg",
+"resume": "Le destin de deux frères jumeaux, Dominick et Thomas Birdsey, dans l'Amérique de la seconde moitié du XXème siècle.",
+"annee": 2020,
+"duree": 60,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2020-06-13",
+"saison": 1,
+"episode": 6
+},
+"_saisons": [
+[
+1,
+"2020-05-09",
+6
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:88329": {
 "r": {
 "id": 88329,
@@ -149697,6 +156881,83 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:88640": {
+"r": {
+"id": 88640,
+"type": "tv",
+"titre": "Looking for Alaska",
+"titre_original": "Looking for Alaska",
+"genres": [
+18
+],
+"langue": "en",
+"note": 7.8,
+"votes": 646,
+"affiche": "https://image.tmdb.org/t/p/w185/9Sf2xUDLU0gyJfwDvmXhIqIzgrj.jpg",
+"resume": "Miles Halter, 16 ans, n'a pas l'impression d'avoir vécu. Assoiffé d'expériences, il quitte le cocon familial pour le pensionnat de Culver Creek, lieu de tous les possibles, de toutes les premières fois. Et aussi le lieu de sa rencontre avec l'insaisissable Alaska Young, qui va changer sa vie.",
+"annee": 2019,
+"duree": 50,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2019-10-19",
+"saison": 1,
+"episode": 8
+},
+"_saisons": [
+[
+1,
+"2019-10-18",
+8
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:88989": {
+"r": {
+"id": 88989,
+"type": "tv",
+"titre": "Nine Perfect Strangers",
+"titre_original": "Nine Perfect Strangers",
+"genres": [
+18,
+9648
+],
+"langue": "en",
+"note": 6.9,
+"votes": 660,
+"affiche": "https://image.tmdb.org/t/p/w185/oOOKuQShRUV9tVSZ1F8uqLI1iCu.jpg",
+"resume": "L'histoire se déroule dans un centre de villégiature de santé et de bien-être qui promet guérison et transformation alors que neuf citadins stressés tentent de se mettre sur la voie d'une meilleure façon de vivre. Masha, la directrice du complexe, veille sur eux pendant cette retraite de 10 jours, une femme qui a…",
+"annee": 2021,
+"pays": [
+"US"
+],
+"statut": "Returning Series",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2025-07-02",
+"saison": 2,
+"episode": 8
+},
+"_saisons": [
+[
+1,
+"2021-08-18",
+8
+],
+[
+2,
+"2025-05-21",
+8
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:890": {
 "r": {
 "id": 890,
@@ -149895,6 +157156,48 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:89586": {
+"r": {
+"id": 89586,
+"type": "tv",
+"titre": "Hierro",
+"titre_original": "Hierro",
+"genres": [
+18,
+80
+],
+"langue": "es",
+"note": 7.1,
+"votes": 100,
+"affiche": "https://image.tmdb.org/t/p/w185/mPCtR4myjwWtrlEoKDn3eOZ2yDf.jpg",
+"resume": "Mutée à El Hierro, l’île la plus éloignée de l’archipel des Canaries, la juge Candela se retrouve confrontée au meurtre d’un jeune local, assassiné la veille de son mariage avec la fille de Diaz, un riche entrepreneur à la réputation sulfureuse. Ce dernier devient rapidement le principal suspect du crime. Bien que…",
+"annee": 2019,
+"duree": 50,
+"pays": [
+"ES"
+],
+"statut": "Ended",
+"nb_saisons": 2,
+"_dernier": {
+"date": "2021-03-19",
+"saison": 2,
+"episode": 6
+},
+"_saisons": [
+[
+1,
+"2019-06-07",
+8
+],
+[
+2,
+"2021-02-19",
+6
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:89641": {
 "r": {
 "id": 89641,
@@ -150049,6 +157352,42 @@ null,
 3,
 "2021-11-04",
 10
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:89905": {
+"r": {
+"id": 89905,
+"type": "tv",
+"titre": "Normal People",
+"titre_original": "Normal People",
+"genres": [
+18
+],
+"langue": "en",
+"note": 8.1,
+"votes": 1440,
+"affiche": "https://image.tmdb.org/t/p/w185/n18aJdXnJ0MgvRGAzq1riPwXFzc.jpg",
+"resume": "La relation compliquée entre Marianne et Connell depuis leurs années lycée dans une petite ville de l'ouest de l'Irlande jusqu'à leurs études universitaires au Trinity College, à Dublin. Intelligent, athlétique et populaire, Connell est troublé par Marianne, une camarade intimidante, solitaire et non moins…",
+"annee": 2020,
+"duree": 30,
+"pays": [
+"GB"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2020-04-26",
+"saison": 1,
+"episode": 12
+},
+"_saisons": [
+[
+1,
+"2020-04-26",
+12
 ]
 ]
 },
@@ -150634,6 +157973,41 @@ null,
 3,
 "2023-10-04",
 8
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:90705": {
+"r": {
+"id": 90705,
+"type": "tv",
+"titre": "Small Axe",
+"titre_original": "Small Axe",
+"genres": [
+18
+],
+"langue": "en",
+"note": 6.9,
+"votes": 96,
+"affiche": "https://image.tmdb.org/t/p/w185/qAafv0Ao1y8C2dLux9BBg6nVuc1.jpg",
+"resume": "L'histoire débute dans les années 1960 et raconte des histoires de la communauté antillaise de Londres, confrontée à un environnement souvent hostile.",
+"annee": 2020,
+"pays": [
+"GB"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2020-12-13",
+"saison": 1,
+"episode": 5
+},
+"_saisons": [
+[
+1,
+"2020-11-15",
+5
 ]
 ]
 },
@@ -154103,6 +161477,62 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:95205": {
+"r": {
+"id": 95205,
+"type": "tv",
+"titre": "The Equalizer",
+"titre_original": "The Equalizer",
+"genres": [
+80,
+18
+],
+"langue": "en",
+"note": 7.2,
+"votes": 342,
+"affiche": "https://image.tmdb.org/t/p/w185/8XwximnYwLEzsY536NecCYdVQJY.jpg",
+"resume": "Robyn McCall croyait pouvoir reprendre une vie normale. Cette ancienne agente de la CIA est cependant appelée à utiliser ses ressources considérables pour aider Jewel, une adolescente accusée de meurtre et en fuite des criminels qui l'ont piégée.",
+"annee": 2021,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 5,
+"_dernier": {
+"date": "2025-05-04",
+"saison": 5,
+"episode": 18
+},
+"_saisons": [
+[
+1,
+"2021-02-07",
+10
+],
+[
+2,
+"2021-10-10",
+18
+],
+[
+3,
+"2022-10-02",
+18
+],
+[
+4,
+"2024-02-18",
+10
+],
+[
+5,
+"2024-10-20",
+18
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:95249": {
 "r": {
 "id": 95249,
@@ -154213,6 +161643,44 @@ null,
 7,
 "2026-09-19",
 20
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:95272": {
+"r": {
+"id": 95272,
+"type": "tv",
+"titre": "Lincoln : À la poursuite du Bone collector",
+"titre_original": "Lincoln Rhyme: Hunt for the Bone Collector",
+"genres": [
+80,
+9648,
+18
+],
+"langue": "en",
+"note": 7.4,
+"votes": 150,
+"affiche": "https://image.tmdb.org/t/p/w185/vIgxUeQRtnspj0BLm3H7rawSqPK.jpg",
+"resume": "Le légendaire enquêteur et criminologiste Lincoln Rhyme, grièvement blessé lorsqu'il chassait un serial killer connu sous le sobriquet du \"Bone Collector\", est rappelé sur le terrain lorsque celui-ci réapparaît. Lincoln va alors faire équipe avec Amelia Sachs, une jeune flic qui va l'aider dans ses enquêtes à New…",
+"annee": 2020,
+"duree": 45,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2020-03-13",
+"saison": 1,
+"episode": 10
+},
+"_saisons": [
+[
+1,
+"2020-01-10",
+10
 ]
 ]
 },
@@ -154717,6 +162185,53 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:95825": {
+"r": {
+"id": 95825,
+"type": "tv",
+"titre": "Mallorca",
+"titre_original": "The Mallorca Files",
+"genres": [
+80,
+18
+],
+"langue": "en",
+"note": 6.5,
+"votes": 52,
+"affiche": "https://image.tmdb.org/t/p/w185/jrOSijpP34R1LgbRgxae2aMyzXk.jpg",
+"resume": "Détachée pour une mission de courte durée, Miranda Blake, une inspectrice anglaise, accro à son travail et sans une once d’humour, est contrainte de prolonger sa collaboration sur l’île de Majorque ; pire encore, elle se voit imposer comme partenaire Max, un flic allemand, débonnaire et jovial. Ce tandem mal assorti…",
+"annee": 2019,
+"duree": 45,
+"pays": [
+"GB"
+],
+"statut": "Returning Series",
+"nb_saisons": 3,
+"_dernier": {
+"date": "2024-08-08",
+"saison": 3,
+"episode": 8
+},
+"_saisons": [
+[
+1,
+"2019-11-25",
+10
+],
+[
+2,
+"2021-02-01",
+6
+],
+[
+3,
+"2024-08-08",
+8
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:95839": {
 "r": {
 "id": 95839,
@@ -154917,6 +162432,41 @@ null,
 },
 "t": "2026-12-17"
 },
+"tv:96237": {
+"r": {
+"id": 96237,
+"type": "tv",
+"titre": "White House Plumbers",
+"titre_original": "White House Plumbers",
+"genres": [
+18
+],
+"langue": "en",
+"note": 6.2,
+"votes": 135,
+"affiche": "https://image.tmdb.org/t/p/w185/fH1nXb8wGmlMs7eHI7BLqTgrpFT.jpg",
+"resume": "1974. E. Howard Hunt et G. Gordon Liddy plannifient un cambriolage au sein de l'immeuble du Watergate dans les locaux du Parti démocrate. Ce scandale va conduire à la démission du Président Richard Nixon.",
+"annee": 2023,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 1,
+"_dernier": {
+"date": "2023-05-29",
+"saison": 1,
+"episode": 5
+},
+"_saisons": [
+[
+1,
+"2023-05-01",
+5
+]
+]
+},
+"t": "2026-12-17"
+},
 "tv:96316": {
 "r": {
 "id": 96316,
@@ -155019,6 +162569,56 @@ null,
 7,
 null,
 6
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:96580": {
+"r": {
+"id": 96580,
+"type": "tv",
+"titre": "Resident Alien",
+"titre_original": "Resident Alien",
+"genres": [
+10765
+],
+"langue": "en",
+"note": 7.8,
+"votes": 1120,
+"affiche": "https://image.tmdb.org/t/p/w185/1kkOG8aiNkJgHNBviVHvgXoG8HR.jpg",
+"resume": "Après s'être posé en catastrophe sur Terre, un alien nommé Harry prend l'identité du docteur d'une petite ville du Colorado. Petit à petit, il s'interroge au sujet de la mission secrète qu'il est censé accomplir sur Terre, en venant même à se demander si les humains méritent d'être sauvés.",
+"annee": 2021,
+"pays": [
+"US"
+],
+"statut": "Canceled",
+"nb_saisons": 4,
+"_dernier": {
+"date": "2025-08-08",
+"saison": 4,
+"episode": 10
+},
+"_saisons": [
+[
+1,
+"2021-01-27",
+10
+],
+[
+2,
+"2022-01-26",
+16
+],
+[
+3,
+"2024-02-14",
+8
+],
+[
+4,
+"2025-06-06",
+10
 ]
 ]
 },
@@ -155490,6 +163090,57 @@ null,
 9,
 "2004-06-02",
 26
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:97085": {
+"r": {
+"id": 97085,
+"type": "tv",
+"titre": "Les enquêtes du commissaire Van der Valk",
+"titre_original": "Detective Van der Valk",
+"genres": [
+80,
+18
+],
+"langue": "en",
+"note": 6.4,
+"votes": 54,
+"affiche": "https://image.tmdb.org/t/p/w185/hXhLu31ro2O8C5vRBzLjFP4yACO.jpg",
+"resume": "Les enquêtes d'un détective néerlandais intelligent et sans vergogne qui travaille au coeur de la ville animée qu'est Amsterdam. Il résout les crimes les plus mystérieux grâce à son sens de l'observation et son flair infaillible.",
+"annee": 2020,
+"pays": [
+"NL"
+],
+"statut": "Returning Series",
+"nb_saisons": 4,
+"_dernier": {
+"date": "2025-06-13",
+"saison": 4,
+"episode": 3
+},
+"_saisons": [
+[
+1,
+"2020-01-01",
+3
+],
+[
+2,
+"2022-02-26",
+3
+],
+[
+3,
+"2023-05-06",
+3
+],
+[
+4,
+"2025-05-30",
+3
 ]
 ]
 },
@@ -156497,6 +164148,58 @@ null,
 3,
 "2009-10-29",
 17
+]
+]
+},
+"t": "2026-12-17"
+},
+"tv:99121": {
+"r": {
+"id": 99121,
+"type": "tv",
+"titre": "Walker",
+"titre_original": "Walker",
+"genres": [
+80,
+18,
+10759
+],
+"langue": "en",
+"note": 7.1,
+"votes": 410,
+"affiche": "https://image.tmdb.org/t/p/w185/9uW1W9q0zKPzPdRwIcL3eCDJsfw.jpg",
+"resume": "Reboot de la série de 1993 en se concentrant sur Walker à son retour d'années secrètes. Veuf et père de deux enfants, il commence à lutter contre le crime avec un nouveau partenaire, qui est l'une des seules femmes Rangers de l'histoire.",
+"annee": 2021,
+"pays": [
+"US"
+],
+"statut": "Ended",
+"nb_saisons": 4,
+"_dernier": {
+"date": "2024-06-26",
+"saison": 4,
+"episode": 13
+},
+"_saisons": [
+[
+1,
+"2021-01-21",
+18
+],
+[
+2,
+"2021-10-28",
+20
+],
+[
+3,
+"2022-10-06",
+18
+],
+[
+4,
+"2024-04-03",
+13
 ]
 ]
 },
