@@ -309,7 +309,8 @@ export function raisonExclusion(item, reglages) {
   const r = { ...REGLAGES_DEFAUT, ...reglages };
   const g = new Set(item.genres || []);
   if (r.exclure_animation && g.has(16)) return "animation";
-  if (r.exclure_jeunesse && (g.has(10762) || g.has(10751))) return "jeunesse";
+  // Jeunesse : séries « Enfants » seulement. Le genre Familial n'est plus exclu d'office.
+  if (r.exclure_jeunesse && g.has(10762)) return "jeunesse";
   if ((r.genres_exclus || []).some((x) => g.has(x))) return "genre";
   if (r.note_min && (item.note || 0) < r.note_min) return "note";
   if (r.duree_max && item.type === "movie" && item.duree && item.duree > r.duree_max) return "durée";
@@ -330,14 +331,32 @@ export function accessible(item, criteres) {
     || (acces.has("achat") && (item.achat || []).length > 0);
 }
 
+const LISTES_TITRES = ["a_voir", "a_revoir", "deja_vus", "pas_pour_nous"];
+
+/** Liste (parmi les quatre) qui contient le titre, ou null. */
+export function listeDuTitre(cle, masques) {
+  return LISTES_TITRES.find((l) => masques[l]?.has(cle)) || null;
+}
+
+/** Titres du catalogue dont le nom contient le texte et qui sont rangés dans une liste. */
+export function titresEnListe(items, texte, masques) {
+  const cible = normaliser(texte);
+  if (!cible) return [];
+  return items
+    .filter((i) => normaliser(`${i.titre} ${i.titre_original || ""}`).includes(cible))
+    .map((item) => ({ item, liste: listeDuTitre(cleItem(item), masques) }))
+    .filter((x) => x.liste);
+}
+
 /**
  * Filtre et trie le catalogue.
  * criteres : { texte, plateformes:Set, genres:Set de clés, origines:Set, types:Set de "movie"/"tv",
  *   acces:Set de "abo"/"location"/"achat", nouveautes:0|7|30 (jours), tri, revoir }
  * maintenant : pour les nouveautés.
  * masques : { pas_pour_nous, deja_vus, a_voir, a_revoir : Set de clés }
- * revoir : false, ou "a_voir" / "a_revoir" pour ne montrer que cette liste, sans genres
- * ni exclusions (titres choisis à la main). true vaut "a_revoir" (anciens réglages).
+ * revoir : false, ou une des quatre listes ("a_voir", "a_revoir", "deja_vus", "pas_pour_nous")
+ * pour ne montrer que cette liste, sans genres ni exclusions (titres choisis à la main).
+ * true vaut "a_revoir" (anciens réglages). Sans liste choisie, tout titre d'une liste est caché.
  */
 export function filtrerCatalogue(items, criteres, reglages, masques, maintenant = new Date()) {
   const cible = normaliser(criteres.texte);
@@ -347,10 +366,9 @@ export function filtrerCatalogue(items, criteres, reglages, masques, maintenant 
   const resultat = [];
   for (const item of items) {
     const cle = cleItem(item);
-    if (masques.pas_pour_nous.has(cle) || masques.deja_vus.has(cle)) continue;
     // Toute liste sort le titre des résultats ; une pastille ne montre que sa liste.
     const liste = criteres.revoir === true ? "a_revoir" : criteres.revoir;
-    if (!liste && (masques.a_voir?.has(cle) || masques.a_revoir?.has(cle))) continue;
+    if (!liste && listeDuTitre(cle, masques)) continue;
     if (liste) {
       if (!masques[liste]?.has(cle)) continue;
       if (!types.has(item.type)) continue;

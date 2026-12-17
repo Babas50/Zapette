@@ -77,6 +77,10 @@ test("exclusions des plateformes", () => {
   assert.equal(L.raisonExclusion(item({ duree: 170 }), { duree_max: 150 }), "durée");
   assert.equal(L.raisonExclusion(item({ type: "tv", duree: 170 }), { duree_max: 150 }), null);
   assert.equal(L.raisonExclusion(item({ genres: [16] }), { exclure_animation: false }), null);
+  // Jeunesse : séries « Enfants » seulement, le genre Familial n'est plus exclu.
+  assert.equal(L.raisonExclusion(item({ genres: [10751, 28] }), r), null);
+  assert.equal(L.raisonExclusion(item({ type: "tv", genres: [10762] }), r), "jeunesse");
+  assert.equal(L.raisonExclusion(item({ type: "tv", genres: [10762] }), { exclure_jeunesse: false }), null);
 });
 
 test("filtrage du catalogue", () => {
@@ -88,6 +92,15 @@ test("filtrage du catalogue", () => {
   assert.deepEqual(L.filtrerCatalogue(items, criteres({ revoir: "a_revoir" }), {}, masques).map((x) => x.id), [2]);
   assert.deepEqual(L.filtrerCatalogue(items, criteres({ revoir: "a_voir" }), {}, masques).map((x) => x.id), [3]);
   assert.deepEqual(L.filtrerCatalogue(items, criteres(), {}, masques).map((x) => x.id), []);
+  // Les quatre listes ont chacune leur pastille.
+  assert.deepEqual(L.filtrerCatalogue(items, criteres({ revoir: "deja_vus" }), {}, masques).map((x) => x.id), [1]);
+  assert.deepEqual(L.filtrerCatalogue(items, criteres({ revoir: "pas_pour_nous" }), {}, masques).map((x) => x.id), [4]);
+  assert.equal(L.listeDuTitre("movie:1", masques), "deja_vus");
+  assert.equal(L.listeDuTitre("movie:9", masques), null);
+  // Recherche par titre : on retrouve les titres rangés dans une liste.
+  const nommes = [item({ id: 1, titre: "Dune" }), item({ id: 5, titre: "Dune : deuxième partie" })];
+  assert.deepEqual(L.titresEnListe(nommes, "dune", masques).map((x) => [x.item.id, x.liste]), [[1, "deja_vus"]]);
+  assert.deepEqual(L.titresEnListe(nommes, "", masques), []);
   // « À revoir » : seulement cette liste, sans filtre de genre ni exclusion.
   assert.deepEqual(L.filtrerCatalogue(items, criteres({ revoir: true }), L.REGLAGES_DEFAUT, masques).map((x) => x.id), [2]);
   // Hors filtre, un titre « À revoir » disparaît des résultats comme les autres listes.
