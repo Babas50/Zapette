@@ -346,9 +346,11 @@ export function accessible(item, criteres) {
     || (acces.has("achat") && (item.achat || []).length > 0);
 }
 
-const LISTES_TITRES = ["a_voir", "a_revoir", "deja_vus", "pas_pour_nous"];
+// « suivies » : séries suivies (clés tv:id), traitées comme une cinquième liste
+// dans la Recherche. Une des quatre listes l'emporte si la série y est aussi.
+const LISTES_TITRES = ["a_voir", "a_revoir", "deja_vus", "pas_pour_nous", "suivies"];
 
-/** Liste (parmi les quatre) qui contient le titre, ou null. */
+/** Liste (parmi les quatre, ou « suivies ») qui contient le titre, ou null. */
 export function listeDuTitre(cle, masques) {
   return LISTES_TITRES.find((l) => masques[l]?.has(cle)) || null;
 }

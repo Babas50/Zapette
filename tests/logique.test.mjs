@@ -107,6 +107,12 @@ test("filtrage du catalogue", () => {
   // « Montrer aussi » : les listes cochées reviennent, avec les mêmes filtres que les autres.
   assert.deepEqual(L.filtrerCatalogue(tous, criteres({ listes: new Set(["a_voir", "deja_vus"]) }), {}, masques).map((x) => x.id), [1, 3]);
   assert.deepEqual(L.filtrerCatalogue(tous, criteres({ listes: new Set(["a_voir"]), genres: new Set(["comedie"]) }), {}, masques).map((x) => x.id), []);
+  // Séries suivies : cachées comme une cinquième liste, sauf si demandées.
+  const series = [item({ id: 8, type: "tv", votes: 2 }), item({ id: 9, type: "tv", votes: 1 })];
+  const avecSuivies = { ...sansMasque, suivies: new Set(["tv:8"]) };
+  assert.deepEqual(L.filtrerCatalogue(series, criteres(), {}, avecSuivies).map((x) => x.id), [9]);
+  assert.deepEqual(L.filtrerCatalogue(series, criteres({ listes: new Set(["suivies"]) }), {}, avecSuivies).map((x) => x.id), [8, 9]);
+  assert.equal(L.listeDuTitre("tv:8", { ...avecSuivies, a_voir: new Set(["tv:8"]) }), "a_voir");
   assert.equal(L.listeDuTitre("movie:1", masques), "deja_vus");
   assert.equal(L.listeDuTitre("movie:9", masques), null);
   // Recherche par titre : on retrouve les titres rangés dans une liste.

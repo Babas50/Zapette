@@ -9,6 +9,14 @@ import {
 import { chargement, e, erreurDonnees, feuille, html, icone, image, pied, toast } from "../ui.js";
 
 const PAR_PAGE = 30;
+// Listes du filtre « Mes listes » : les quatre listes, puis les séries suivies.
+const LISTES_FILTRE = [...LISTES_ORDRE, "suivies"];
+const NOMS_FILTRE = { ...NOMS_LISTES, suivies: "Séries suivies" };
+
+/** Listes de titres et séries suivies (clés tv:id), pour filtrer la Recherche. */
+function masquesRecherche() {
+  return { ...masques(), suivies: new Set(preferences().series_suivies.map((s) => `tv:${s.id}`)) };
+}
 let depuisRecherche = false; // la page Filtres a été ouverte depuis la Recherche (retour arrière possible)
 
 function criteres(catalogue) {
@@ -24,7 +32,7 @@ function criteres(catalogue) {
     acces: new Set(c.acces || ["abo"]),
     nouveautes: [7, 30].includes(c.nouveautes) ? c.nouveautes : 0,
     tri: c.tri || "populaire",
-    listes: new Set((c.listes || []).filter((l) => LISTES_ORDRE.includes(l))),
+    listes: new Set((c.listes || []).filter((l) => LISTES_FILTRE.includes(l))),
   };
 }
 
@@ -78,7 +86,7 @@ function resumeFiltres(c, catalogue) {
   if (r.duree_max) t.push(`${duree(r.duree_max)} max`);
   if (!memes(c.genres, new Set(GENRES_DEFAUT))) t.push("Genres modifiés");
   else t.push("Sans animation");
-  if (c.listes.size) t.push(`Avec ${[...c.listes].map((l) => NOMS_LISTES[l]).join(", ")}`);
+  if (c.listes.size) t.push(`Avec ${LISTES_FILTRE.filter((l) => c.listes.has(l)).map((l) => NOMS_FILTRE[l]).join(", ")}`);
   return t;
 }
 
@@ -196,14 +204,14 @@ export async function recherche(page) {
 
   function dessinerResultats() {
     const r = preferences().reglages;
-    const liste = filtrerCatalogue(catalogue.items, c, r, masques());
+    const liste = filtrerCatalogue(catalogue.items, c, r, masquesRecherche());
     // Titres cherchés mais rangés dans une liste cachée : on dit où ils sont.
-    const enListe = c.texte ? titresEnListe(catalogue.items, c.texte, masques()).filter((x) => !c.listes.has(x.liste)) : [];
+    const enListe = c.texte ? titresEnListe(catalogue.items, c.texte, masquesRecherche()).filter((x) => !c.listes.has(x.liste)) : [];
     const ligneListes = enListe.length
-      ? ` Dans vos listes : ${enListe.slice(0, 3).map((x) => `« ${e(x.item.titre)} » (${e(NOMS_LISTES[x.liste])})`).join(", ")}${enListe.length > 3 ? ` et ${enListe.length - 3} autre${enListe.length > 4 ? "s" : ""}` : ""} : voir l'onglet Mes listes.`
+      ? ` Dans vos listes : ${enListe.slice(0, 3).map((x) => `« ${e(x.item.titre)} » (${e(NOMS_FILTRE[x.liste])})`).join(", ")}${enListe.length > 3 ? ` et ${enListe.length - 3} autre${enListe.length > 4 ? "s" : ""}` : ""} : voir l'onglet Mes listes.`
       : "";
-    const montrees = LISTES_ORDRE.filter((l) => c.listes.has(l)).map((l) => NOMS_LISTES[l]);
-    page.querySelector(".rappel").innerHTML = `${montrees.length ? `Vos listes ${e(montrees.join(", "))} sont incluses.` : "Les titres de vos listes sont cachés."} ${liste.length} résultat${liste.length > 1 ? "s" : ""}.${ligneListes}${c.texte ? " La recherche par titre ignore les genres, sauf ceux marqués ⊘." : ""}`;
+    const montrees = LISTES_FILTRE.filter((l) => c.listes.has(l)).map((l) => NOMS_FILTRE[l]);
+    page.querySelector(".rappel").innerHTML = `${montrees.length ? `Inclus dans les résultats : ${e(montrees.join(", "))}.` : "Les titres de vos listes et vos séries suivies sont cachés."} ${liste.length} résultat${liste.length > 1 ? "s" : ""}.${ligneListes}${c.texte ? " La recherche par titre ignore les genres, sauf ceux marqués ⊘." : ""}`;
 
     resultats.innerHTML = "";
     if (!liste.length) {
@@ -230,7 +238,7 @@ export async function recherche(page) {
         <div class="meta">${e(ligneInfos(item))}${item.note ? ` · ${e(item.note.toFixed(1))}` : ""}</div>
         ${etat ? `<div class="meta">${item.nb_saisons ? `${e(item.nb_saisons)} saison${item.nb_saisons > 1 ? "s" : ""} · ` : ""}${e(etat.ligne)}</div>` : ""}
         ${c.nouveautes && arriveeSur(item, c.plateformes) ? `<div class="meta">${e(ligneArrivee(item, catalogue))}</div>` : ""}</button>
-        <div class="etiquettes">${l ? `<span class="etiquette accent">${e(NOMS_LISTES[l])}</span>` : ""}${etiquettesAcces(item, catalogue, c.acces, c.plateformes)}</div>
+        <div class="etiquettes">${l ? `<span class="etiquette accent">${e(NOMS_LISTES[l])}</span>` : ""}${item.type === "tv" && suivie(item.id) ? '<span class="etiquette accent">Suivie</span>' : ""}${etiquettesAcces(item, catalogue, c.acces, c.plateformes)}</div>
         <div class="actions compactes">${boutonsListes(item, false)}</div>
       </div>
     </div>`);
@@ -240,7 +248,7 @@ export async function recherche(page) {
         const ajoute = basculerMasque(b.dataset.a, item);
         toast(messageListe(b.dataset.a, ajoute, item));
         // La carte quitte les résultats si le titre entre dans une liste cachée.
-        const maintenant = listeDe(item);
+        const maintenant = listeDe(item) || (item.type === "tv" && suivie(item.id) ? "suivies" : null);
         if (maintenant && !c.listes.has(maintenant)) el.remove();
         else el.replaceWith(carte(item));
         return;
@@ -313,8 +321,8 @@ export async function filtres(page) {
     <h2>4. Mes listes</h2>
     <div class="groupe groupe-filtres">
       ${intitule("Montrer aussi dans les résultats")}
-      <div class="cases" style="padding:0">${LISTES_ORDRE.map((l) => `<label class="case"><input type="checkbox" data-liste="${l}" ${c.listes.has(l) ? "checked" : ""}> ${e(NOMS_LISTES[l])} <span class="doux">${preferences().masques[l].length}</span></label>`).join("")}</div>
-      <p class="note">Rien de coché par défaut : vos listes restent hors des résultats. Un titre affiché porte le nom de sa liste. Les listes se consultent dans l'onglet Mes listes.</p>
+      <div class="cases" style="padding:0">${LISTES_FILTRE.map((l) => `<label class="case"><input type="checkbox" data-liste="${l}" ${c.listes.has(l) ? "checked" : ""}> ${e(NOMS_FILTRE[l])} <span class="doux">${l === "suivies" ? preferences().series_suivies.length : preferences().masques[l].length}</span></label>`).join("")}</div>
+      <p class="note">Rien de coché par défaut : vos listes et vos séries suivies restent hors des résultats. Un titre affiché porte le nom de sa liste, ou « Suivie ». Tout se consulte dans l'onglet Mes listes.</p>
     </div>
     <div class="barre-bas"><button class="bouton" data-reinitialiser>Réinitialiser</button><button class="bouton plein" data-voir></button></div>`;
 
@@ -322,7 +330,7 @@ export async function filtres(page) {
   page.querySelector("[data-duree]").value = String(r.duree_max || 0);
   const voir = page.querySelector("[data-voir]");
   const compter = () => {
-    const n = filtrerCatalogue(catalogue.items, { ...c, texte: "" }, preferences().reglages, masques()).length;
+    const n = filtrerCatalogue(catalogue.items, { ...c, texte: "" }, preferences().reglages, masquesRecherche()).length;
     voir.textContent = `Voir ${n} résultat${n > 1 ? "s" : ""}`;
   };
   const basculer = (ensemble, v, b) => {
