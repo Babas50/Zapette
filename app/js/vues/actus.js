@@ -1,6 +1,6 @@
 // Onglet « Actus » : sorties en salles en France et articles (titre et lien vers le site d'origine).
-import { donnees, local, preferences, sauverLocal } from "../etat.js";
-import { REGLAGES_DEFAUT, dateFr, heureParis, ilYa, jourParis } from "../logique.js";
+import { donnees, genresRecherche, local, sauverLocal } from "../etat.js";
+import { dateFr, heureParis, ilYa, jourParis } from "../logique.js";
 import { chargement, e, erreurDonnees, feuille, html, icone, image, pied } from "../ui.js";
 
 const MAX_SALLES = 8;
@@ -14,13 +14,10 @@ const RUBRIQUES = [
   { cle: "series", nom: "Séries" },
 ];
 
-// Les sorties en salles suivent les mêmes exclusions que la recherche
-// (genres TMDB en toutes lettres ici).
+// Les sorties en salles suivent le genre Animation des filtres de la Recherche
+// (genres TMDB en toutes lettres ici). Familial n'est pas exclu.
 function exclu(f) {
-  const r = { ...REGLAGES_DEFAUT, ...preferences().reglages };
-  const g = new Set(f.genres || []);
-  // Le genre Familial n'est plus exclu ; « Enfants » n'existe que pour les séries.
-  return r.exclure_animation && g.has("Animation");
+  return !genresRecherche().has("animation") && (f.genres || []).includes("Animation");
 }
 
 function ficheFilm(f) {

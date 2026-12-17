@@ -230,6 +230,10 @@ export function rechercherTnt(index, { texte = "", chaine = "", jour = "", famil
 // ------------------------------------------------------------ catalogue plateformes
 
 // Genres proposés dans la recherche, avec les identifiants TMDB films et séries.
+// Genres de la Recherche, une seule liste. Un titre apparaît s'il a au moins un genre
+// coché. Les genres « bloquants » font exception : décochés, ils cachent le titre
+// même s'il a aussi un genre coché (un film d'animation de science-fiction).
+// Séries : TMDB regroupe Action et aventure (10759), SF et fantastique (10765).
 export const GENRES = [
   { cle: "action", nom: "Action", ids: [28, 10759], defaut: true },
   { cle: "aventure", nom: "Aventure", ids: [12, 10759], defaut: true },
@@ -238,14 +242,23 @@ export const GENRES = [
   { cle: "policier", nom: "Policier", ids: [80], defaut: true },
   { cle: "drame", nom: "Drame", ids: [18], defaut: true },
   { cle: "comedie", nom: "Comédie", ids: [35], defaut: true },
-  { cle: "thriller", nom: "Thriller", ids: [53, 9648], defaut: false },
+  { cle: "thriller", nom: "Thriller et mystère", ids: [53, 9648], defaut: false },
   { cle: "guerre", nom: "Guerre", ids: [10752, 10768], defaut: false },
   { cle: "histoire", nom: "Historique", ids: [36], defaut: false },
   { cle: "western", nom: "Western", ids: [37], defaut: false },
   { cle: "horreur", nom: "Horreur", ids: [27], defaut: false },
   { cle: "romance", nom: "Romance", ids: [10749], defaut: false },
   { cle: "documentaire", nom: "Documentaire", ids: [99], defaut: false },
+  { cle: "familial", nom: "Familial", ids: [10751], defaut: false },
+  { cle: "feuilleton", nom: "Feuilleton", ids: [10766], defaut: false },
+  { cle: "musique", nom: "Musique", ids: [10402], defaut: false },
+  { cle: "telefilm", nom: "Téléfilm", ids: [10770], defaut: false },
+  { cle: "animation", nom: "Animation", ids: [16], defaut: false, bloquant: true },
+  { cle: "enfants", nom: "Séries pour enfants", ids: [10762], defaut: false, bloquant: true },
+  { cle: "telerealite", nom: "Téléréalité", ids: [10764], defaut: false, bloquant: true },
+  { cle: "talkshow", nom: "Talk-show et info", ids: [10767, 10763], defaut: false, bloquant: true },
 ];
+export const GENRES_DEFAUT = GENRES.filter((g) => g.defaut).map((g) => g.cle);
 
 // Noms des genres TMDB (films et séries), pour l'affichage et les exclusions.
 export const NOMS_GENRES = {
@@ -256,16 +269,6 @@ export const NOMS_GENRES = {
   10765: "SF et fantastique", 10766: "Feuilleton", 10767: "Talk-show", 10768: "Guerre et politique",
 };
 
-export const GENRES_EXCLUS_POSSIBLES = [16, 10751, 10762, 10764, 10767, 10766, 10763, 10402, 27, 99, 10749];
-
-export const ORIGINES = [
-  { cle: "FR", nom: "France" },
-  { cle: "US", nom: "États-Unis" },
-  { cle: "GB", nom: "Royaume-Uni" },
-  { cle: "EU", nom: "Europe" },
-  { cle: "AUTRE", nom: "Autres pays" },
-];
-const EUROPE = new Set(["BE", "CH", "LU", "DE", "AT", "IT", "ES", "PT", "NL", "DK", "SE", "NO", "FI", "IS", "IE", "PL", "CZ", "SK", "HU", "RO", "BG", "GR", "HR", "SI", "RS", "EE", "LV", "LT", "UA", "MT", "CY"]);
 
 // Filtres propres aux plateformes de streaming.
 export const TYPES = [{ cle: "movie", nom: "Films" }, { cle: "tv", nom: "Séries" }];
@@ -278,40 +281,52 @@ export const NOUVEAUTES = [{ v: 0, nom: "Tout le catalogue" }, { v: 7, nom: "Arr
 export const NOTES = [0, 5, 5.5, 6, 6.5, 7, 7.5, 8];
 export const noteFr = (n) => (n ? `${String(n).replace(".", ",")} et plus` : "Pas de minimum");
 
-export function originesDe(item) {
-  const pays = item.pays || [];
-  const o = new Set();
-  for (const p of pays) {
-    if (p === "FR") o.add("FR");
-    else if (p === "US") o.add("US");
-    else if (p === "GB") o.add("GB");
-    else if (EUROPE.has(p)) o.add("EU");
-    else o.add("AUTRE");
-  }
-  if (!o.size) o.add("AUTRE");
-  return o;
-}
-
 export const PAYS_COURTS = { FR: "France", US: "US", GB: "UK", BE: "Belgique", DE: "Allemagne", ES: "Espagne", IT: "Italie", CA: "Canada", DK: "Danemark", SE: "Suède", NO: "Norvège" };
 
 export const REGLAGES_DEFAUT = {
-  exclure_animation: true,
-  exclure_jeunesse: true,
-  genres_exclus: [10764, 10767, 10766],
   note_min: 6.5,
   duree_max: 0,
 };
+export const DUREES = [{ v: 0, nom: "Pas de maximum" }, { v: 105, nom: "1 h 45" }, { v: 120, nom: "2 h" }, { v: 150, nom: "2 h 30" }, { v: 180, nom: "3 h" }];
+
+// Anciens réglages (avant la fusion des genres dans la Recherche) : encore lus
+// dans les sauvegardes pour être convertis par migrerGenres.
+const ANCIENS_REGLAGES = { exclure_animation: true, exclure_jeunesse: true, genres_exclus: [10764, 10767, 10766] };
+
+/**
+ * Convertit les anciens réglages (interrupteurs animation et jeunesse, genres exclus)
+ * en genres cochés de la Recherche. anciensGenres : clés cochées avant, ou rien.
+ */
+export function migrerGenres(anciensGenres, reglages = {}) {
+  const r = { ...ANCIENS_REGLAGES, ...reglages };
+  const exclus = new Set(Array.isArray(r.genres_exclus) ? r.genres_exclus : []);
+  const connus = new Set(GENRES.map((g) => g.cle));
+  const coches = new Set((Array.isArray(anciensGenres) ? anciensGenres : GENRES_DEFAUT).filter((k) => connus.has(k)));
+  // Un genre exclu à la main n'est plus coché.
+  for (const g of GENRES) if (!g.bloquant && g.ids.some((id) => exclus.has(id)) && g.ids.every((id) => exclus.has(id) || [10759, 10765, 10768].includes(id))) coches.delete(g.cle);
+  if (r.exclure_animation === false && !exclus.has(16)) coches.add("animation");
+  if (r.exclure_jeunesse === false && !exclus.has(10762)) coches.add("enfants");
+  if (!exclus.has(10764)) coches.add("telerealite");
+  if (!exclus.has(10767) && !exclus.has(10763)) coches.add("talkshow");
+  return GENRES.map((g) => g.cle).filter((k) => coches.has(k));
+}
 
 export function cleItem(item) { return `${item.type}:${item.id}`; }
 
-/** Raison pour laquelle un titre est écarté par les exclusions, ou null. */
-export function raisonExclusion(item, reglages) {
-  const r = { ...REGLAGES_DEFAUT, ...reglages };
+/** Genre bloquant décoché que porte le titre (son objet GENRES), ou null. */
+export function genreBloque(item, genresCoches) {
   const g = new Set(item.genres || []);
-  if (r.exclure_animation && g.has(16)) return "animation";
-  // Jeunesse : séries « Enfants » seulement. Le genre Familial n'est plus exclu d'office.
-  if (r.exclure_jeunesse && g.has(10762)) return "jeunesse";
-  if ((r.genres_exclus || []).some((x) => g.has(x))) return "genre";
+  return GENRES.find((x) => x.bloquant && !genresCoches.has(x.cle) && x.ids.some((id) => g.has(id))) || null;
+}
+
+/**
+ * Raison pour laquelle un titre est écarté (genre bloquant décoché, note, durée), ou null.
+ * genresCoches : Set des clés de genres cochées (défaut : genres par défaut).
+ */
+export function raisonExclusion(item, reglages, genresCoches = new Set(GENRES_DEFAUT)) {
+  const r = { ...REGLAGES_DEFAUT, ...reglages };
+  const bloque = genreBloque(item, genresCoches);
+  if (bloque) return bloque.nom.toLowerCase();
   if (r.note_min && (item.note || 0) < r.note_min) return "note";
   if (r.duree_max && item.type === "movie" && item.duree && item.duree > r.duree_max) return "durée";
   return null;
@@ -350,13 +365,12 @@ export function titresEnListe(items, texte, masques) {
 
 /**
  * Filtre et trie le catalogue.
- * criteres : { texte, plateformes:Set, genres:Set de clés, origines:Set, types:Set de "movie"/"tv",
- *   acces:Set de "abo"/"location"/"achat", nouveautes:0|7|30 (jours), tri, revoir }
+ * criteres : { texte, plateformes:Set, genres:Set de clés, types:Set de "movie"/"tv",
+ *   acces:Set de "abo"/"location"/"achat", nouveautes:0|7|30 (jours), tri, listes:Set }
  * maintenant : pour les nouveautés.
  * masques : { pas_pour_nous, deja_vus, a_voir, a_revoir : Set de clés }
- * revoir : false, ou une des quatre listes ("a_voir", "a_revoir", "deja_vus", "pas_pour_nous")
- * pour ne montrer que cette liste, sans genres ni exclusions (titres choisis à la main).
- * true vaut "a_revoir" (anciens réglages). Sans liste choisie, tout titre d'une liste est caché.
+ * listes : listes dont les titres sont montrés aussi (« Montrer aussi dans les résultats ») ;
+ * les titres des autres listes sont cachés. Ils passent alors les mêmes filtres que les autres.
  */
 export function filtrerCatalogue(items, criteres, reglages, masques, maintenant = new Date()) {
   const cible = normaliser(criteres.texte);
@@ -366,15 +380,8 @@ export function filtrerCatalogue(items, criteres, reglages, masques, maintenant 
   const resultat = [];
   for (const item of items) {
     const cle = cleItem(item);
-    // Toute liste sort le titre des résultats ; une pastille ne montre que sa liste.
-    const liste = criteres.revoir === true ? "a_revoir" : criteres.revoir;
-    if (!liste && listeDuTitre(cle, masques)) continue;
-    if (liste) {
-      if (!masques[liste]?.has(cle)) continue;
-      if (!types.has(item.type)) continue;
-      resultat.push(item);
-      continue;
-    }
+    const liste = listeDuTitre(cle, masques);
+    if (liste && !criteres.listes?.has(liste)) continue;
     if (!types.has(item.type)) continue;
     if (depuis) {
       // Nouveautés : arrivées sur une plateforme d'abonnement cochée.
@@ -383,9 +390,9 @@ export function filtrerCatalogue(items, criteres, reglages, masques, maintenant 
     } else if (!accessible(item, criteres)) continue;
     if (cible) {
       if (!normaliser(`${item.titre} ${item.titre_original || ""}`).includes(cible)) continue;
-    } else if (idsGenres.size && !(item.genres || []).some((x) => idsGenres.has(x))) continue;
-    if (criteres.origines.size < ORIGINES.length && ![...originesDe(item)].some((o) => criteres.origines.has(o))) continue;
-    if (raisonExclusion(item, reglages)) continue;
+    } else if (!(item.genres || []).some((x) => idsGenres.has(x))) continue;
+    // Genres bloquants décochés, note et durée : même pour une recherche par titre.
+    if (raisonExclusion(item, reglages, criteres.genres)) continue;
     resultat.push(item);
   }
   const tris = {
@@ -494,8 +501,9 @@ export function lireSauvegarde(texte) {
   const reglages = {};
   if (objet(p.reglages)) {
     for (const [k, v] of Object.entries(p.reglages)) {
-      if (!(k in REGLAGES_DEFAUT)) continue;
-      const attendu = REGLAGES_DEFAUT[k];
+      const modeles = { ...ANCIENS_REGLAGES, ...REGLAGES_DEFAUT };
+      if (!(k in modeles)) continue;
+      const attendu = modeles[k];
       if (Array.isArray(attendu) ? Array.isArray(v) && v.every(Number.isInteger) : typeof v === typeof attendu) reglages[k] = v;
     }
   }
