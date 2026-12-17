@@ -38,10 +38,14 @@ function nomPlateforme(catalogue, id) {
   return [...catalogue.plateformes, ...(catalogue.boutiques || [])].find((p) => p.id === id)?.nom || "";
 }
 
-/** Étiquettes de disponibilité : abonnement (menthe), puis location et achat si demandés. */
-function etiquettesAcces(item, catalogue, acces = new Set(["abo", "location", "achat"])) {
+/**
+ * Étiquettes de disponibilité : abonnement (menthe), puis location et achat si demandés.
+ * Inutile de louer ce qui est inclus dans un abonnement coché : location et achat sont alors tus.
+ */
+function etiquettesAcces(item, catalogue, acces = new Set(["abo", "location", "achat"]), abonnements = null) {
   const abo = (item.plateformes || []).map((p) => `<span class="etiquette menthe">${e(nomPlateforme(catalogue, p))}</span>`);
-  const boutiques = (mode, nom) => (acces.has(mode) && (item[mode] || []).length
+  const inclus = abonnements && (item.plateformes || []).some((p) => abonnements.has(p));
+  const boutiques = (mode, nom) => (!inclus && acces.has(mode) && (item[mode] || []).length
     ? [`<span class="etiquette">${nom} : ${e(item[mode].map((p) => nomPlateforme(catalogue, p)).join(", "))}</span>`] : []);
   return [...abo, ...boutiques("location", "Location"), ...boutiques("achat", "Achat")].join("");
 }
@@ -257,7 +261,7 @@ export async function recherche(page) {
         <div class="meta">${e(ligneInfos(item))}${item.note ? ` · ${e(item.note.toFixed(1))}` : ""}</div>
         ${etat ? `<div class="meta">${item.nb_saisons ? `${e(item.nb_saisons)} saison${item.nb_saisons > 1 ? "s" : ""} · ` : ""}${e(etat.ligne)}</div>` : ""}
         ${c.nouveautes && arriveeSur(item, c.plateformes) ? `<div class="meta">${e(ligneArrivee(item, catalogue))}</div>` : ""}</button>
-        <div class="etiquettes">${etiquettesAcces(item, catalogue, c.acces)}</div>
+        <div class="etiquettes">${etiquettesAcces(item, catalogue, c.acces, c.plateformes)}</div>
         <div class="actions compactes">${boutonsListes(item, false)}</div>
       </div>
     </div>`);
