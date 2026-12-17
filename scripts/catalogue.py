@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Catalogue des plateformes et suivi des séries pour Zapette.
 
-Lit config/zapette.json (plateformes couvertes) et produit :
-- data/catalogue.json   films et séries disponibles en abonnement en France
-                        sur les plateformes choisies (source : TMDB, données
-                        de disponibilité fournies à TMDB par JustWatch) ;
+Lit config/zapette.json (plateformes d'abonnement et boutiques de location
+ou d'achat couvertes) et produit :
+- data/catalogue.json   films et séries disponibles en France : en abonnement
+                        sur les plateformes choisies, en location ou à l'achat
+                        dans les boutiques choisies (source : TMDB, données de
+                        disponibilité fournies à TMDB par JustWatch) ;
 - data/series.json      état de chaque série connue (en cours, annoncée,
                         en attente, annulée, terminée) : séries des
                         plateformes, plus les séries populaires, en cours
@@ -13,7 +15,10 @@ Lit config/zapette.json (plateformes couvertes) et produit :
                         le téléphone ;
 - data/fournisseurs.json liste des services connus de TMDB pour la France,
                         pour proposer d'en ajouter un dans l'appli ;
-- data/cache-catalogue.json cache des fiches TMDB.
+- data/cache-catalogue.json cache des fiches TMDB ;
+- data/arrivees.json    date à laquelle Zapette a vu chaque titre arriver sur
+                        chaque plateforme d'abonnement, pour le filtre
+                        « Nouveautés ». TMDB ne donne pas cette date.
 
 Le fichier précédent reste en place si TMDB échoue trop.
 Uniquement la bibliothèque standard de Python (3.10 ou plus).
@@ -44,6 +49,15 @@ RACINE = Path(__file__).resolve().parent.parent
 # Découverte : pages de 20 résultats par plateforme et par type.
 PAGES_POPULAIRES = 10
 PAGES_RECENTES = 3
+# Boutiques (location, achat) : moins de pages, par boutique, type et mode.
+PAGES_BOUTIQUE_POPULAIRES = 5
+PAGES_BOUTIQUE_RECENTES = 2
+# Modes d'accès : clé publiée -> valeur TMDB de with_watch_monetization_types.
+MODES = {"abo": "flatrate", "location": "rent", "achat": "buy"}
+# Nouveautés : un titre disparu des relevés plus longtemps que ceci et qui
+# revient compte comme une nouvelle arrivée ; arrivées publiées sur 30 jours.
+OUBLI_JOURS = 90
+NOUVEAUTE_JOURS = 30
 VOTES_MINIMUM = {"movie": 50, "tv": 20}
 # Séries suivies possibles hors plateformes : (chemin, paramètres, pages).
 SERIES_EN_PLUS = [
@@ -58,18 +72,6 @@ CACHE_SERIE = 1
 
 RESUME_MAX = 320
 WORKERS = 8
-
-# Mots-clés TMDB qui signalent un contenu pour adolescents. Imparfait :
-# il n'existe pas de critère fiable, d'où les titres masqués.
-MOTS_CLES_ADOS = {
-    "high school", "teenager", "teen drama", "teen comedy", "teen movie",
-    "coming of age", "teenage girl", "teenage boy", "high school student",
-    "teen romance", "young adult", "based on young adult novel", "teenage romance",
-    "teen horror", "teen series", "teen", "teenage protagonist",
-}
-
-# Langues d'origine considérées comme « asiatiques » pour l'exclusion.
-LANGUES_ASIATIQUES = {"ja", "ko", "zh", "cn", "th", "hi", "ta", "te", "ml", "kn", "tl", "id", "vi", "ms", "bn", "mr"}
 
 
 # ---------------------------------------------------------------- outils
@@ -157,25 +159,27 @@ def resoudre_plateformes(noms: list[str], connus: list[dict]) -> list[dict]:
     return resultat
 
 
-def decouvrir(client: tmdb_api.Client, plateformes: list[dict]) -> dict[str, set[int]]:
-    """Clés 'movie:603' -> ensemble des plateformes qui les proposent."""
-    trouves: dict[str, set[int]] = {}
+def decouvrir(client: tmdb_api.Client, plateformes: list[dict], boutiques: list[dict] = ()) -> dict[str, dict[str, set[int]]]:
+    """Clés 'movie:603' -> {mode: services qui le proposent}, modes abo, location, achat."""
+    trouves: dict[str, dict[str, set[int]]] = {}
     taches = []
-    for p in plateformes:
-        for genre in ("movie", "tv"):
-            tri_recent = "primary_release_date.desc" if genre == "movie" else "first_air_date.desc"
-            for page in range(1, PAGES_POPULAIRES + 1):
-                taches.append((p["id"], genre, "popularity.desc", page))
-            for page in range(1, PAGES_RECENTES + 1):
-                taches.append((p["id"], genre, tri_recent, page))
+    for genre in ("movie", "tv"):
+        tri_recent = "primary_release_date.desc" if genre == "movie" else "first_air_date.desc"
+        for p in plateformes:
+            taches += [(p["id"], genre, "abo", "popularity.desc", page) for page in range(1, PAGES_POPULAIRES + 1)]
+            taches += [(p["id"], genre, "abo", tri_recent, page) for page in range(1, PAGES_RECENTES + 1)]
+        for b in boutiques:
+            for mode in ("location", "achat"):
+                taches += [(b["id"], genre, mode, "popularity.desc", page) for page in range(1, PAGES_BOUTIQUE_POPULAIRES + 1)]
+                taches += [(b["id"], genre, mode, tri_recent, page) for page in range(1, PAGES_BOUTIQUE_RECENTES + 1)]
 
     def une(tache):
-        pid, genre, tri, page = tache
+        pid, genre, mode, tri, page = tache
         params = {
             "language": "fr-FR",
             "watch_region": "FR",
             "with_watch_providers": pid,
-            "with_watch_monetization_types": "flatrate",
+            "with_watch_monetization_types": MODES[mode],
             "sort_by": tri,
             "page": page,
             "vote_count.gte": VOTES_MINIMUM[genre],
@@ -187,20 +191,59 @@ def decouvrir(client: tmdb_api.Client, plateformes: list[dict]) -> dict[str, set
         if genre == "tv" and tri.startswith("first"):
             params["first_air_date.lte"] = aujourdhui
         reponse = client.get(f"/discover/{genre}", **params)
-        return pid, genre, [r["id"] for r in reponse.get("results") or []]
+        return pid, genre, mode, [r["id"] for r in reponse.get("results") or []]
 
     with cf.ThreadPoolExecutor(WORKERS) as pool:
         for futur in cf.as_completed([pool.submit(une, t) for t in taches]):
             try:
-                pid, genre, ids = futur.result()
+                pid, genre, mode, ids = futur.result()
             except tmdb_api.CleRefusee:
                 raise
             except RuntimeError as e:
                 print(f"Avertissement : {e}", file=sys.stderr)
                 continue
             for i in ids:
-                trouves.setdefault(f"{genre}:{i}", set()).add(pid)
+                trouves.setdefault(f"{genre}:{i}", {}).setdefault(mode, set()).add(pid)
     return trouves
+
+
+def suivre_arrivees(ancien: dict | None, trouves: dict[str, dict[str, set[int]]], aujourdhui: dt.date) -> dict:
+    """Met à jour les relevés d'arrivée sur les plateformes d'abonnement.
+
+    Format : {"debut": date du premier relevé, "titres": {cle: {pid: [arrivée, dernier vu]}}}.
+    Au premier relevé, tout ce qui est déjà là a une arrivée inconnue (null) :
+    rien n'est une nouveauté. Ensuite, un titre jamais vu, ou absent depuis
+    plus de OUBLI_JOURS, prend la date du jour. Un titre qui sort quelques
+    jours du classement de popularité puis revient garde sa date.
+    """
+    jour = aujourdhui.isoformat()
+    premier = not ancien or "titres" not in ancien
+    titres: dict = {} if premier else {k: dict(v) for k, v in ancien["titres"].items()}
+    for cle, modes in trouves.items():
+        for pid in modes.get("abo", ()):
+            pid = str(pid)
+            entree = titres.setdefault(cle, {})
+            avant = entree.get(pid)
+            absent = avant and (aujourdhui - dt.date.fromisoformat(avant[1])).days > OUBLI_JOURS
+            if avant is None or absent:
+                entree[pid] = [None if premier else jour, jour]
+            else:
+                entree[pid] = [avant[0], jour]
+    # Oubli des titres disparus depuis longtemps.
+    limite = (aujourdhui - dt.timedelta(days=OUBLI_JOURS)).isoformat()
+    for cle in list(titres):
+        titres[cle] = {pid: v for pid, v in titres[cle].items() if v[1] >= limite}
+        if not titres[cle]:
+            del titres[cle]
+    return {"debut": jour if premier else ancien.get("debut", jour), "titres": titres}
+
+
+def arrivees_recentes(releves: dict, cle: str, presents: set[int], aujourdhui: dt.date) -> dict[str, str]:
+    """{plateforme: date d'arrivée} des NOUVEAUTE_JOURS derniers jours, pour un titre présent."""
+    limite = (aujourdhui - dt.timedelta(days=NOUVEAUTE_JOURS)).isoformat()
+    entree = releves["titres"].get(cle, {})
+    return {str(p): entree[str(p)][0] for p in sorted(presents)
+            if str(p) in entree and entree[str(p)][0] and entree[str(p)][0] >= limite}
 
 
 def series_en_plus(client: tmdb_api.Client) -> set[str]:
@@ -229,8 +272,6 @@ def series_en_plus(client: tmdb_api.Client) -> set[str]:
 
 def reduire(genre: str, d: dict) -> dict:
     """Garde de la fiche TMDB ce dont l'appli a besoin."""
-    mots = {normaliser(k.get("name", "")) for k in (d.get("keywords") or {}).get("keywords", [])}
-    mots |= {normaliser(k.get("name", "")) for k in (d.get("keywords") or {}).get("results", [])}
     item = {
         "id": d["id"],
         "type": genre,
@@ -242,7 +283,6 @@ def reduire(genre: str, d: dict) -> dict:
         "votes": d.get("vote_count") or 0,
         "affiche": tmdb_api.image(d.get("poster_path"), "w185"),
         "resume": couper(d.get("overview")),
-        "ado": bool(mots & MOTS_CLES_ADOS),
     }
     if genre == "movie":
         item["annee"] = int(d["release_date"][:4]) if (d.get("release_date") or "")[:4].isdigit() else None
@@ -301,7 +341,7 @@ class Fiches:
 
         def une(cle):
             genre, ident = cle.split(":")
-            d = self.client.get(f"/{genre}/{ident}", language="fr-FR", append_to_response="keywords")
+            d = self.client.get(f"/{genre}/{ident}", language="fr-FR")
             return cle, reduire(genre, d)
 
         with cf.ThreadPoolExecutor(WORKERS) as pool:
@@ -383,8 +423,8 @@ def date_fr(valeur: str) -> str:
 
 
 def nettoyer(item: dict) -> dict:
-    """Retire les champs internes (préfixés par _) avant publication."""
-    return {k: v for k, v in item.items() if not k.startswith("_")}
+    """Retire les champs internes (préfixés par _) et anciens avant publication."""
+    return {k: v for k, v in item.items() if not k.startswith("_") and k not in ("ado", "langue")}
 
 
 # -------------------------------------------------------------- commande
@@ -397,9 +437,11 @@ def construire(config: dict, dossier: Path, client: tmdb_api.Client, maintenant:
     if not plateformes:
         raise RuntimeError("aucune plateforme reconnue dans config/zapette.json")
 
-    trouves = decouvrir(client, plateformes)
+    boutiques = resoudre_plateformes(config.get("boutiques") or [], connus)
+    trouves = decouvrir(client, plateformes, boutiques)
     for cle in series_en_plus(client):
-        trouves.setdefault(cle, set())
+        trouves.setdefault(cle, {})
+    releves = suivre_arrivees(lire_json(dossier / "arrivees.json", None), trouves, aujourdhui)
 
     fiches = Fiches(client, lire_json(dossier / "cache-catalogue.json", {}), aujourdhui)
     items = fiches.charger(sorted(trouves))
@@ -409,12 +451,18 @@ def construire(config: dict, dossier: Path, client: tmdb_api.Client, maintenant:
     catalogue, series = [], []
     for cle, item in items.items():
         entree = dict(item)
-        entree["plateformes"] = sorted(trouves.get(cle, set()))
+        modes = trouves.get(cle, {})
+        entree["plateformes"] = sorted(modes.get("abo", set()))
+        entree["location"] = sorted(modes.get("location", set()))
+        entree["achat"] = sorted(modes.get("achat", set()))
+        arrivees = arrivees_recentes(releves, cle, modes.get("abo", set()), aujourdhui)
+        if arrivees:
+            entree["arrivees"] = arrivees
         if entree["type"] == "tv":
             entree["etat"] = etat_serie(item, aujourdhui)
             series.append({k: entree[k] for k in ("id", "titre", "titre_original", "annee", "affiche", "genres", "plateformes", "etat", "nb_saisons") if k in entree})
-        if entree["plateformes"]:
-            catalogue.append(nettoyer(entree))
+        if entree["plateformes"] or entree["location"] or entree["achat"]:
+            catalogue.append(nettoyer({k: v for k, v in entree.items() if v != []}))
     catalogue.sort(key=lambda x: (-(x.get("votes") or 0)))
     series.sort(key=lambda x: x["id"])
 
@@ -426,13 +474,15 @@ def construire(config: dict, dossier: Path, client: tmdb_api.Client, maintenant:
     ecrire_atomique(
         dossier / "catalogue.json",
         compact({"version": 1, "genere_le": genere, "attribution": attribution,
-                 "plateformes": plateformes, "items": catalogue}),
+                 "plateformes": plateformes, "boutiques": boutiques,
+                 "nouveautes_depuis": releves["debut"], "items": catalogue}),
     )
     ecrire_atomique(
         dossier / "series.json",
         compact({"version": 2, "genere_le": genere, "attribution": attribution, "series": series}),
     )
     ecrire_atomique(dossier / "fournisseurs.json", compact({"version": 1, "genere_le": genere, "fournisseurs": connus}))
+    ecrire_atomique(dossier / "arrivees.json", compact(releves))
     ecrire_atomique(dossier / "cache-catalogue.json", json.dumps(dict(sorted(fiches.cache.items())), ensure_ascii=False, indent=0))
     return {"catalogue": len(catalogue), "series": len(series), "requetes": client.requetes, "erreurs": client.erreurs}
 

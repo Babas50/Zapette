@@ -1,7 +1,8 @@
 // Onglet « Recherche » : plateformes de streaming, avec les exclusions.
-import { LISTES_A_REGARDER, NOMS_LISTES, basculerMasque, basculerSuivi, donnees, listeDe, local, masques, preferences, sauverLocal, suivie } from "../etat.js";
+import { LISTES_A_REGARDER, NOMS_LISTES, basculerMasque, basculerSuivi, donnees, listeDe, local, masques, modifier, preferences, sauverLocal, suivie } from "../etat.js";
 import {
-  cleItem, dateFr, filtrerCatalogue, GENRES, heureParis, jourParis, libelleEtat, NOMS_GENRES, ORIGINES, PAYS_COURTS, raisonExclusion,
+  ACCES, arriveeSur, cleItem, dateFr, filtrerCatalogue, GENRES, heureParis, jourParis, libelleEtat, NOMS_GENRES, NOTES, noteFr, NOUVEAUTES,
+  ORIGINES, PAYS_COURTS, raisonExclusion, REGLAGES_DEFAUT, TYPES,
 } from "../logique.js";
 import { chargement, e, erreurDonnees, feuille, html, icone, image, pied, toast } from "../ui.js";
 
@@ -16,19 +17,39 @@ function criteres(catalogue) {
     tous: ids,
     genres: new Set(c.genres || GENRES.filter((g) => g.defaut).map((g) => g.cle)),
     origines: new Set(c.origines || ORIGINES.map((o) => o.cle)),
-    type: c.type || "tous",
+    // Ancien choix unique Tout / Films / Séries repris s'il existe.
+    types: new Set(c.types || (c.type && c.type !== "tous" ? [c.type] : TYPES.map((t) => t.cle))),
+    acces: new Set(c.acces || ["abo"]),
+    nouveautes: [7, 30].includes(c.nouveautes) ? c.nouveautes : 0,
     tri: c.tri || "populaire",
     revoir: c.revoir === true ? "a_revoir" : c.revoir || false,
   };
 }
 
 function sauverCriteres(c) {
-  local.recherche = { ...c, plateformes: undefined, tous: undefined, plateformes_off: c.tous.filter((p) => !c.plateformes.has(p)), genres: [...c.genres], origines: [...c.origines] };
+  local.recherche = {
+    ...c, plateformes: undefined, tous: undefined, type: undefined, plateformes_off: c.tous.filter((p) => !c.plateformes.has(p)),
+    genres: [...c.genres], origines: [...c.origines], types: [...c.types], acces: [...c.acces],
+  };
   sauverLocal();
 }
 
 function nomPlateforme(catalogue, id) {
-  return catalogue.plateformes.find((p) => p.id === id)?.nom || "";
+  return [...catalogue.plateformes, ...(catalogue.boutiques || [])].find((p) => p.id === id)?.nom || "";
+}
+
+/** Étiquettes de disponibilité : abonnement (menthe), puis location et achat si demandés. */
+function etiquettesAcces(item, catalogue, acces = new Set(["abo", "location", "achat"])) {
+  const abo = (item.plateformes || []).map((p) => `<span class="etiquette menthe">${e(nomPlateforme(catalogue, p))}</span>`);
+  const boutiques = (mode, nom) => (acces.has(mode) && (item[mode] || []).length
+    ? [`<span class="etiquette">${nom} : ${e(item[mode].map((p) => nomPlateforme(catalogue, p)).join(", "))}</span>`] : []);
+  return [...abo, ...boutiques("location", "Location"), ...boutiques("achat", "Achat")].join("");
+}
+
+/** « Arrivé sur Netflix le 12 déc. », pour les titres arrivés depuis moins de 30 jours. */
+function ligneArrivee(item, catalogue) {
+  const [p, date] = Object.entries(item.arrivees || {}).sort((a, b) => b[1].localeCompare(a[1]))[0] || [];
+  return date ? `Arrivé sur ${nomPlateforme(catalogue, Number(p))} le ${dateFr(date, new Date().getFullYear())}` : "";
 }
 
 export function ligneInfos(item) {
@@ -60,7 +81,8 @@ export function ficheTitre(item, catalogue, apres = () => {}) {
         ${item.titre_original && item.titre_original !== item.titre ? `<div class="meta">Titre original : ${e(item.titre_original)}</div>` : ""}
         <div class="meta">${item.note ? `Note TMDB ${e(item.note.toFixed(1))}/10` : ""}${item.duree ? ` · ${item.type === "movie" ? "" : "épisodes de "}${e(item.duree)} min` : ""}${item.nb_saisons ? ` · ${e(item.nb_saisons)} saison${item.nb_saisons > 1 ? "s" : ""}` : ""}</div>
         ${etat ? `<div class="etiquettes"><span class="etiquette ${etat.classe}">${e(etat.ligne)}</span></div>` : ""}
-        <div class="etiquettes">${(item.plateformes || []).map((p) => `<span class="etiquette">${e(nomPlateforme(catalogue, p))}</span>`).join("")}</div>
+        ${ligneArrivee(item, catalogue) ? `<div class="meta">${e(ligneArrivee(item, catalogue))}</div>` : ""}
+        <div class="etiquettes">${etiquettesAcces(item, catalogue)}</div>
       </div>
     </div>
     ${item.resume ? `<p class="resume">${e(item.resume)}</p>` : ""}
@@ -69,7 +91,7 @@ export function ficheTitre(item, catalogue, apres = () => {}) {
       ${item.type === "tv" ? `<button class="bouton" data-a="suivre">${icone("cloche", 16)} ${suivie(item.id) ? "Ne plus suivre" : "Suivre la série"}</button>` : ""}
     </div>
     <div class="actions">${boutonsListes(item)}</div>
-    <p class="note">Disponibilité en abonnement en France selon JustWatch, via TMDB. Elle peut être en retard de quelques jours.</p>
+    <p class="note">Disponibilité en France selon JustWatch, via TMDB. Elle peut être en retard de quelques jours. Les prix de location et d'achat ne sont pas connus : voir la boutique.</p>
   </div>`);
   contenu.addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-a]");
@@ -96,14 +118,11 @@ export async function recherche(page) {
   let limite = PAR_PAGE;
 
   page.innerHTML = `
-    <div><h1>Recherche</h1><p class="sous-titre">Plateformes de streaming, en abonnement</p></div>
+    <div><h1>Recherche</h1><p class="sous-titre">Plateformes de streaming</p></div>
     <label class="champ">${icone("loupe")}<span class="sr">Rechercher un titre</span>
       <input type="search" placeholder="Un titre de film ou de série" value="${e(c.texte)}" enterkeyhint="search"></label>
     <div class="filtres"></div>
-    <div class="pastilles" role="group" aria-label="Type et tri">
-      <button class="pastille" data-type="tous">Tout</button>
-      <button class="pastille" data-type="movie">Films</button>
-      <button class="pastille" data-type="tv">Séries</button>
+    <div class="pastilles" role="group" aria-label="Listes et tri">
       ${LISTES_A_REGARDER.map((l) => `<button class="pastille" data-revoir="${l}">${NOMS_LISTES[l]}</button>`).join("")}
       <select data-tri aria-label="Trier par" style="min-height:38px;border-radius:999px"><option value="populaire">Populaires</option><option value="note">Mieux notés</option><option value="recent">Plus récents</option></select>
     </div>
@@ -115,20 +134,58 @@ export async function recherche(page) {
   const resultats = page.querySelector(".resultats");
   page.querySelector("[data-tri]").value = c.tri;
 
+  const noteMin = () => ({ ...REGLAGES_DEFAUT, ...preferences().reglages }).note_min;
+  const boutiques = (catalogue.boutiques || []).map((b) => b.nom).join(", ");
+  const depuis = catalogue.nouveautes_depuis ? dateFr(catalogue.nouveautes_depuis) : null;
+
+  // Filtres à cases (ensemble) ou à choix unique (lire, ecrire).
   const definitions = [
     {
-      cle: "plateformes", nom: "Plateformes",
+      cle: "plateformes", nom: "Mes plateformes",
       options: catalogue.plateformes.map((p) => ({ v: p.id, nom: p.nom })),
-      ensemble: c.plateformes, note: true,
+      ensemble: c.plateformes,
+      note: "Cochez vos abonnements : les titres des autres plateformes sont masqués. Pour ajouter un service absent de la liste, il faut l'ajouter dans le fichier config/zapette.json du dépôt.",
+    },
+    { cle: "types", nom: "Films et séries", options: TYPES.map((t) => ({ v: t.cle, nom: t.nom })), ensemble: c.types, tous: "Films et séries" },
+    {
+      cle: "acces", nom: "Accès", options: ACCES.map((a) => ({ v: a.cle, nom: a.nom })), ensemble: c.acces, tous: "Tous",
+      note: `Location et achat : ${boutiques || "aucune boutique"}, sans les prix. Les plateformes cochées ne s'appliquent qu'à l'abonnement.`,
+    },
+    {
+      cle: "nouveautes", nom: "Nouveautés", options: NOUVEAUTES,
+      lire: () => c.nouveautes, ecrire: (v) => { c.nouveautes = v; sauverCriteres(c); },
+      note: `Titres arrivés sur vos plateformes d'abonnement. TMDB ne donne pas la date d'arrivée : Zapette la relève chaque nuit${depuis ? ` depuis le ${depuis}` : ""}. Un titre ancien qui devient populaire peut être compté comme arrivé.`,
+    },
+    {
+      cle: "note", nom: "Note TMDB", options: NOTES.map((n) => ({ v: n, nom: noteFr(n) })),
+      lire: noteMin, ecrire: (v) => modifier((p) => { p.reglages.note_min = v; }),
+      note: "Note minimum des spectateurs TMDB, sur 10.",
     },
     { cle: "genres", nom: "Genres", options: GENRES.map((g) => ({ v: g.cle, nom: g.nom })), ensemble: c.genres },
     { cle: "origines", nom: "Origine", options: ORIGINES.map((o) => ({ v: o.cle, nom: o.nom })), ensemble: c.origines },
   ];
 
   function resume(d) {
-    if (d.ensemble.size === d.options.length) return "Toutes";
+    if (d.lire) return d.options.find((o) => o.v === d.lire())?.nom || "";
+    if (d.ensemble.size === d.options.length) return d.tous || "Toutes";
     if (!d.ensemble.size) return "Aucune";
     return d.options.filter((o) => d.ensemble.has(o.v)).map((o) => o.nom).join(", ");
+  }
+
+  function choixUnique(d, bloc) {
+    const zone = html(`<div class="cases" role="radiogroup" aria-label="${e(d.nom)}"></div>`);
+    for (const o of d.options) {
+      const l = html(`<label class="case"><input type="radio" name="f-${d.cle}" ${d.lire() === o.v ? "checked" : ""}> ${e(o.nom)}</label>`);
+      l.querySelector("input").addEventListener("change", () => {
+        d.ecrire(o.v);
+        bloc.querySelector(".resume").textContent = resume(d);
+        limite = PAR_PAGE;
+        dessinerResultats();
+      });
+      zone.append(l);
+    }
+    if (d.note) zone.append(html(`<p class="note" style="margin-top:8px">${e(d.note)}</p>`));
+    return zone;
   }
 
   function dessinerFiltres() {
@@ -138,7 +195,8 @@ export async function recherche(page) {
         <button aria-expanded="${ouvert === d.cle}"><span class="nom">${e(d.nom)}</span><span class="resume">${e(resume(d))}</span>${icone("chevron", 18)}</button>
       </div>`);
       bloc.firstElementChild.addEventListener("click", () => { ouvert = ouvert === d.cle ? null : d.cle; dessinerFiltres(); dessinerResultats(); });
-      if (ouvert === d.cle) {
+      if (ouvert === d.cle && d.lire) bloc.append(choixUnique(d, bloc));
+      else if (ouvert === d.cle) {
         const cases = html(`<div class="cases"></div>`);
         for (const o of d.options) {
           const l = html(`<label class="case"><input type="checkbox" ${d.ensemble.has(o.v) ? "checked" : ""}> ${e(o.nom)}</label>`);
@@ -155,7 +213,7 @@ export async function recherche(page) {
         tout.children[0].addEventListener("click", () => { d.options.forEach((o) => d.ensemble.add(o.v)); sauverCriteres(c); dessinerFiltres(); dessinerResultats(); });
         tout.children[1].addEventListener("click", () => { d.ensemble.clear(); sauverCriteres(c); dessinerFiltres(); dessinerResultats(); });
         cases.append(tout);
-        if (d.note) cases.append(html(`<p class="note" style="margin-top:8px">Cochez vos abonnements. Pour ajouter un service absent de la liste, il faut l'ajouter dans le fichier config/zapette.json du dépôt.</p>`));
+        if (d.note) cases.append(html(`<p class="note" style="margin-top:8px">${e(d.note)}</p>`));
         bloc.append(cases);
       }
       filtres.append(bloc);
@@ -163,10 +221,9 @@ export async function recherche(page) {
   }
 
   function dessinerResultats() {
-    for (const b of page.querySelectorAll("[data-type]")) b.setAttribute("aria-pressed", String(b.dataset.type === c.type));
     for (const b of page.querySelectorAll("[data-revoir]")) b.setAttribute("aria-pressed", String(b.dataset.revoir === c.revoir));
     const r = preferences().reglages;
-    const exclus = [r.exclure_animation !== false && "animation", r.exclure_jeunesse !== false && "jeunesse", r.exclure_ados !== false && "ados", r.exclure_asiatiques !== false && "séries asiatiques"].filter(Boolean);
+    const exclus = [r.exclure_animation !== false && "animation", r.exclure_jeunesse !== false && "jeunesse"].filter(Boolean);
     page.querySelector(".rappel").innerHTML = `${exclus.length ? `Exclus d'office : ${e(exclus.join(", "))} (voir Réglages).` : ""} TNT et replay : <a href="#/guide">Guide, puis Rechercher</a>.${c.texte ? " La recherche par titre ignore les genres." : ""}`;
 
     const liste = filtrerCatalogue(catalogue.items, c, r, masques());
@@ -180,7 +237,7 @@ export async function recherche(page) {
     if (!liste.length) {
       const brut = c.texte ? catalogue.items.find((i) => (i.titre || "").toLowerCase().includes(c.texte.toLowerCase())) : null;
       const raison = brut ? raisonExclusion(brut, r) : null;
-      resultats.innerHTML = `<div class="vide">Aucun résultat.${raison ? ` « ${e(brut.titre)} » est écarté par vos exclusions (${e(raison)}).` : ""}${c.texte ? " Le catalogue ne contient que les titres en abonnement sur vos plateformes." : ""}</div>`;
+      resultats.innerHTML = `<div class="vide">Aucun résultat.${raison ? ` « ${e(brut.titre)} » est écarté par vos exclusions (${e(raison)}).` : ""}${c.texte ? " Le catalogue ne contient que les titres de vos plateformes et des boutiques de location ou d'achat (filtre Accès)." : ""}${c.nouveautes && !c.texte ? " Le filtre Nouveautés est actif." : ""}</div>`;
       return;
     }
     for (const item of liste.slice(0, limite)) resultats.append(carte(item));
@@ -198,8 +255,9 @@ export async function recherche(page) {
       <div class="corps">
         <button style="all:unset;cursor:pointer;display:block"><div class="titre">${e(item.titre)}</div>
         <div class="meta">${e(ligneInfos(item))}${item.note ? ` · ${e(item.note.toFixed(1))}` : ""}</div>
-        ${etat ? `<div class="meta">${item.nb_saisons ? `${e(item.nb_saisons)} saison${item.nb_saisons > 1 ? "s" : ""} · ` : ""}${e(etat.ligne)}</div>` : ""}</button>
-        <div class="etiquettes">${(item.plateformes || []).map((p) => `<span class="etiquette menthe">${e(nomPlateforme(catalogue, p))}</span>`).join("")}</div>
+        ${etat ? `<div class="meta">${item.nb_saisons ? `${e(item.nb_saisons)} saison${item.nb_saisons > 1 ? "s" : ""} · ` : ""}${e(etat.ligne)}</div>` : ""}
+        ${c.nouveautes && arriveeSur(item, c.plateformes) ? `<div class="meta">${e(ligneArrivee(item, catalogue))}</div>` : ""}</button>
+        <div class="etiquettes">${etiquettesAcces(item, catalogue, c.acces)}</div>
         <div class="actions compactes">${boutonsListes(item, false)}</div>
       </div>
     </div>`);
@@ -219,7 +277,6 @@ export async function recherche(page) {
     return el;
   }
 
-  for (const b of page.querySelectorAll("[data-type]")) b.addEventListener("click", () => { c.type = b.dataset.type; sauverCriteres(c); limite = PAR_PAGE; dessinerResultats(); });
   page.querySelector("[data-tri]").addEventListener("change", (ev) => { c.tri = ev.target.value; sauverCriteres(c); dessinerResultats(); });
   for (const b of page.querySelectorAll("[data-revoir]")) {
     b.addEventListener("click", () => { c.revoir = c.revoir === b.dataset.revoir ? false : b.dataset.revoir; sauverCriteres(c); dessinerResultats(); });

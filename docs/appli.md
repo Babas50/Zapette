@@ -13,7 +13,7 @@ Appli web installable (PWA) en HTML, CSS et JavaScript, sans outil de constructi
 | Workflow | Quand | Produit |
 |---|---|---|
 | Programmes TNT | chaque nuit, 5 h 45 | `data/programmes-tnt.json` |
-| Catalogue et séries | chaque nuit, 6 h 15, et quand la liste des plateformes (`config/zapette.json`) change | `data/catalogue.json`, `data/series.json`, `data/fournisseurs.json` |
+| Catalogue et séries | chaque nuit, 6 h 15, et quand la liste des plateformes (`config/zapette.json`) change | `data/catalogue.json`, `data/series.json`, `data/fournisseurs.json`, `data/arrivees.json` |
 | Actus | 6 h, 11 h, 16 h, 20 h | `data/actus.json` |
 
 Heures de Paris en hiver. Chaque tâche garde le fichier précédent en cas d'échec.
@@ -31,8 +31,10 @@ Pas de notification poussée : elle demanderait que le serveur connaisse vos sé
 ## Sources et règles
 
 - **Programmes TNT** : voir [programmes-tnt.md](programmes-tnt.md). Aucune exclusion dans le guide.
-- **Catalogue des plateformes** : TMDB `discover`, disponibilité en abonnement (`flatrate`) en France, fournie à TMDB par JustWatch. Location et achat écartés. Les 200 titres les plus populaires et les 60 plus récents par plateforme et par type.
-- **Exclusions** (recherche plateformes seulement) : animation (genre 16), jeunesse (10751, 10762), ados (mots-clés TMDB, imparfait), asiatiques (langue d'origine), genres choisis, note minimum, durée maximum des films.
+- **Catalogue des plateformes** : TMDB `discover`, disponibilité en France fournie à TMDB par JustWatch (TMDB exige de citer JustWatch : c'est fait en pied de la Recherche, sur chaque fiche et dans À propos). Abonnement (`flatrate`) sur les plateformes de `config/zapette.json` : les 200 titres les plus populaires et les 60 plus récents par plateforme et par type. Location (`rent`) et achat (`buy`) dans les boutiques de `config/zapette.json` : 100 populaires et 40 récents par boutique, type et mode. Pas de prix.
+- **Filtres de la Recherche** : Mes plateformes (abonnements cochés), Films et séries, Accès (inclus dans l'abonnement par défaut, location, achat), Nouveautés (7 ou 30 jours), Note TMDB (6,5 et plus par défaut), Genres, Origine.
+- **Nouveautés** : TMDB ne donne pas la date d'arrivée d'un titre sur une plateforme. `data/arrivees.json` garde la date à laquelle le relevé de chaque nuit a vu le titre pour la première fois sur chaque plateforme d'abonnement. Le premier relevé ne compte rien comme nouveau. Un titre absent plus de 90 jours qui revient compte comme une nouvelle arrivée. Limite : un titre ancien qui entre dans les 200 plus populaires est compté comme arrivé.
+- **Exclusions** (recherche plateformes seulement) : animation (genre 16), jeunesse (10751, 10762), genres choisis, durée maximum des films.
 - **Séries** : environ 2 000 séries connues, celles des plateformes plus les séries populaires, très notées ou en cours de diffusion (TMDB). Une série hors de cette base ne peut pas être suivie. Statut et dates TMDB, donc dates du pays d'origine, rafraîchis chaque nuit. États : en cours, annoncée, en attente, annulée, terminée. La date d'une saison est cherchée dans « prochain épisode », puis dans la liste des saisons.
 - **Actus** : flux RSS d'AlloCiné et de Télérama (cinéma, télévision, séries), vérifiés le 15/12/2026. Seuls le titre, le lien et la date sont gardés : pas d'extrait, car les mentions légales de Télérama interdisent toute rediffusion même partielle et le dépôt est public. Toucher un article ouvre le site d'origine. Sorties en salles : TMDB, région FR.
 - **Replay** : déduit de la chaîne (TF1+, M6+, France.tv, Arte.tv). Le lien ouvre le service, sans garantie que le programme y soit.

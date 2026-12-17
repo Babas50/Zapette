@@ -266,7 +266,17 @@ export const ORIGINES = [
   { cle: "AUTRE", nom: "Autres pays" },
 ];
 const EUROPE = new Set(["BE", "CH", "LU", "DE", "AT", "IT", "ES", "PT", "NL", "DK", "SE", "NO", "FI", "IS", "IE", "PL", "CZ", "SK", "HU", "RO", "BG", "GR", "HR", "SI", "RS", "EE", "LV", "LT", "UA", "MT", "CY"]);
-const LANGUES_ASIATIQUES = new Set(["ja", "ko", "zh", "cn", "th", "hi", "ta", "te", "ml", "kn", "tl", "id", "vi", "ms", "bn", "mr"]);
+
+// Filtres propres aux plateformes de streaming.
+export const TYPES = [{ cle: "movie", nom: "Films" }, { cle: "tv", nom: "Séries" }];
+export const ACCES = [
+  { cle: "abo", nom: "Inclus dans l'abonnement" },
+  { cle: "location", nom: "Location" },
+  { cle: "achat", nom: "Achat" },
+];
+export const NOUVEAUTES = [{ v: 0, nom: "Tout le catalogue" }, { v: 7, nom: "Arrivés depuis 7 jours" }, { v: 30, nom: "Arrivés depuis 30 jours" }];
+export const NOTES = [0, 5, 5.5, 6, 6.5, 7, 7.5, 8];
+export const noteFr = (n) => (n ? `${String(n).replace(".", ",")} et plus` : "Pas de minimum");
 
 export function originesDe(item) {
   const pays = item.pays || [];
@@ -287,10 +297,8 @@ export const PAYS_COURTS = { FR: "France", US: "US", GB: "UK", BE: "Belgique", D
 export const REGLAGES_DEFAUT = {
   exclure_animation: true,
   exclure_jeunesse: true,
-  exclure_ados: true,
-  exclure_asiatiques: true,
   genres_exclus: [10764, 10767, 10766],
-  note_min: 0,
+  note_min: 6.5,
   duree_max: 0,
 };
 
@@ -302,23 +310,39 @@ export function raisonExclusion(item, reglages) {
   const g = new Set(item.genres || []);
   if (r.exclure_animation && g.has(16)) return "animation";
   if (r.exclure_jeunesse && (g.has(10762) || g.has(10751))) return "jeunesse";
-  if (r.exclure_ados && item.ado) return "ados";
-  if (r.exclure_asiatiques && LANGUES_ASIATIQUES.has(item.langue)) return "asiatique";
   if ((r.genres_exclus || []).some((x) => g.has(x))) return "genre";
   if (r.note_min && (item.note || 0) < r.note_min) return "note";
   if (r.duree_max && item.type === "movie" && item.duree && item.duree > r.duree_max) return "durée";
   return null;
 }
 
+/** Date d'arrivée la plus récente du titre sur une des plateformes cochées, ou null. */
+export function arriveeSur(item, plateformes) {
+  const dates = Object.entries(item.arrivees || {}).filter(([p]) => plateformes.has(Number(p))).map(([, d]) => d);
+  return dates.length ? dates.sort().at(-1) : null;
+}
+
+/** Le titre est-il accessible avec les modes cochés (abonnement sur une plateforme cochée, location, achat) ? */
+export function accessible(item, criteres) {
+  const acces = criteres.acces || new Set(["abo"]);
+  return (acces.has("abo") && (item.plateformes || []).some((p) => criteres.plateformes.has(p)))
+    || (acces.has("location") && (item.location || []).length > 0)
+    || (acces.has("achat") && (item.achat || []).length > 0);
+}
+
 /**
  * Filtre et trie le catalogue.
- * criteres : { texte, plateformes:Set, genres:Set de clés, origines:Set, type:'tous'|'movie'|'tv', tri, revoir }
+ * criteres : { texte, plateformes:Set, genres:Set de clés, origines:Set, types:Set de "movie"/"tv",
+ *   acces:Set de "abo"/"location"/"achat", nouveautes:0|7|30 (jours), tri, revoir }
+ * maintenant : pour les nouveautés.
  * masques : { pas_pour_nous, deja_vus, a_voir, a_revoir : Set de clés }
  * revoir : false, ou "a_voir" / "a_revoir" pour ne montrer que cette liste, sans genres
  * ni exclusions (titres choisis à la main). true vaut "a_revoir" (anciens réglages).
  */
-export function filtrerCatalogue(items, criteres, reglages, masques) {
+export function filtrerCatalogue(items, criteres, reglages, masques, maintenant = new Date()) {
   const cible = normaliser(criteres.texte);
+  const types = criteres.types || new Set(["movie", "tv"]);
+  const depuis = criteres.nouveautes ? jourParis(new Date(maintenant.getTime() - criteres.nouveautes * 86400000)) : null;
   const idsGenres = new Set(GENRES.filter((g) => criteres.genres.has(g.cle)).flatMap((g) => g.ids));
   const resultat = [];
   for (const item of items) {
@@ -329,12 +353,16 @@ export function filtrerCatalogue(items, criteres, reglages, masques) {
     if (!liste && (masques.a_voir?.has(cle) || masques.a_revoir?.has(cle))) continue;
     if (liste) {
       if (!masques[liste]?.has(cle)) continue;
-      if (criteres.type !== "tous" && item.type !== criteres.type) continue;
+      if (!types.has(item.type)) continue;
       resultat.push(item);
       continue;
     }
-    if (criteres.type !== "tous" && item.type !== criteres.type) continue;
-    if (!(item.plateformes || []).some((p) => criteres.plateformes.has(p))) continue;
+    if (!types.has(item.type)) continue;
+    if (depuis) {
+      // Nouveautés : arrivées sur une plateforme d'abonnement cochée.
+      const arrivee = arriveeSur(item, criteres.plateformes);
+      if (!arrivee || arrivee < depuis) continue;
+    } else if (!accessible(item, criteres)) continue;
     if (cible) {
       if (!normaliser(`${item.titre} ${item.titre_original || ""}`).includes(cible)) continue;
     } else if (idsGenres.size && !(item.genres || []).some((x) => idsGenres.has(x))) continue;
@@ -347,7 +375,10 @@ export function filtrerCatalogue(items, criteres, reglages, masques) {
     note: (a, b) => (b.note || 0) - (a.note || 0) || (b.votes || 0) - (a.votes || 0),
     recent: (a, b) => (b.annee || 0) - (a.annee || 0) || (b.votes || 0) - (a.votes || 0),
   };
-  resultat.sort(tris[criteres.tri] || tris.populaire);
+  const tri = tris[criteres.tri] || tris.populaire;
+  // Nouveautés : les arrivées les plus récentes d'abord.
+  if (depuis) resultat.sort((a, b) => (arriveeSur(b, criteres.plateformes) || "").localeCompare(arriveeSur(a, criteres.plateformes) || "") || tri(a, b));
+  else resultat.sort(tri);
   return resultat;
 }
 

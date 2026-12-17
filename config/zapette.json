@@ -1,5 +1,5 @@
 {
-  "_commentaire": "Plateformes couvertes par le catalogue (noms TMDB pour la France). Aucune donnée personnelle ici : les séries suivies et les goûts restent sur chaque téléphone.",
+  "_commentaire": "Plateformes d'abonnement et boutiques de location ou d'achat couvertes par le catalogue (noms TMDB pour la France). Aucune donnée personnelle ici : les séries suivies et les goûts restent sur chaque téléphone.",
   "plateformes": [
     "Netflix",
     "Amazon Prime Video",
@@ -8,5 +8,13 @@
     "Paramount Plus",
     "Disney Plus",
     "Apple TV"
+  ],
+  "boutiques": [
+    "Apple TV Store",
+    "Amazon Video",
+    "Google Play Movies",
+    "Orange VOD",
+    "Canal VOD",
+    "Rakuten TV"
   ]
 }
