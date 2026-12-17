@@ -2,7 +2,7 @@
 // à propos. Tout reste sur ce téléphone : chacun a son profil.
 import { appliquerSauvegarde, exporterProfil, LISTES, LISTES_A_REGARDER, modifier, NOMS_LISTES, preferences, protegerStockage, stockageProtege } from "../etat.js";
 import { dateFr, GENRES_EXCLUS_POSSIBLES, heureParis, jourParis, lireSauvegarde, nomSauvegarde, NOMS_GENRES, REGLAGES_DEFAUT, resumeProfil } from "../logique.js";
-import { e, feuille, fermerFeuille, html, icone, interrupteur, toast } from "../ui.js";
+import { e, feuille, fermerFeuille, html, icone, toast } from "../ui.js";
 
 const r = () => ({ ...REGLAGES_DEFAUT, ...preferences().reglages });
 
@@ -11,17 +11,14 @@ function regler(cle, valeur) {
 }
 
 export function gouts(page) {
-  const reg = r();
   const m = preferences().masques;
   page.innerHTML = `
     <div><h1>Réglages</h1><p class="sous-titre">Votre profil, gardé sur ce téléphone</p></div>
-    <h2>Plateformes : toujours masqué</h2>
+    <h2>Recherche plateformes</h2>
     <div class="groupe">
-      ${ligne("exclure_animation", "Animation et dessins animés", "", reg.exclure_animation)}
-      ${ligne("exclure_jeunesse", "Contenus jeunesse et familiaux", "", reg.exclure_jeunesse)}
       <div class="reglage"><a class="corps" href="#/gouts/exclusions"><span class="titre">Exclusions avancées</span><small>Genres, durée, vos listes (${LISTES.reduce((n, l) => n + m[l].length, 0)})</small></a>${icone("droite", 18)}</div>
     </div>
-    <p class="note">Ces réglages ne concernent que la recherche sur les plateformes. Le guide TV n'a aucune exclusion. Plateformes, accès (abonnement, location, achat), nouveautés et note minimum se règlent dans les filtres de l'onglet Recherche.</p>
+    <p class="note">Ces réglages ne concernent que la recherche sur les plateformes. Le guide TV n'a aucune exclusion. Plateformes, accès (abonnement, location, achat), nouveautés, note minimum, animation et jeunesse se règlent dans les filtres de l'onglet Recherche.</p>
 
     <h2>Alertes séries</h2>
     <div class="groupe" style="padding:12px 14px">
@@ -46,9 +43,6 @@ export function gouts(page) {
     <div class="groupe">
       <div class="reglage"><a class="corps" href="#/gouts/apropos"><span class="titre">Sources et mentions</span><small>TMDB, XML TV Fr, AlloCiné, Télérama, JustWatch</small></a>${icone("droite", 18)}</div>
     </div>`;
-  for (const input of page.querySelectorAll(".interrupteur input")) {
-    input.addEventListener("change", () => regler(input.id, input.checked));
-  }
   sauvegarde(page);
 }
 
@@ -133,10 +127,6 @@ function confirmerImport(sauvegarde, valider) {
   feuille("Importer ces choix ?", contenu);
 }
 
-function ligne(id, titre, detail, coche) {
-  return `<div class="reglage"><div class="corps"><span class="titre">${e(titre)}</span>${detail ? `<small>${e(detail)}</small>` : ""}</div>${interrupteur(id, coche, titre)}</div>`;
-}
-
 function retour(titre, sous) {
   return `<div><a href="#/gouts" class="note" style="text-decoration:none">‹ Réglages</a><h1 style="margin-top:6px">${e(titre)}</h1>${sous ? `<p class="sous-titre">${e(sous)}</p>` : ""}</div>`;
 }
@@ -154,10 +144,10 @@ export function exclusions(page) {
     <select data-r="duree_max"><option value="0">Pas de maximum</option><option value="105">1 h 45</option><option value="120">2 h</option><option value="150">2 h 30</option><option value="180">3 h</option></select>
     <h2>Vos listes</h2>
     <div class="groupe">
-      ${[["pas_pour_nous", "jamais proposés"], ["deja_vus", "masqués des résultats"], ["a_voir", "masqués, pastille « À voir » dans Recherche"], ["a_revoir", "masqués, pastille « À revoir » dans Recherche"]].map(([l, aide]) =>
+      ${[["a_voir", "pastille « À voir » dans Recherche"], ["a_revoir", "pastille « À revoir » dans Recherche"], ["deja_vus", "pastille « Déjà vus » dans Recherche"], ["pas_pour_nous", "pastille « Pas pour moi » dans Recherche"]].map(([l, aide]) =>
         `<div class="reglage"><button class="corps" data-liste="${l}" style="all:unset;flex:1;cursor:pointer"><span class="titre">${NOMS_LISTES[l]}</span><small style="display:block;color:var(--doux);font-size:12px">${m[l].length} titre${m[l].length > 1 ? "s" : ""} : ${aide}</small></button>${icone("droite", 18)}</div>`).join("")}
     </div>
-    <p class="note">La note minimum se règle dans l'onglet Recherche, filtre « Note TMDB ».</p>`;
+    <p class="note">Un titre n'est que dans une liste à la fois, et il disparaît des résultats de la Recherche. La note minimum se règle dans l'onglet Recherche, filtre « Note TMDB ».</p>`;
 
   const zone = page.querySelector(".genres");
   const dessinerGenres = () => {

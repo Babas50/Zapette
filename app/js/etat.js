@@ -46,8 +46,9 @@ export function sauverLocal() { ecrire(CLE_LOCAL, local); }
 
 const profil = lire(CLE_PROFIL, {});
 profil.series_suivies ??= [];
-// Trois listes exclusives : « Pas pour moi » (clé historique pas_pour_nous),
-// « Déjà vus », « À voir » et « À revoir » : toutes retirent le titre des résultats.
+// Quatre listes exclusives (un titre dans une seule) : « Pas pour moi » (clé
+// historique pas_pour_nous), « Déjà vus », « À voir » et « À revoir ». Toutes
+// retirent le titre des résultats de la Recherche ; chacune a sa pastille.
 profil.masques ??= {};
 profil.masques.pas_pour_nous ??= [];
 profil.masques.deja_vus ??= [];
@@ -81,8 +82,10 @@ export function masques() {
 
 export const LISTES = ["pas_pour_nous", "deja_vus", "a_voir", "a_revoir"];
 export const NOMS_LISTES = { pas_pour_nous: "Pas pour moi", deja_vus: "Déjà vus", a_voir: "À voir", a_revoir: "À revoir" };
-/** Listes qu'on peut afficher dans la Recherche avec une pastille. */
+/** Listes de titres à regarder (on les « retire », on « remet » les autres). */
 export const LISTES_A_REGARDER = ["a_voir", "a_revoir"];
+/** Ordre des pastilles de listes dans la Recherche. */
+export const LISTES_PASTILLES = ["a_voir", "a_revoir", "deja_vus", "pas_pour_nous"];
 
 /** Liste où se trouve le titre, ou null. */
 export function listeDe(item) {

@@ -19,7 +19,8 @@ const RUBRIQUES = [
 function exclu(f) {
   const r = { ...REGLAGES_DEFAUT, ...preferences().reglages };
   const g = new Set(f.genres || []);
-  return (r.exclure_animation && g.has("Animation")) || (r.exclure_jeunesse && g.has("Familial"));
+  // Le genre Familial n'est plus exclu ; « Enfants » n'existe que pour les séries.
+  return r.exclure_animation && g.has("Animation");
 }
 
 function ficheFilm(f) {

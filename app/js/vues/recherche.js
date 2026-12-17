@@ -1,8 +1,8 @@
-// Onglet « Recherche » : plateformes de streaming, avec les exclusions.
-import { LISTES_A_REGARDER, NOMS_LISTES, basculerMasque, basculerSuivi, donnees, listeDe, local, masques, modifier, preferences, sauverLocal, suivie } from "../etat.js";
+// Onglet « Recherche » : plateformes de streaming, avec les exclusions et les quatre listes.
+import { LISTES_PASTILLES, NOMS_LISTES, basculerMasque, basculerSuivi, donnees, listeDe, local, masques, modifier, preferences, sauverLocal, suivie } from "../etat.js";
 import {
   ACCES, arriveeSur, cleItem, dateFr, filtrerCatalogue, GENRES, heureParis, jourParis, libelleEtat, NOMS_GENRES, NOTES, noteFr, NOUVEAUTES,
-  ORIGINES, PAYS_COURTS, raisonExclusion, REGLAGES_DEFAUT, TYPES,
+  ORIGINES, PAYS_COURTS, raisonExclusion, REGLAGES_DEFAUT, titresEnListe, TYPES,
 } from "../logique.js";
 import { chargement, e, erreurDonnees, feuille, html, icone, image, pied, toast } from "../ui.js";
 
@@ -22,7 +22,7 @@ function criteres(catalogue) {
     acces: new Set(c.acces || ["abo"]),
     nouveautes: [7, 30].includes(c.nouveautes) ? c.nouveautes : 0,
     tri: c.tri || "populaire",
-    revoir: c.revoir === true ? "a_revoir" : c.revoir || false,
+    revoir: c.revoir === true ? "a_revoir" : LISTES_PASTILLES.includes(c.revoir) ? c.revoir : false,
   };
 }
 
@@ -127,7 +127,7 @@ export async function recherche(page) {
       <input type="search" placeholder="Un titre de film ou de série" value="${e(c.texte)}" enterkeyhint="search"></label>
     <div class="filtres"></div>
     <div class="pastilles" role="group" aria-label="Listes et tri">
-      ${LISTES_A_REGARDER.map((l) => `<button class="pastille" data-revoir="${l}">${NOMS_LISTES[l]}</button>`).join("")}
+      ${LISTES_PASTILLES.map((l) => `<button class="pastille" data-revoir="${l}">${NOMS_LISTES[l]}</button>`).join("")}
       <select data-tri aria-label="Trier par" style="min-height:38px;border-radius:999px"><option value="populaire">Populaires</option><option value="note">Mieux notés</option><option value="recent">Plus récents</option></select>
     </div>
     <p class="note rappel"></p>
@@ -137,6 +137,11 @@ export async function recherche(page) {
   const filtres = page.querySelector(".filtres");
   const resultats = page.querySelector(".resultats");
   page.querySelector("[data-tri]").value = c.tri;
+
+  // Animation et jeunesse : gardés dans le profil (mêmes clés qu'avant), réglés ici.
+  const reglagesMasquer = () => ({ ...REGLAGES_DEFAUT, ...preferences().reglages });
+  const masquer = new Set([reglagesMasquer().exclure_animation && "animation", reglagesMasquer().exclure_jeunesse && "jeunesse"].filter(Boolean));
+  const sauverMasquer = () => modifier((p) => { p.reglages.exclure_animation = masquer.has("animation"); p.reglages.exclure_jeunesse = masquer.has("jeunesse"); });
 
   const noteMin = () => ({ ...REGLAGES_DEFAUT, ...preferences().reglages }).note_min;
   const boutiques = (catalogue.boutiques || []).map((b) => b.nom).join(", ");
@@ -166,13 +171,20 @@ export async function recherche(page) {
       note: "Note minimum des spectateurs TMDB, sur 10.",
     },
     { cle: "genres", nom: "Genres", options: GENRES.map((g) => ({ v: g.cle, nom: g.nom })), ensemble: c.genres },
+    {
+      cle: "masquer", nom: "Animation et jeunesse",
+      options: [{ v: "animation", nom: "Masquer l'animation et les dessins animés" }, { v: "jeunesse", nom: "Masquer les séries pour enfants" }],
+      ensemble: masquer, sauver: sauverMasquer, tous: "Masquées", aucun: "Affichées", resume: () => (masquer.has("animation") ? "Animation masquée" : "Jeunesse masquée"),
+      note: "Cochées par défaut. Les films familiaux ne sont plus masqués. Le réglage Animation vaut aussi pour les sorties en salles de l'onglet Actus.",
+    },
     { cle: "origines", nom: "Origine", options: ORIGINES.map((o) => ({ v: o.cle, nom: o.nom })), ensemble: c.origines },
   ];
 
   function resume(d) {
     if (d.lire) return d.options.find((o) => o.v === d.lire())?.nom || "";
     if (d.ensemble.size === d.options.length) return d.tous || "Toutes";
-    if (!d.ensemble.size) return "Aucune";
+    if (!d.ensemble.size) return d.aucun || "Aucune";
+    if (d.resume) return d.resume();
     return d.options.filter((o) => d.ensemble.has(o.v)).map((o) => o.nom).join(", ");
   }
 
@@ -192,6 +204,8 @@ export async function recherche(page) {
     return zone;
   }
 
+  const sauver = (d) => (d.sauver ? d.sauver() : sauverCriteres(c));
+
   function dessinerFiltres() {
     filtres.innerHTML = "";
     for (const d of definitions) {
@@ -206,7 +220,7 @@ export async function recherche(page) {
           const l = html(`<label class="case"><input type="checkbox" ${d.ensemble.has(o.v) ? "checked" : ""}> ${e(o.nom)}</label>`);
           l.querySelector("input").addEventListener("change", (ev) => {
             ev.target.checked ? d.ensemble.add(o.v) : d.ensemble.delete(o.v);
-            sauverCriteres(c);
+            sauver(d);
             bloc.querySelector(".resume").textContent = resume(d);
             limite = PAR_PAGE;
             dessinerResultats();
@@ -214,8 +228,8 @@ export async function recherche(page) {
           cases.append(l);
         }
         const tout = html(`<div class="actions"><button class="bouton">Tout cocher</button><button class="bouton">Tout décocher</button></div>`);
-        tout.children[0].addEventListener("click", () => { d.options.forEach((o) => d.ensemble.add(o.v)); sauverCriteres(c); dessinerFiltres(); dessinerResultats(); });
-        tout.children[1].addEventListener("click", () => { d.ensemble.clear(); sauverCriteres(c); dessinerFiltres(); dessinerResultats(); });
+        tout.children[0].addEventListener("click", () => { d.options.forEach((o) => d.ensemble.add(o.v)); sauver(d); dessinerFiltres(); dessinerResultats(); });
+        tout.children[1].addEventListener("click", () => { d.ensemble.clear(); sauver(d); dessinerFiltres(); dessinerResultats(); });
         cases.append(tout);
         if (d.note) cases.append(html(`<p class="note" style="margin-top:8px">${e(d.note)}</p>`));
         bloc.append(cases);
@@ -227,8 +241,14 @@ export async function recherche(page) {
   function dessinerResultats() {
     for (const b of page.querySelectorAll("[data-revoir]")) b.setAttribute("aria-pressed", String(b.dataset.revoir === c.revoir));
     const r = preferences().reglages;
-    const exclus = [r.exclure_animation !== false && "animation", r.exclure_jeunesse !== false && "jeunesse"].filter(Boolean);
-    page.querySelector(".rappel").innerHTML = `${exclus.length ? `Exclus d'office : ${e(exclus.join(", "))} (voir Réglages).` : ""} TNT et replay : <a href="#/guide">Guide, puis Rechercher</a>.${c.texte ? " La recherche par titre ignore les genres." : ""}`;
+    // Titres cherchés mais rangés dans une liste : on dit où ils sont.
+    const enListe = c.texte && !c.revoir ? titresEnListe(catalogue.items, c.texte, masques()) : [];
+    const ligneListes = enListe.length
+      ? ` Dans vos listes : ${enListe.slice(0, 3).map((x) => `« ${e(x.item.titre)} » (${e(NOMS_LISTES[x.liste])})`).join(", ")}${enListe.length > 3 ? ` et ${enListe.length - 3} autre${enListe.length > 4 ? "s" : ""}` : ""}. Touchez la pastille de la liste pour le voir.`
+      : "";
+    page.querySelector(".rappel").innerHTML = c.revoir
+      ? `Liste ${e(NOMS_LISTES[c.revoir])} seule, sans filtres de genre ni exclusions. Touchez à nouveau la pastille pour revenir à la recherche.`
+      : `Les titres de vos quatre listes sont cachés : une pastille affiche sa liste.${ligneListes} TNT et replay : <a href="#/guide">Guide, puis Rechercher</a>.${c.texte ? " La recherche par titre ignore les genres." : ""}`;
 
     const liste = filtrerCatalogue(catalogue.items, c, r, masques());
     resultats.innerHTML = "";
@@ -236,6 +256,10 @@ export async function recherche(page) {
       const voir = html(`<button class="bouton plein large">Voir ${liste.length} résultat${liste.length > 1 ? "s" : ""}</button>`);
       voir.addEventListener("click", () => { ouvert = null; dessinerFiltres(); dessinerResultats(); });
       resultats.append(voir);
+      return;
+    }
+    if (!liste.length && c.revoir) {
+      resultats.innerHTML = `<div class="vide">Aucun titre dans la liste ${e(NOMS_LISTES[c.revoir])}${c.types.size < 2 ? " pour ce type (filtre Films et séries)" : ""}.</div>`;
       return;
     }
     if (!liste.length) {
