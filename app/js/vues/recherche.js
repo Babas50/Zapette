@@ -126,6 +126,12 @@ function boutonsListes(item, icones = true) {
   return b("pas_pour_nous", "Pas pour moi", "non") + b("deja_vus", "Déjà vu", "oeil") + b("a_voir", "À voir", "plus") + b("a_revoir", "À revoir", "plus");
 }
 
+// Bouton « À suivre » des cartes de séries, en couleur quand la série est suivie.
+function boutonSuivre(item) {
+  const oui = suivie(item.id);
+  return `<button class="bouton" data-a="suivre" aria-pressed="${oui}"${oui ? ' style="border-color:var(--accent);color:var(--accent)"' : ""}>À suivre</button>`;
+}
+
 function messageListe(liste, ajoute, item) {
   if (!ajoute) return `« ${item.titre} » remis dans les résultats.`;
   return { pas_pour_nous: `« ${item.titre} » ne sera plus proposé.`, deja_vus: `« ${item.titre} » classé dans Déjà vus.`, a_voir: `« ${item.titre} » ajouté à la liste À voir.`, a_revoir: `« ${item.titre} » ajouté à la liste À revoir.` }[liste];
@@ -238,12 +244,21 @@ export async function recherche(page) {
         <div class="meta">${e(ligneInfos(item))}${item.note ? ` · ${e(item.note.toFixed(1))}` : ""}</div>
         ${etat ? `<div class="meta">${item.nb_saisons ? `${e(item.nb_saisons)} saison${item.nb_saisons > 1 ? "s" : ""} · ` : ""}${e(etat.ligne)}</div>` : ""}
         ${c.nouveautes && arriveeSur(item, c.plateformes) ? `<div class="meta">${e(ligneArrivee(item, catalogue))}</div>` : ""}</button>
-        <div class="etiquettes">${l ? `<span class="etiquette accent">${e(NOMS_LISTES[l])}</span>` : ""}${item.type === "tv" && suivie(item.id) ? '<span class="etiquette accent">Suivie</span>' : ""}${etiquettesAcces(item, catalogue, c.acces, c.plateformes)}</div>
-        <div class="actions compactes">${boutonsListes(item, false)}</div>
+        <div class="etiquettes">${l ? `<span class="etiquette accent">${e(NOMS_LISTES[l])}</span>` : ""}${etiquettesAcces(item, catalogue, c.acces, c.plateformes)}</div>
+        <div class="actions compactes${item.type === "tv" ? " trois" : ""}">${boutonsListes(item, false)}${item.type === "tv" ? boutonSuivre(item) : ""}</div>
       </div>
     </div>`);
     el.addEventListener("click", (ev) => {
       const b = ev.target.closest("[data-a]");
+      if (b?.dataset.a === "suivre") {
+        // Comme un bouton de liste : la série suivie quitte les résultats (sauf si
+        // « Séries suivies » est coché dans les filtres).
+        const ajoute = basculerSuivi(item);
+        toast(ajoute ? `${item.titre} ajoutée à vos séries (onglet Mes listes).` : `${item.titre} n'est plus suivie.`);
+        if (ajoute && !c.listes.has("suivies") && !listeDe(item)) el.remove();
+        else el.replaceWith(carte(item));
+        return;
+      }
       if (b) {
         const ajoute = basculerMasque(b.dataset.a, item);
         toast(messageListe(b.dataset.a, ajoute, item));
@@ -322,7 +337,7 @@ export async function filtres(page) {
     <div class="groupe groupe-filtres">
       ${intitule("Montrer aussi dans les résultats")}
       <div class="cases" style="padding:0">${LISTES_FILTRE.map((l) => `<label class="case"><input type="checkbox" data-liste="${l}" ${c.listes.has(l) ? "checked" : ""}> ${e(NOMS_FILTRE[l])} <span class="doux">${l === "suivies" ? preferences().series_suivies.length : preferences().masques[l].length}</span></label>`).join("")}</div>
-      <p class="note">Rien de coché par défaut : vos listes et vos séries suivies restent hors des résultats. Un titre affiché porte le nom de sa liste, ou « Suivie ». Tout se consulte dans l'onglet Mes listes.</p>
+      <p class="note">Rien de coché par défaut : vos listes et vos séries suivies restent hors des résultats. Un titre affiché porte le nom de sa liste ; une série suivie a son bouton « À suivre » en couleur. Tout se consulte dans l'onglet Mes listes.</p>
     </div>
     <div class="barre-bas"><button class="bouton" data-reinitialiser>Réinitialiser</button><button class="bouton plein" data-voir></button></div>`;
 

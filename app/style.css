@@ -106,6 +106,8 @@ img.affiche, .vignette img { color: transparent; font-size: 0; }
 .bouton.large { width: 100%; }
 .actions.compactes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .actions.compactes .bouton { padding: 8px 9px; white-space: nowrap; }
+/* Cartes de séries : 5 boutons (4 listes et « À suivre ») sur 2 lignes. */
+.actions.compactes.trois { grid-template-columns: 1fr 1fr 1fr; }
 .bouton:disabled { opacity: .5; }
 
 /* ------------------------------------------------------- filtres repliés */
