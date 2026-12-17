@@ -12,7 +12,7 @@ Le workflow `.github/workflows/programmes-tnt.yml` publie chaque nuit `data/prog
 
 ## Règles
 
-- Le guide ne fournit que des données factuelles : chaîne, titre, sous-titre, horaires, durée, catégorie, épisode, année et signalétique CSA. Ses résumés et ses images sont écartés, parce qu'ils sont protégés par le droit d'auteur des sites d'origine.
+- Le guide ne fournit que des données factuelles : chaîne, titre, sous-titre, horaires, durée, catégorie, épisode, année, signalétique CSA, et les noms du générique (2 réalisateurs et 6 acteurs au plus, pour la recherche). Ses résumés et ses images sont écartés, parce qu'ils sont protégés par le droit d'auteur des sites d'origine.
 - Un guide est refusé s'il couvre moins de 20 chaînes ou moins de 48 h à venir. Dans ce cas, le fichier précédent reste en place.
 - Si les deux sources échouent, le workflow échoue et GitHub prévient par e-mail. Comme le guide couvre environ 8 jours, l'appli reste utilisable quelques jours.
 - L'appli doit afficher `genere_le` et les lignes d'`attribution`, ce que demandent XML TV Fr et TMDB.

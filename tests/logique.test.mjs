@@ -37,6 +37,32 @@ test("soirée, en cours, recherche TNT sans exclusion", () => {
   assert.equal(L.replayDe("W9.fr").nom, "M6+");
 });
 
+test("recherche TNT : mots dans tout ordre, générique, programmes passés", () => {
+  const p = (debut, fin, titre, x = {}) => ({ chaine: "TF1.fr", debut, fin, titre, categorie: "Série", duree: 60, ...x });
+  const i = L.indexerProgrammes({
+    chaines: [{ id: "TF1.fr", nom: "TF1", ordre: 1 }],
+    programmes: [
+      p("2026-12-15T09:00:00+01:00", "2026-12-15T10:00:00+01:00", "Hier matin"),
+      p("2026-12-16T13:55:00+01:00", "2026-12-16T14:40:00+01:00", "Les Feux de l'amour"),
+      p("2026-12-16T21:10:00+01:00", "2026-12-16T23:00:00+01:00", "Un film", { categorie: "Film policier", acteurs: ["Jean Réno"], realisateurs: ["Luc Besson"] }),
+      p("2026-12-16T08:00:00+01:00", "2026-12-16T09:00:00+01:00", "Télématin", { categorie: "Magazine" }),
+      p("2026-12-16T07:00:00+01:00", "2026-12-16T08:00:00+01:00", "Télématin", { categorie: "Magazine" }),
+    ],
+  });
+  const maintenant = new Date("2026-12-16T12:00:00+01:00");
+  const depuis = L.instantParis("2026-12-16", 0);
+  const titres = (f) => L.rechercherTnt(i, f, maintenant, depuis).map((r) => `${r.programme.titre}${r.passe ? " (passé)" : ""}`);
+  assert.deepEqual(titres({ texte: "amour feux" }), ["Les Feux de l'amour"]);
+  assert.deepEqual(titres({ texte: "jean reno" }), ["Un film"]);
+  assert.deepEqual(titres({ texte: "besson" }), ["Un film"]);
+  assert.deepEqual(titres({ texte: "policier" }), ["Un film"]);
+  assert.deepEqual(titres({ texte: "TELEMATIN" }), ["Télématin (passé)", "Télématin (passé)"]);
+  assert.deepEqual(L.rechercherTnt(i, { texte: "telematin" }, maintenant, depuis).map((r) => r.programme.debut.slice(11, 16)), ["08:00", "07:00"]);
+  assert.deepEqual(titres({ texte: "hier" }), []);
+  assert.deepEqual(titres({ texte: "feux", famille: "Film" }), []);
+  assert.deepEqual(L.personnesTrouvees(i.parChaine.get("TF1.fr").find((x) => x.acteurs), "reno"), ["Jean Réno"]);
+});
+
 const item = (x) => ({ type: "movie", id: 1, titre: "T", genres: [28], plateformes: [8], pays: ["US"], langue: "en", note: 7, votes: 10, duree: 120, ...x });
 const criteres = (x = {}) => ({ texte: "", plateformes: new Set([8]), genres: new Set(["action"]), origines: new Set(L.ORIGINES.map((o) => o.cle)), type: "tous", tri: "populaire", revoir: false, ...x });
 const sansMasque = { pas_pour_nous: new Set(), deja_vus: new Set(), a_voir: new Set(), a_revoir: new Set() };
