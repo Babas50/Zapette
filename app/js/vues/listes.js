@@ -26,7 +26,7 @@ export async function listes(page) {
   }
   requestAnimationFrame(() => page.querySelector('[data-onglet][aria-pressed="true"]')?.scrollIntoView({ inline: "center", block: "nearest" }));
   const zone = page.querySelector(".contenu-liste");
-  if (actif === "series") await seriesVue(zone, { sansTitre: true });
+  if (actif === "series") await seriesVue(zone, { sansTitre: true, apres: () => listes(page) });
   else await listeTitres(zone, actif, () => listes(page));
 }
 
@@ -50,7 +50,7 @@ async function listeTitres(zone, nom, redessiner) {
       <select data-type aria-label="Type" style="flex:1"><option value="tous">Films et séries</option><option value="movie">Films</option><option value="tv">Séries</option></select>
     </div>
     <div class="liste" style="margin-top:14px"></div>
-    <p class="note" style="margin-top:14px">Un titre n'est que dans une liste à la fois. Les titres de vos listes n'apparaissent pas dans la Recherche, sauf si vous le demandez dans ses filtres (« Mes listes »).</p>`;
+    <p class="note" style="margin-top:14px">Un titre n'est que dans une liste à la fois. La Recherche montre « À voir » et « À revoir », et cache « Déjà vus » et « Pas pour moi ». Ses filtres (« Mes listes ») permettent de changer ce choix.</p>`;
   zone.querySelector("[data-tri]").value = tri;
   zone.querySelector("[data-type]").value = type;
   zone.querySelector("[data-tri]").addEventListener("change", (ev) => { local.mesListesTri = ev.target.value; sauverLocal(); redessiner(); });

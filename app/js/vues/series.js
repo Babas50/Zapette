@@ -1,8 +1,9 @@
 // Séries suivies (pastille « Séries suivies » de l'onglet Mes listes) : séries suivies sur ce téléphone, états d'après TMDB
 // (dates internationales). Les nouveautés depuis la dernière visite sont signalées.
-import { basculerSuivi, donnees, local, marquerVues, nouveautes, preferences, sauverLocal, suivie } from "../etat.js";
+import { NOMS_LISTES, basculerSuivi, donnees, listeDe, local, marquerVues, nouveautes, preferences, sauverLocal, suivie } from "../etat.js";
 import { dateFr, filtreEtat, heureParis, idDepuisLien, jourParis, libelleEtat, NOMS_GENRES, normaliser, ORDRE_ETATS } from "../logique.js";
 import { chargement, e, erreurDonnees, feuille, html, icone, image, pied, toast } from "../ui.js";
+import { modifierClassement } from "./classement.js";
 
 const FILTRES = [
   { cle: "toutes", nom: "Toutes" },
@@ -73,24 +74,22 @@ export async function seriesVue(page, options = {}) {
       : libelleEtat(s.etat, maintenant);
     const genre = (s.genres || []).map((g) => NOMS_GENRES[g]).find(Boolean);
     const plateforme = (s.plateformes || []).map((p) => nomsPlateformes.get(p)).find(Boolean);
+    const item = { type: "tv", id: s.id, titre: s.titre, etat: s.etat };
+    const classee = listeDe(item);
     const carte = html(`<div class="carte" style="align-items:flex-start${nouvelles.has(s.id) ? ";box-shadow:inset 0 0 0 1px var(--accent)" : ""}">
-      <a href="https://www.themoviedb.org/tv/${s.id}" target="_blank" rel="noopener" style="display:contents">
-        ${image(s.affiche, "")}
-        <div class="corps">
+      <a href="https://www.themoviedb.org/tv/${s.id}" target="_blank" rel="noopener" style="flex:none" aria-hidden="true" tabindex="-1">${image(s.affiche, "")}</a>
+      <div class="corps">
+        <a href="https://www.themoviedb.org/tv/${s.id}" target="_blank" rel="noopener" style="display:block;text-decoration:none">
           <div class="titre">${e(s.titre)}${nouvelles.has(s.id) ? ' <span class="etiquette accent">Nouveau</span>' : ""}</div>
           <div class="meta">${e([genre, plateforme].filter(Boolean).join(" · ") || "Série")}</div>
-          <div class="etiquettes"><span class="etiquette ${l.classe}">${e(l.ligne)}</span></div>
+          <div class="etiquettes"><span class="etiquette ${l.classe}">${e(l.ligne)}</span>${classee ? `<span class="etiquette">${e(NOMS_LISTES[classee])}</span>` : ""}</div>
           <div class="meta">${e([l.detail, "ouvrir la fiche TMDB"].filter(Boolean).join(" · "))}</div>
-        </div>
-      </a>
-      <button class="fermer" aria-label="Ne plus suivre ${e(s.titre)}" title="Ne plus suivre">${icone("croix", 16)}</button>
+        </a>
+        <div class="actions"><button class="bouton" data-modifier aria-label="Modifier ${e(s.titre)}">Modifier</button></div>
+      </div>
     </div>`);
-    carte.querySelector(".fermer").addEventListener("click", () => {
-      if (!confirm(`Ne plus suivre « ${s.titre} » ?`)) return;
-      basculerSuivi(s);
-      toast(`${s.titre} n'est plus suivie.`);
-      redessiner();
-    });
+    // Après un changement, redessiner tout l'onglet : les compteurs des listes changent aussi.
+    carte.querySelector("[data-modifier]").addEventListener("click", () => modifierClassement(item, options.apres || redessiner));
     zone.append(carte);
   }
   page.querySelector(".ajouter").addEventListener("click", () => ajouter(toutes, redessiner));

@@ -7,10 +7,13 @@ import {
   PAYS_COURTS, raisonExclusion, REGLAGES_DEFAUT, titresEnListe, TYPES,
 } from "../logique.js";
 import { chargement, e, erreurDonnees, feuille, html, icone, image, pied, toast } from "../ui.js";
+import { modifierClassement } from "./classement.js";
 
 const PAR_PAGE = 30;
 // Listes du filtre « Mes listes » : les quatre listes, puis les séries suivies.
 const LISTES_FILTRE = [...LISTES_ORDRE, "suivies"];
+// Listes montrées par défaut : déjà repérées, donc toujours candidates pour ce soir.
+const LISTES_DEFAUT = ["a_voir", "a_revoir"];
 const NOMS_FILTRE = { ...NOMS_LISTES, suivies: "Séries suivies" };
 
 /** Listes de titres et séries suivies (clés tv:id), pour filtrer la Recherche. */
@@ -33,7 +36,8 @@ function criteres(catalogue) {
     nouveautes: [7, 30].includes(c.nouveautes) ? c.nouveautes : 0,
     tri: c.tri || "populaire",
     annees: lireAnnees(c.annees),
-    listes: new Set((c.listes || []).filter((l) => LISTES_FILTRE.includes(l))),
+    // Choix enregistré avant que À voir et À revoir soient montrées par défaut : on les ajoute.
+    listes: new Set([...(c.listes || []), ...(c.listes_v2 ? [] : LISTES_DEFAUT)].filter((l) => LISTES_FILTRE.includes(l))),
   };
 }
 
@@ -41,7 +45,7 @@ function sauverCriteres(c) {
   local.recherche = {
     ...local.recherche, texte: c.texte, tri: c.tri, nouveautes: c.nouveautes, annees: c.annees, type: undefined, revoir: undefined, origines: undefined,
     plateformes_off: c.tous.filter((p) => !c.plateformes.has(p)),
-    genres: [...c.genres], types: [...c.types], acces: [...c.acces], listes: [...c.listes], genres_v2: true,
+    genres: [...c.genres], types: [...c.types], acces: [...c.acces], listes: [...c.listes], genres_v2: true, listes_v2: true,
   };
   sauverLocal();
 }
@@ -59,7 +63,7 @@ function filtresModifies(c) {
     c.annees !== null,
     r.note_min !== REGLAGES_DEFAUT.note_min,
     r.duree_max !== REGLAGES_DEFAUT.duree_max,
-    c.listes.size > 0,
+    !memes(c.listes, new Set(LISTES_DEFAUT)),
   ].filter(Boolean).length;
 }
 
@@ -69,7 +73,7 @@ function reinitialiser(c) {
   c.acces = new Set(["abo"]);
   c.genres = new Set(GENRES_DEFAUT);
   c.annees = null;
-  c.listes = new Set();
+  c.listes = new Set(LISTES_DEFAUT);
   sauverCriteres(c);
   modifier((p) => { p.reglages.note_min = REGLAGES_DEFAUT.note_min; p.reglages.duree_max = REGLAGES_DEFAUT.duree_max; });
 }
@@ -90,7 +94,8 @@ function resumeFiltres(c, catalogue) {
   if (r.duree_max) t.push(`${duree(r.duree_max)} max`);
   if (!memes(c.genres, new Set(GENRES_DEFAUT))) t.push("Genres modifiés");
   else t.push("Sans animation");
-  if (c.listes.size) t.push(`Avec ${LISTES_FILTRE.filter((l) => c.listes.has(l)).map((l) => NOMS_FILTRE[l]).join(", ")}`);
+  if (!c.listes.size) t.push("Sans vos listes");
+  else if (!memes(c.listes, new Set(LISTES_DEFAUT))) t.push(`Avec ${LISTES_FILTRE.filter((l) => c.listes.has(l)).map((l) => NOMS_FILTRE[l]).join(", ")}`);
   return t;
 }
 
@@ -130,11 +135,8 @@ function boutonsListes(item, icones = true) {
   return b("pas_pour_nous", "Pas pour moi", "non") + b("deja_vus", "Déjà vu", "oeil") + b("a_voir", "À voir", "plus") + b("a_revoir", "À revoir", "plus");
 }
 
-// Bouton « À suivre » des cartes de séries, en couleur quand la série est suivie.
-function boutonSuivre(item) {
-  const oui = suivie(item.id);
-  return `<button class="bouton" data-a="suivre" aria-pressed="${oui}"${oui ? ' style="border-color:var(--accent);color:var(--accent)"' : ""}>À suivre</button>`;
-}
+// Bouton « À suivre » des cartes de séries non classées.
+const BOUTON_SUIVRE = '<button class="bouton" data-a="suivre">À suivre</button>';
 
 function messageListe(liste, ajoute, item) {
   if (!ajoute) return `« ${item.titre} » remis dans les résultats.`;
@@ -241,6 +243,8 @@ export async function recherche(page) {
   function carte(item) {
     const etat = item.type === "tv" && item.etat ? libelleEtat(item.etat, new Date()) : null;
     const l = listeDe(item);
+    // Titre déjà classé : le nom de sa liste et un seul bouton, au lieu de tous les boutons.
+    const classe = l || (item.type === "tv" && suivie(item.id) ? "suivies" : null);
     const el = html(`<div class="carte" style="align-items:flex-start">
       <button class="sans-style" style="all:unset;cursor:pointer;flex:none" aria-label="Fiche de ${e(item.titre)}">${image(item.affiche, "")}</button>
       <div class="corps">
@@ -248,11 +252,13 @@ export async function recherche(page) {
         <div class="meta">${e(ligneInfos(item))}${item.note ? ` · ${e(item.note.toFixed(1))}` : ""}</div>
         ${etat ? `<div class="meta">${item.nb_saisons ? `${e(item.nb_saisons)} saison${item.nb_saisons > 1 ? "s" : ""} · ` : ""}${e(etat.ligne)}</div>` : ""}
         ${c.nouveautes && arriveeSur(item, c.plateformes) ? `<div class="meta">${e(ligneArrivee(item, catalogue))}</div>` : ""}</button>
-        <div class="etiquettes">${l ? `<span class="etiquette accent">${e(NOMS_LISTES[l])}</span>` : ""}${etiquettesAcces(item, catalogue, c.acces, c.plateformes)}</div>
-        <div class="actions compactes${item.type === "tv" ? " trois" : ""}">${boutonsListes(item, false)}${item.type === "tv" ? boutonSuivre(item) : ""}</div>
+        <div class="etiquettes">${classe ? `<span class="etiquette accent">${e(NOMS_FILTRE[classe])}</span>` : ""}${etiquettesAcces(item, catalogue, c.acces, c.plateformes)}</div>
+        ${classe ? '<div class="actions"><button class="bouton" data-modifier>Modifier</button></div>'
+    : `<div class="actions compactes${item.type === "tv" ? " trois" : ""}">${boutonsListes(item, false)}${item.type === "tv" ? BOUTON_SUIVRE : ""}</div>`}
       </div>
     </div>`);
     el.addEventListener("click", (ev) => {
+      if (ev.target.closest("[data-modifier]")) { modifierClassement(item, dessinerResultats); return; }
       const b = ev.target.closest("[data-a]");
       if (b?.dataset.a === "suivre") {
         // Comme un bouton de liste : la série suivie quitte les résultats (sauf si
@@ -343,7 +349,7 @@ export async function filtres(page) {
     <div class="groupe groupe-filtres">
       ${intitule("Montrer aussi dans les résultats")}
       <div class="cases" style="padding:0">${LISTES_FILTRE.map((l) => `<label class="case"><input type="checkbox" data-liste="${l}" ${c.listes.has(l) ? "checked" : ""}> ${e(NOMS_FILTRE[l])} <span class="doux">${l === "suivies" ? preferences().series_suivies.length : preferences().masques[l].length}</span></label>`).join("")}</div>
-      <p class="note">Rien de coché par défaut : vos listes et vos séries suivies restent hors des résultats. Un titre affiché porte le nom de sa liste ; une série suivie a son bouton « À suivre » en couleur. Tout se consulte dans l'onglet Mes listes.</p>
+      <p class="note">Par défaut, « À voir » et « À revoir » sont montrées ; le reste est caché. Un titre déjà classé porte le nom de sa liste et un bouton « Modifier ». Tout se consulte dans l'onglet Mes listes.</p>
     </div>
     <div class="barre-bas"><button class="bouton" data-reinitialiser>Réinitialiser</button><button class="bouton plein" data-voir></button></div>`;
 
