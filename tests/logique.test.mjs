@@ -151,6 +151,29 @@ test("films et séries, accès, nouveautés", () => {
   assert.deepEqual(ids({ nouveautes: 30, plateformes: new Set([8, 119]) }), [8, 6, 7]);
 });
 
+test("filtre par année de sortie", () => {
+  const items = [item({ id: 1, votes: 5, annee: 2026 }), item({ id: 2, votes: 4, annee: 2021 }), item({ id: 3, votes: 3, annee: 2020 }), item({ id: 4, votes: 2, type: "tv", annee: 1994 }), item({ id: 5, votes: 1, annee: undefined })];
+  const ids = (annees, date = "2026-12-21T10:00:00Z", x = {}) => L.filtrerCatalogue(items, criteres({ annees, ...x }), {}, sansMasque, new Date(date)).map((i) => i.id);
+  assert.deepEqual(ids(null), [1, 2, 3, 4, 5]);
+  assert.deepEqual(ids({ moins: 5 }), [1, 2]);
+  // La limite suit l'année en cours, à l'heure de Paris.
+  assert.deepEqual(ids({ moins: 5 }, "2026-12-31T23:30:00Z"), [1]);
+  assert.deepEqual(ids({ de: 1994, a: 2020 }), [3, 4]);
+  assert.deepEqual(ids({ de: 1994, a: 1994 }), [4]);
+  // Aussi pour une recherche par titre, avec la raison.
+  assert.deepEqual(ids({ moins: 5 }, undefined, { texte: "t" }), [1, 2]);
+  assert.equal(L.raisonExclusion(items[2], {}, undefined, { de: 2021, a: 2026 }), "année de sortie");
+  assert.equal(L.libelleAnnees(null), "");
+  assert.equal(L.libelleAnnees({ moins: 1 }), "Moins de 1 an");
+  assert.equal(L.libelleAnnees({ moins: 5 }), "Moins de 5 ans");
+  assert.equal(L.libelleAnnees({ de: 1990, a: 2005 }), "1990 à 2005");
+  assert.equal(L.libelleAnnees({ de: 1994, a: 1994 }), "1994");
+  // Valeur enregistrée ou importée : tout ce qui est inattendu est ignoré.
+  assert.deepEqual(L.lireAnnees({ moins: 10 }), { moins: 10 });
+  assert.deepEqual(L.lireAnnees({ de: 1990, a: 2005 }), { de: 1990, a: 2005 });
+  for (const v of [undefined, null, 5, "x", { moins: 3 }, { de: 2005, a: 1990 }, { de: "1990", a: 2005 }, { de: 1, a: 999999999 }]) assert.equal(L.lireAnnees(v), null);
+});
+
 test("libellés des séries", () => {
   const maintenant = new Date("2026-12-15T12:00:00Z");
   assert.equal(L.libelleEtat({ code: "annoncee", saison: 3, date: "2027-06-21" }, maintenant).ligne, "Saison 3 annoncée · 21 juin 2027");

@@ -289,6 +289,31 @@ export const REGLAGES_DEFAUT = {
 };
 export const DUREES = [{ v: 0, nom: "Pas de maximum" }, { v: 105, nom: "1 h 45" }, { v: 120, nom: "2 h" }, { v: 150, nom: "2 h 30" }, { v: 180, nom: "3 h" }];
 
+// Filtre « Année de sortie » : null (sans limite), { moins: n } (sorti depuis moins
+// de n ans, suit l'année en cours) ou { de, a } (période fixe, bornes comprises).
+export const ANNEES_MOINS = [1, 2, 5, 10, 20];
+
+/** Relit un filtre d'années enregistré ; toute valeur inattendue donne null. */
+export function lireAnnees(v) {
+  if (ANNEES_MOINS.includes(v?.moins)) return { moins: v.moins };
+  if (Number.isInteger(v?.de) && Number.isInteger(v?.a) && v.de >= 1880 && v.a <= 2200 && v.de <= v.a) return { de: v.de, a: v.a };
+  return null;
+}
+
+/** Première et dernière année acceptées, ou null. TMDB : première saison pour une série. */
+export function bornesAnnees(annees, maintenant = new Date()) {
+  if (!annees) return null;
+  if (annees.moins) return { de: Number(jourParis(maintenant).slice(0, 4)) - annees.moins, a: Infinity };
+  return annees;
+}
+
+/** « Moins de 5 ans », « 1990 à 2005 », « 1994 », ou "" sans limite. */
+export function libelleAnnees(annees) {
+  if (!annees) return "";
+  if (annees.moins) return `Moins de ${annees.moins} an${annees.moins > 1 ? "s" : ""}`;
+  return annees.de === annees.a ? String(annees.de) : `${annees.de} à ${annees.a}`;
+}
+
 // Anciens réglages (avant la fusion des genres dans la Recherche) : encore lus
 // dans les sauvegardes pour être convertis par migrerGenres.
 const ANCIENS_REGLAGES = { exclure_animation: true, exclure_jeunesse: true, genres_exclus: [10764, 10767, 10766] };
@@ -320,15 +345,17 @@ export function genreBloque(item, genresCoches) {
 }
 
 /**
- * Raison pour laquelle un titre est écarté (genre bloquant décoché, note, durée), ou null.
+ * Raison pour laquelle un titre est écarté (genre bloquant décoché, note, durée, année), ou null.
  * genresCoches : Set des clés de genres cochées (défaut : genres par défaut).
+ * bornes : années acceptées (bornesAnnees), ou null.
  */
-export function raisonExclusion(item, reglages, genresCoches = new Set(GENRES_DEFAUT)) {
+export function raisonExclusion(item, reglages, genresCoches = new Set(GENRES_DEFAUT), bornes = null) {
   const r = { ...REGLAGES_DEFAUT, ...reglages };
   const bloque = genreBloque(item, genresCoches);
   if (bloque) return bloque.nom.toLowerCase();
   if (r.note_min && (item.note || 0) < r.note_min) return "note";
   if (r.duree_max && item.type === "movie" && item.duree && item.duree > r.duree_max) return "durée";
+  if (bornes && !(item.annee >= bornes.de && item.annee <= bornes.a)) return "année de sortie";
   return null;
 }
 
@@ -368,8 +395,9 @@ export function titresEnListe(items, texte, masques) {
 /**
  * Filtre et trie le catalogue.
  * criteres : { texte, plateformes:Set, genres:Set de clés, types:Set de "movie"/"tv",
- *   acces:Set de "abo"/"location"/"achat", nouveautes:0|7|30 (jours), tri, listes:Set }
- * maintenant : pour les nouveautés.
+ *   acces:Set de "abo"/"location"/"achat", nouveautes:0|7|30 (jours), tri, listes:Set,
+ *   annees:null|{moins}|{de, a} }
+ * maintenant : pour les nouveautés et les années.
  * masques : { pas_pour_nous, deja_vus, a_voir, a_revoir : Set de clés }
  * listes : listes dont les titres sont montrés aussi (« Montrer aussi dans les résultats ») ;
  * les titres des autres listes sont cachés. Ils passent alors les mêmes filtres que les autres.
@@ -378,6 +406,7 @@ export function filtrerCatalogue(items, criteres, reglages, masques, maintenant 
   const cible = normaliser(criteres.texte);
   const types = criteres.types || new Set(["movie", "tv"]);
   const depuis = criteres.nouveautes ? jourParis(new Date(maintenant.getTime() - criteres.nouveautes * 86400000)) : null;
+  const bornes = bornesAnnees(criteres.annees, maintenant);
   const idsGenres = new Set(GENRES.filter((g) => criteres.genres.has(g.cle)).flatMap((g) => g.ids));
   const resultat = [];
   for (const item of items) {
@@ -393,8 +422,8 @@ export function filtrerCatalogue(items, criteres, reglages, masques, maintenant 
     if (cible) {
       if (!normaliser(`${item.titre} ${item.titre_original || ""}`).includes(cible)) continue;
     } else if (!(item.genres || []).some((x) => idsGenres.has(x))) continue;
-    // Genres bloquants décochés, note et durée : même pour une recherche par titre.
-    if (raisonExclusion(item, reglages, criteres.genres)) continue;
+    // Genres bloquants décochés, note, durée et année : même pour une recherche par titre.
+    if (raisonExclusion(item, reglages, criteres.genres, bornes)) continue;
     resultat.push(item);
   }
   const tris = {

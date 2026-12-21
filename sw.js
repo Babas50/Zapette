@@ -1,10 +1,10 @@
 // Service worker de Zapette : l'appli s'ouvre hors ligne avec les dernières données reçues.
-const VERSION = "zapette-v17";
+const VERSION = "zapette-v18";
 const COQUILLE = [
   "./", "index.html", "manifest.webmanifest", "app/style.css",
   "app/fonts/bebas-neue-latin.woff2", "app/fonts/inter-latin.woff2",
   "app/js/main.js", "app/js/etat.js", "app/js/logique.js", "app/js/ui.js",
-  "app/js/vues/tele.js", "app/js/vues/recherche.js", "app/js/vues/actus.js", "app/js/vues/series.js", "app/js/vues/listes.js", "app/js/vues/gouts.js",
+  "app/js/vues/tele.js", "app/js/vues/recherche.js", "app/js/vues/actus.js", "app/js/vues/series.js", "app/js/vues/listes.js", "app/js/vues/gouts.js", "app/js/vues/classement.js",
   "icons/icone-192.png", "icons/icone-512.png",
 ];
 const DONNEES = `${VERSION}-donnees`;
