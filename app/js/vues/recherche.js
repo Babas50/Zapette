@@ -3,7 +3,7 @@
 // Les titres des quatre listes sont cachés, sauf ceux des listes cochées dans les filtres.
 import { LISTES_ORDRE, NOMS_LISTES, basculerMasque, basculerSuivi, donnees, listeDe, local, masques, modifier, preferences, sauverLocal, suivie } from "../etat.js";
 import {
-  ACCES, arriveeSur, cleItem, dateFr, DUREES, duree, filtrerCatalogue, GENRES, GENRES_DEFAUT, heureParis, jourParis, libelleEtat, NOMS_GENRES, NOTES, noteFr,
+  ACCES, ANNEES_MOINS, arriveeSur, bornesAnnees, cleItem, dateFr, DUREES, duree, filtrerCatalogue, GENRES, GENRES_DEFAUT, heureParis, jourParis, libelleAnnees, libelleEtat, lireAnnees, NOMS_GENRES, NOTES, noteFr,
   PAYS_COURTS, raisonExclusion, REGLAGES_DEFAUT, titresEnListe, TYPES,
 } from "../logique.js";
 import { chargement, e, erreurDonnees, feuille, html, icone, image, pied, toast } from "../ui.js";
@@ -32,13 +32,14 @@ function criteres(catalogue) {
     acces: new Set(c.acces || ["abo"]),
     nouveautes: [7, 30].includes(c.nouveautes) ? c.nouveautes : 0,
     tri: c.tri || "populaire",
+    annees: lireAnnees(c.annees),
     listes: new Set((c.listes || []).filter((l) => LISTES_FILTRE.includes(l))),
   };
 }
 
 function sauverCriteres(c) {
   local.recherche = {
-    ...local.recherche, texte: c.texte, tri: c.tri, nouveautes: c.nouveautes, type: undefined, revoir: undefined, origines: undefined,
+    ...local.recherche, texte: c.texte, tri: c.tri, nouveautes: c.nouveautes, annees: c.annees, type: undefined, revoir: undefined, origines: undefined,
     plateformes_off: c.tous.filter((p) => !c.plateformes.has(p)),
     genres: [...c.genres], types: [...c.types], acces: [...c.acces], listes: [...c.listes], genres_v2: true,
   };
@@ -55,6 +56,7 @@ function filtresModifies(c) {
     c.plateformes.size !== c.tous.length,
     !memes(c.acces, new Set(["abo"])),
     !memes(c.genres, new Set(GENRES_DEFAUT)),
+    c.annees !== null,
     r.note_min !== REGLAGES_DEFAUT.note_min,
     r.duree_max !== REGLAGES_DEFAUT.duree_max,
     c.listes.size > 0,
@@ -66,6 +68,7 @@ function reinitialiser(c) {
   c.tous.forEach((p) => c.plateformes.add(p));
   c.acces = new Set(["abo"]);
   c.genres = new Set(GENRES_DEFAUT);
+  c.annees = null;
   c.listes = new Set();
   sauverCriteres(c);
   modifier((p) => { p.reglages.note_min = REGLAGES_DEFAUT.note_min; p.reglages.duree_max = REGLAGES_DEFAUT.duree_max; });
@@ -82,6 +85,7 @@ function resumeFiltres(c, catalogue) {
   if (c.acces.has("location")) t.push("Location");
   if (c.acces.has("achat")) t.push("Achat");
   if (!c.acces.has("abo")) t.push("Sans abonnement");
+  if (c.annees) t.push(libelleAnnees(c.annees));
   if (r.note_min) t.push(`Note ${String(r.note_min).replace(".", ",")}+`);
   if (r.duree_max) t.push(`${duree(r.duree_max)} max`);
   if (!memes(c.genres, new Set(GENRES_DEFAUT))) t.push("Genres modifiés");
@@ -222,7 +226,7 @@ export async function recherche(page) {
     resultats.innerHTML = "";
     if (!liste.length) {
       const brut = c.texte ? catalogue.items.find((i) => (i.titre || "").toLowerCase().includes(c.texte.toLowerCase()) && !enListe.some((x) => x.item === i)) : null;
-      const raison = brut ? raisonExclusion(brut, r, c.genres) : null;
+      const raison = brut ? raisonExclusion(brut, r, c.genres, bornesAnnees(c.annees)) : null;
       resultats.innerHTML = `<div class="vide">Aucun résultat.${raison ? ` « ${e(brut.titre)} » est écarté par vos filtres (${e(raison)}).` : ""}${c.texte ? " Le catalogue ne contient que les titres de vos plateformes et des boutiques de location ou d'achat (filtre Accès)." : ""}${c.nouveautes && !c.texte ? " Le filtre Nouveautés est actif." : ""}</div>`;
       return;
     }
@@ -326,14 +330,16 @@ export async function filtres(page) {
       <p class="note">Séries : TMDB lie Action et Aventure, et SF et Fantastique. Pour cacher ces séries, décochez les deux.</p>
       <div class="actions"><button class="bouton" data-genres="defaut">Genres par défaut</button><button class="bouton" data-genres="tous">Tout cocher</button></div>
     </div>
-    <h2>3. Qualité</h2>
+    <h2>3. Année de sortie</h2>
+    <div class="groupe groupe-filtres" data-annees></div>
+    <h2>4. Qualité</h2>
     <div class="groupe">
       <div class="reglage"><div class="corps"><span class="titre">Note TMDB minimum</span><small>Note des spectateurs, sur 10</small></div>
         <select data-note>${NOTES.map((v) => `<option value="${v}">${e(noteFr(v))}</option>`).join("")}</select></div>
       <div class="reglage"><div class="corps"><span class="titre">Durée max des films</span></div>
         <select data-duree>${DUREES.map((d) => `<option value="${d.v}">${e(d.nom)}</option>`).join("")}</select></div>
     </div>
-    <h2>4. Mes listes</h2>
+    <h2>5. Mes listes</h2>
     <div class="groupe groupe-filtres">
       ${intitule("Montrer aussi dans les résultats")}
       <div class="cases" style="padding:0">${LISTES_FILTRE.map((l) => `<label class="case"><input type="checkbox" data-liste="${l}" ${c.listes.has(l) ? "checked" : ""}> ${e(NOMS_FILTRE[l])} <span class="doux">${l === "suivies" ? preferences().series_suivies.length : preferences().masques[l].length}</span></label>`).join("")}</div>
@@ -366,6 +372,44 @@ export async function filtres(page) {
       compter();
     });
   }
+  // Année de sortie : le groupe est redessiné à chaque choix (les listes De et À
+  // n'apparaissent que pour une période précise).
+  const zoneAnnees = page.querySelector("[data-annees]");
+  const anneeEnCours = Number(jourParis(new Date()).slice(0, 4));
+  const premiereAnnee = catalogue.items.reduce((min, i) => (i.annee && i.annee < min ? i.annee : min), anneeEnCours);
+  function dessinerAnnees() {
+    const periode = c.annees?.de ? c.annees : null;
+    const annees = [];
+    for (let x = Math.max(anneeEnCours, periode?.a || 0); x >= Math.min(premiereAnnee, periode?.de || premiereAnnee); x--) annees.push(x);
+    const choix = (borne, nom) => `<label>${nom}<select data-borne="${borne}">${annees.map((x) => `<option${x === periode[borne] ? " selected" : ""}>${x}</option>`).join("")}</select></label>`;
+    zoneAnnees.innerHTML = `
+      ${intitule("Sorti depuis moins de")}
+      <div class="puces">${puce("data-moins", 0, "Sans limite", !c.annees)}${ANNEES_MOINS.map((x) => puce("data-moins", x, `${x} an${x > 1 ? "s" : ""}`, c.annees?.moins === x)).join("")}</div>
+      ${intitule("Ou une période précise")}
+      <div class="puces">${puce("data-periode", 1, "De… à…", !!periode)}</div>
+      ${periode ? `<div class="ligne-filtres">${choix("de", "De")}${choix("a", "À")}</div>` : ""}
+      <p class="note">${c.annees?.moins ? `Titres sortis depuis ${bornesAnnees(c.annees).de}. ` : ""}Séries : année de la première saison.</p>`;
+  }
+  const choisirAnnees = (annees, cible) => {
+    c.annees = annees;
+    sauverCriteres(c);
+    dessinerAnnees();
+    zoneAnnees.querySelector(cible)?.focus({ preventScroll: true });
+    compter();
+  };
+  zoneAnnees.addEventListener("click", (ev) => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.moins) choisirAnnees(lireAnnees({ moins: Number(b.dataset.moins) }), `[data-moins="${b.dataset.moins}"]`);
+    // La période part du choix précédent, sinon de tout le catalogue.
+    else if (!c.annees?.de) choisirAnnees({ de: bornesAnnees(c.annees)?.de ?? premiereAnnee, a: anneeEnCours }, "[data-periode]");
+  });
+  zoneAnnees.addEventListener("change", (ev) => {
+    const borne = ev.target.dataset.borne, v = Number(ev.target.value);
+    // Bornes inversées : l'autre borne suit celle qu'on vient de choisir.
+    choisirAnnees(borne === "de" ? { de: v, a: Math.max(v, c.annees.a) } : { de: Math.min(v, c.annees.de), a: v }, `[data-borne="${borne}"]`);
+  });
+  dessinerAnnees();
   page.querySelector("[data-note]").addEventListener("change", (ev) => { modifier((p) => { p.reglages.note_min = Number(ev.target.value); }); compter(); });
   page.querySelector("[data-duree]").addEventListener("change", (ev) => { modifier((p) => { p.reglages.duree_max = Number(ev.target.value); }); compter(); });
   page.querySelector("[data-reinitialiser]").addEventListener("click", () => { reinitialiser(c); filtres(page); });

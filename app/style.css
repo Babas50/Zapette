@@ -220,6 +220,7 @@ textarea, input[type="password"], input[type="text"].saisie { width: 100%; backg
 .puce.bloquant { border-style: dashed; }
 .puce.bloquant[aria-pressed="true"] { border-style: solid; }
 .groupe select { min-width: 140px; }
+.groupe .ligne-filtres select { min-width: 0; width: 100%; color: var(--texte); }
 .barre-bas { position: sticky; bottom: calc(var(--nav) + env(safe-area-inset-bottom)); display: flex; gap: 8px; padding: 12px 0; background: var(--fond); }
 .barre-bas .bouton { flex: 1; }
 .barre-bas .bouton.plein { flex: 2; }
