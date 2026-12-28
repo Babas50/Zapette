@@ -28,18 +28,6 @@
 },
 "t": "2026-12-26"
 },
-"movie|athos au coeur de la patrouille de france|": {
-"r": {
-"id": 1572332,
-"type": "movie",
-"resume": "Les Athos, pilotes d’exception de la Patrouille de France, se soumettent à une préparation millimétrée en prévision de leur tournée estivale. Entre rigueur, passion et solidarité, le film révèle l’humanité derrière les casques, alors qu’un accident vient bouleverser l’équilibre de la formation…",
-"affiche": "https://image.tmdb.org/t/p/w342/1W7N6urp0LA3ufsk0XgCB38ojI1.jpg",
-"genres": [
-99
-]
-},
-"t": "2026-12-15"
-},
 "movie|athos au coeur de la patrouille de france|2026": {
 "r": {
 "id": 1572332,
@@ -125,6 +113,38 @@
 },
 "t": "2026-12-24"
 },
+"movie|cash out 2|": {
+"r": null,
+"t": "2026-12-28"
+},
+"movie|cash out 3|": {
+"r": {
+"id": 1458215,
+"type": "movie",
+"resume": "L'incorrigible Shawn réussit, non sans mal, à sortir son frère Mason Goddard de sa retraite pour l'embarquer dans un ultime casse. Mais Mason et son équipe d'experts en cambriolage vont, sans le savoir, s'attaquer au redoutable Abel Salazar qui vient de s'évader de prison. Ce casse de haut vol, apparemment à leur portée, a en réalité été imaginé par Salazar lui-même...",
+"affiche": "https://image.tmdb.org/t/p/w342/t8dT2sEzre41i6zgQFyY7RHbORY.jpg",
+"genres": [
+28,
+80,
+53
+]
+},
+"t": "2026-12-28"
+},
+"movie|cash out|": {
+"r": {
+"id": 1116490,
+"type": "movie",
+"resume": "Mason est un génie du crime qui monte des braquages complexes qui rapportent gros. Quand son petit frère décide de monter seul un braquage pour récupérer un mystérieux coffre, la situation dérape et Mason est obligé d'intervenir. La situation prend une dimension inattendue quand plusieurs pays se font concurrence pour mettre la main sur le coffre et qu'Interpol se jette à leur trousse.",
+"affiche": "https://image.tmdb.org/t/p/w342/v3youHDLigrtIis1NqTjlY8Sk38.jpg",
+"genres": [
+28,
+53,
+10770
+]
+},
+"t": "2026-12-28"
+},
 "movie|ceux qui comptent|2026": {
 "r": {
 "id": 1421963,
@@ -150,6 +170,19 @@
 ]
 },
 "t": "2026-12-26"
+},
+"movie|chroniques d un indic|": {
+"r": {
+"id": 1313233,
+"type": "movie",
+"resume": "A Roubaix, Lakhdar, un indic revenu de tout et dépendant à la cocaïne, vit de petites combines et renseigne régulièrement Karim, de la police judiciaire. Après un tuyau mensonger lourd de conséquences, il se retrouve mis sur la touche. Menacé de perdre la garde de sa fille Jenny mais aussi son visa, Lakhdar se lance corps et âme à la poursuite d'un violeur en série qui sévit dans les parkings...",
+"affiche": "https://image.tmdb.org/t/p/w342/7kRVvhyROUxGf3WWXhyszX6HpSz.jpg",
+"genres": [
+53,
+80
+]
+},
+"t": "2026-12-28"
 },
 "movie|chroniques d un indic|2025": {
 "r": {
@@ -232,18 +265,46 @@
 "r": null,
 "t": "2026-12-23"
 },
-"movie|disclosure day|": {
+"movie|crocodile dundee|1986": {
 "r": {
-"id": 1275779,
+"id": 9671,
 "type": "movie",
-"resume": "Si vous découvriez que nous ne sommes pas seuls, si quelqu'un vous le montrait, vous le prouvait, cela vous effraierait-il ?",
-"affiche": "https://image.tmdb.org/t/p/w342/8GRMeKaDFnuzXBzqGiDMzCFDnwQ.jpg",
+"resume": "Crocodile Dundee alias Michael J. est un aventurier qui hante les vastes étendues du Bush australien : repas de lézards, larves et fourmis, rencontres inopinées avec des serpents et crocodiles… Élevé par une tribu d’aborigènes, il « zone » dans ces terrifiantes contrées comme un poisson dans l’eau. Sue Charlton, ambitieuse journaliste américaine, découvre l’homme sauvage et veut à tout prix faire un scoop. Elle finit par le rencontrer, l’emmène à New York, succombe à ses charmes et le suit pour le meilleur et pour le pire…",
+"affiche": "https://image.tmdb.org/t/p/w342/iMh0n3bhkJ8mLiUX3DZCfH8WBRS.jpg",
 "genres": [
-878,
+12,
+35
+]
+},
+"t": "2026-12-28"
+},
+"movie|deep water|": {
+"r": {
+"id": 619979,
+"type": "movie",
+"resume": "Vic et Melinda Van Allen est un couple aisé de la Nouvelle-Orléans dont le mariage s'écroule sous le poids de la rancœur, de la jalousie et du doute. Alors que leurs provocations et manipulations mutuelles s'intensifient, les choses se transforment rapidement en un jeu du chat et de la souris mortel lorsque les amants de Melinda commencent à disparaître.",
+"affiche": "https://image.tmdb.org/t/p/w342/isIMEbgeE9576O23AaHHZRpPEHU.jpg",
+"genres": [
+18,
+9648,
 53
 ]
 },
-"t": "2026-12-27"
+"t": "2026-12-28"
+},
+"movie|dirty dancing|1987": {
+"r": {
+"id": 88,
+"type": "movie",
+"resume": "En 1963. Bébé – de son vrai prénom Frédérique – fille d’une riche famille, passe ses vacances avec ses parents et sa sœur à la pension de la famille Kellerman dans l’État de l’Oregon. Elle va être confrontée à un monde qui lui est complètement étranger, celui de la danse, et vivre une histoire d’amour avec Johnny, l’un des professeurs de danse de l’établissement, issu d’un milieu social très différent. Film à petit budget d’Émile Ardolino, il deviendra l’un des plus grand succès des années 80.",
+"affiche": "https://image.tmdb.org/t/p/w342/osfBQ18P0y3pwT5qVuhdPk8btbj.jpg",
+"genres": [
+18,
+10402,
+10749
+]
+},
+"t": "2026-12-28"
 },
 "movie|disclosure day|2026": {
 "r": {
@@ -258,7 +319,7 @@
 },
 "t": "2026-12-16"
 },
-"movie|doomsday meteor|2023": {
+"movie|doomsday meteor|": {
 "r": {
 "id": 1120312,
 "type": "movie",
@@ -270,7 +331,7 @@
 53
 ]
 },
-"t": "2026-12-23"
+"t": "2026-12-28"
 },
 "movie|drame en haute mer|2021": {
 "r": {
@@ -300,6 +361,20 @@
 },
 "t": "2026-12-15"
 },
+"movie|e t l extra terrestre|1982": {
+"r": {
+"id": 601,
+"type": "movie",
+"resume": "Une soucoupe volante atterrit en pleine nuit près de Los Angeles. Quelques extraterrestres, envoyés sur Terre en mission d’exploration botanique, sortent de l’engin, mais un des leurs s’aventure au-delà de la clairière où se trouve la navette. Celui-ci se dirige alors vers la ville. C’est sa première découverte de la civilisation humaine. Bientôt traquée par des militaires et abandonnée par les siens, cette petite créature apeurée se nommant E.T. se réfugie dans une résidence de banlieue. Elliot, un garçon de dix ans, le découvre et lui construit un abri dans son armoire. Rapprochés par un échange télépathique, les deux êtres ne tardent pas à devenir amis. Aidé par sa sœur Gertie et son frère aîné Michael, Elliot va alors tenter de garder la présence d'E.T. secrète.",
+"affiche": "https://image.tmdb.org/t/p/w342/5jl5sfhTeAlp60rM9GxoDA2dmX9.jpg",
+"genres": [
+12,
+878,
+10751
+]
+},
+"t": "2026-12-28"
+},
 "movie|elizabeth taylor rebelle superstar gloire s1 1 3|": {
 "r": null,
 "t": "2026-12-23"
@@ -325,6 +400,32 @@
 ]
 },
 "t": "2026-12-24"
+},
+"movie|furcy ne libre|": {
+"r": {
+"id": 960051,
+"type": "movie",
+"resume": "Île de la Réunion, 1817. À la mort de sa mère, l'esclave Furcy découvre des documents qui pourraient faire de lui un homme libre. Avec l’aide d’un procureur abolitionniste, il se lance dans une bataille judiciaire pour la reconnaissance de ses droits.",
+"affiche": "https://image.tmdb.org/t/p/w342/mhUpF3oNp0QgpIYK6deb5CciIfa.jpg",
+"genres": [
+36,
+18
+]
+},
+"t": "2026-12-28"
+},
+"movie|furcy ne libre|2025": {
+"r": {
+"id": 960051,
+"type": "movie",
+"resume": "Île de la Réunion, 1817. À la mort de sa mère, l'esclave Furcy découvre des documents qui pourraient faire de lui un homme libre. Avec l’aide d’un procureur abolitionniste, il se lance dans une bataille judiciaire pour la reconnaissance de ses droits.",
+"affiche": "https://image.tmdb.org/t/p/w342/mhUpF3oNp0QgpIYK6deb5CciIfa.jpg",
+"genres": [
+36,
+18
+]
+},
+"t": "2026-12-28"
 },
 "movie|gangs of copenhagen|": {
 "r": {
@@ -354,6 +455,19 @@
 },
 "t": "2026-12-24"
 },
+"movie|gentlemen cambrioleurs|": {
+"r": {
+"id": 520360,
+"type": "movie",
+"resume": "Célèbre voleur dans sa jeunesse, Brian Reader, veuf âgé de 77 ans, réunit une bande de criminels marginaux sexagénaires pour fomenter un cambriolage sans précédent à la salle des coffres de la société Hatton Garden Safe Deposit (HGSD). Se faisant passer pour des réparateurs, ils pénètrent le dépôt, neutralisent les alarmes et se mettent à percer un trou dans le mur de la chambre forte. Deux jours plus tard, ils parviennent à s’échapper avec un butin évalué à plus de 200 millions de livres en bijoux et espèces. L’enquête démarre, et au fur et à mesure des révélations sur les détails du crime, public et médias britanniques sont captivés, et l’investigation est suivie avec fièvre dans le monde entier.",
+"affiche": "https://image.tmdb.org/t/p/w342/to6WRafPg6nCyydC5g3ryxo4oay.jpg",
+"genres": [
+80,
+18
+]
+},
+"t": "2026-12-28"
+},
 "movie|gerald le conquerant|2025": {
 "r": {
 "id": 1174382,
@@ -365,6 +479,34 @@
 ]
 },
 "t": "2026-12-22"
+},
+"movie|hannibal lecter les origines du mal|2007": {
+"r": {
+"id": 1248,
+"type": "movie",
+"resume": "Comment un petit garçon comme les autres est‐il devenu l’un des criminels les plus fascinant qui soit ? Au travers du parcours atypique d’un adolescent meurtri par les atrocités vécues pendant la Seconde Guerre Mondiale, suivez la naissance de l’incarnation absolue du mal… Hannibal Lecter.",
+"affiche": "https://image.tmdb.org/t/p/w342/dDhHJysEmDRoNRJM0WHfUloI8cS.jpg",
+"genres": [
+80,
+53,
+27
+]
+},
+"t": "2026-12-28"
+},
+"movie|hold ups|": {
+"r": {
+"id": 1447457,
+"type": "movie",
+"resume": "Migueli sort de prison dans l'Espagne en plein changement du début des années 1980. Il est tourné vers le futur mais avant, il doit refermer les plaies du passé et pour cela, il a besoin de beaucoup d'argent. Dès son retour à Séville, il réunit sa vieille bande de malfrats et ils réalisent ensemble plusieurs holdups. La police confie l'affaire au frère de Migueli, Sabino,..",
+"affiche": "https://image.tmdb.org/t/p/w342/ugjkpUuwkNkx5WSjwBkcO0FchYk.jpg",
+"genres": [
+80,
+28,
+18
+]
+},
+"t": "2026-12-28"
 },
 "movie|hold ups|2025": {
 "r": {
@@ -393,19 +535,6 @@
 },
 "t": "2026-12-25"
 },
-"movie|insaisissables 3|": {
-"r": {
-"id": 425274,
-"type": "movie",
-"resume": "Les Cavaliers sont de retour pour le braquage le plus impressionnant jamais imaginé ! Accompagnés d'un groupe de jeunes magiciens qui espèrent suivre leur trace, ils vont devoir repousser les limites de l'illusion pour orchestrer leur tour le plus spectaculaire : dérober le joyau le plus précieux du monde des mains d'une redoutable organisation criminelle…",
-"affiche": "https://image.tmdb.org/t/p/w342/rfjuf6kNLVnH8qOk6UZJBHQHKlF.jpg",
-"genres": [
-80,
-53
-]
-},
-"t": "2026-12-23"
-},
 "movie|jack reacher never go back|": {
 "r": {
 "id": 343611,
@@ -432,6 +561,20 @@
 },
 "t": "2026-12-24"
 },
+"movie|l agent secret|2025": {
+"r": {
+"id": 1220564,
+"type": "movie",
+"resume": "Brésil, 1977. Marcelo, un homme d’une quarantaine d’années fuyant un passé trouble, arrive dans la ville de Recife où le carnaval bat son plein. Il vient retrouver son jeune fils et espère y construire une nouvelle vie. C’est sans compter sur les menaces de mort qui rôdent et planent au-dessus de sa tête…",
+"affiche": "https://image.tmdb.org/t/p/w342/vtZn6G9Iah5gGfdrjm7aqZMsKfG.jpg",
+"genres": [
+53,
+18,
+80
+]
+},
+"t": "2026-12-28"
+},
 "movie|l arnaque|1973": {
 "r": {
 "id": 9277,
@@ -445,6 +588,20 @@
 ]
 },
 "t": "2026-12-27"
+},
+"movie|l esprit s amuse|": {
+"r": {
+"id": 644831,
+"type": "movie",
+"resume": "Un écrivain à succès confronté au syndrome de la page blanche invite, avec sa femme, une voyante afin qu'elle l'aide à remédier à son blocage. À la suite d'une séance de spiritisme, la médium entre en contact avec Elvira, la première épouse de l'écrivain ce qui attise la jalousie de Ruth, la seconde femme.",
+"affiche": "https://image.tmdb.org/t/p/w342/20BArsHLPbnwRzwyRXj0e1QqWyq.jpg",
+"genres": [
+35,
+14,
+10749
+]
+},
+"t": "2026-12-28"
 },
 "movie|l etre aime|2026": {
 "r": {
@@ -470,6 +627,20 @@
 ]
 },
 "t": "2026-12-17"
+},
+"movie|l objet du delit|2026": {
+"r": {
+"id": 1466123,
+"type": "movie",
+"resume": "Dans les coulisses d’une ambitieuse production de l’opéra « Les Noces de Figaro », les tensions montent lorsqu’une accusation d’agression sexuelle éclate, mettant en péril la production et forçant chacun à prendre position. Les conflits d’opinion et de génération se font jour…",
+"affiche": "https://image.tmdb.org/t/p/w342/e2mlHslGi272nXgiD3ekvdfYx5y.jpg",
+"genres": [
+35,
+18,
+10402
+]
+},
+"t": "2026-12-28"
 },
 "movie|l ultime heritier|2026": {
 "r": {
@@ -566,6 +737,20 @@
 },
 "t": "2026-12-19"
 },
+"movie|la cite interdite|2025": {
+"r": {
+"id": 1127674,
+"type": "movie",
+"resume": "Le fils d’un restaurateur endetté fait équipe avec une jeune fille étrangère. Ils sont pourchassés par les membres impitoyables de la pègre romaine.",
+"affiche": "https://image.tmdb.org/t/p/w342/9L2SNG3Z0Nd84Pq0wAZeHsgtI3g.jpg",
+"genres": [
+28,
+18,
+10749
+]
+},
+"t": "2026-12-28"
+},
 "movie|la disparition de josef mengele|2025": {
 "r": {
 "id": 1037264,
@@ -579,17 +764,18 @@
 },
 "t": "2026-12-27"
 },
-"movie|la femme de paille|": {
+"movie|la femme de menage|": {
 "r": {
-"id": 495352,
+"id": 1368166,
 "type": "movie",
-"resume": "Anton Korff, bras droit du milliardaire Karl Richmond, a fait passer la petite annonce suivante : \"Fortune considérable, cherche en vue mariage, compagne agréable, parlant le français, originaire de Hambourg, de 26 à 30 ans environ, elle doit être \"sans famille\" et sans \"attaches\", et être tentée par une vie de luxe émaillée de merveilleux voyages\".  Parmi d'autres candidates ayant répondu à cette annonce, Hildegarde Maener a été \"retenue\" et il la fait venir à Paris pour lui expliquer de quoi il s'agit.  Korff a l'intention de faire entrer Hildegarde au service du vieux Richmond comme infirmière, une fois dans la place, la jeune infirmière doit s'arranger pour se faire épouser.  Elle deviendra, ainsi, la légataire universelle du milliardaire et, à la mort de celui-ci, elle devra \"récompenser\" Korff en lui signant un chèque de 400 000 dollars, car ce dernier ayant eu, par hasard, connaissance du testament de son milliardaire de patron, estime son dévouement fort mal récompensé.",
-"affiche": "https://image.tmdb.org/t/p/w342/7AkvxfBvRVFuKNor1CLGoIRqRIi.jpg",
+"resume": "En quête d’un nouveau départ, Millie accepte un poste de femme de ménage à demeure chez Nina et Andrew Winchester, un couple aussi riche qu’énigmatique. Ce qui s’annonce comme l’emploi idéal se transforme rapidement en un jeu dangereux, mêlant séduction, secrets et manipulations. Derrière les portes closes du manoir Winchester se cache un monde de faux-semblants et de révélations inattendues... Un tourbillon de suspense et de scandales qui vous tiendra en haleine jusqu’à la dernière seconde.",
+"affiche": "https://image.tmdb.org/t/p/w342/naFRoBTiHycN71wO02BA1NyLJ28.jpg",
 "genres": [
-35
+9648,
+53
 ]
 },
-"t": "2026-12-19"
+"t": "2026-12-28"
 },
 "movie|la grazia|2025": {
 "r": {
@@ -615,6 +801,19 @@
 ]
 },
 "t": "2026-12-20"
+},
+"movie|la voix de hind rajab|2025": {
+"r": {
+"id": 1480382,
+"type": "movie",
+"resume": "29 janvier 2024. Les bénévoles du Croissant-Rouge reçoivent un appel d'urgence. Une fillette de six ans est piégée dans une voiture sous les tirs à Gaza et implore qu'on vienne la secourir. Tout en essayant de la garder en ligne, ils font tout leur possible pour lui envoyer une ambulance. Elle s'appelait Hind Rajab.",
+"affiche": "https://image.tmdb.org/t/p/w342/vDXQUZOfXhhjpz7KMpL267ouyLU.jpg",
+"genres": [
+18,
+36
+]
+},
+"t": "2026-12-28"
 },
 "movie|le 12e homme|": {
 "r": {
@@ -655,6 +854,34 @@
 },
 "t": "2026-12-27"
 },
+"movie|le guetteur|": {
+"r": {
+"id": 122192,
+"type": "movie",
+"resume": "Le commissaire Mattei est sur le point d'arrêter un notoire gang de braqueurs de banques, lorsqu'un tireur d'élite, en couverture sur les toits, décime à lui seul une armée de flics et permet à ses complices de s'enfuir. Malheureusement, l'un d'eux est grièvement blessé, et la suite de leur plan est compromise. Tandis que Mattei organise une gigantesque chasse à l'homme, le gang entame une véritable descente aux enfers...",
+"affiche": "https://image.tmdb.org/t/p/w342/ans4DwhyZj5X0Gag0xiYVLHtwgL.jpg",
+"genres": [
+28,
+80,
+9648
+]
+},
+"t": "2026-12-28"
+},
+"movie|le mystere de la chambre jaune|": {
+"r": {
+"id": 37351,
+"type": "movie",
+"resume": "Suite à la tentative d’assassinat de la belle Mathilde, fille du célèbre professeur Stangerson, le jeune reporter Joseph Rouletabille, accompagné de son ami et photographe Sainclair, se rend au château du Glandier pour élucider le mystère. Qui est l’agresseur ? Quel est son mobile ? Et surtout, comment a-t-il pu s’échapper de la chambre jaune, fermée de l’intérieur ? Le célèbre inspecteur Frédéric Larsan soupçonne Darzac, le fiancé de Mlle Stangerson…",
+"affiche": "https://image.tmdb.org/t/p/w342/cDIb3HZ2FgGlbpA7BruuQ76t424.jpg",
+"genres": [
+35,
+80,
+9648
+]
+},
+"t": "2026-12-28"
+},
 "movie|le nom de la rose|1986": {
 "r": {
 "id": 192,
@@ -668,6 +895,20 @@
 ]
 },
 "t": "2026-12-27"
+},
+"movie|le patchwork de noel|": {
+"r": {
+"id": 1131992,
+"type": "movie",
+"resume": "Une couturière fait équipe avec un pompier pour confectionner une courtepointe de Noël à temps pour le mariage de la soeur de ce dernier.",
+"affiche": "https://image.tmdb.org/t/p/w342/jnvjEBZN8qhSXB988uFsKcoLC8V.jpg",
+"genres": [
+10770,
+35,
+10749
+]
+},
+"t": "2026-12-28"
 },
 "movie|le pays d arto|2025": {
 "r": {
@@ -684,6 +925,20 @@
 "movie|le pitch cinema|": {
 "r": null,
 "t": "2026-12-23"
+},
+"movie|le professionnel|1981": {
+"r": {
+"id": 1672,
+"type": "movie",
+"resume": "Agent secret français, Josselin Beaumont est chargé d’exécuter Njala, président à vie du Malawi, en Afrique. Un revirement de politique hexagonal fait qu'il n'est plus question d'assassiner Njala. Mais au lieu de rappeler leur agent, les hauts fonctionnaires sacrifient volontairement Beaumont en le donnant aux autorités du Malawi. Arrêté, jugé et incarcéré, il réussit cependant à s’évader. De retour à Paris, après deux ans d'absence, il informe sa hiérarchie par le colonel Martin, qu’il remplira son contrat lors de la prochaine visite officielle de Njala à Paris entre le 12 et le 15 courant, et qu'il a quelques comptes à régler avec le service de la D.G.S.E. La question est, faut-il ou non stopper Beaumont ?",
+"affiche": "https://image.tmdb.org/t/p/w342/jIlZ6GXmXHVTVmrlm73UWZYXWsY.jpg",
+"genres": [
+28,
+12,
+53
+]
+},
+"t": "2026-12-28"
 },
 "movie|le roi des rois|2025": {
 "r": {
@@ -834,19 +1089,6 @@
 },
 "t": "2026-12-27"
 },
-"movie|michael|": {
-"r": {
-"id": 936075,
-"type": "movie",
-"resume": "Michael dresse le portrait cinématographique de la vie et de l’héritage de l’un des artistes les plus influents de notre époque.  Le film raconte l’histoire de Michael Jackson au-delà de la musique, depuis la découverte d’un talent hors du commun en tant que leader des Jackson Five, jusqu’à l’artiste visionnaire dont l’ambition créative a alimenté une quête incessante pour devenir le plus grand artiste au monde.  Mettant en lumière sa vie hors scène et ses performances les plus emblématiques de ses débuts en solo, le film offre au public une place au premier rang pour découvrir Michael Jackson comme jamais auparavant.",
-"affiche": "https://image.tmdb.org/t/p/w342/2sDgNilJGVFpl1x4DMzYHjk0L0f.jpg",
-"genres": [
-10402,
-18
-]
-},
-"t": "2026-12-16"
-},
 "movie|michael|2026": {
 "r": {
 "id": 936075,
@@ -930,6 +1172,19 @@
 },
 "t": "2026-12-24"
 },
+"movie|noe s envole|2025": {
+"r": {
+"id": 1556468,
+"type": "movie",
+"resume": "Noé rêve de fuir sa campagne. Avec Tom, son meilleur ami, il tourne des vidéos fantasques et bricolées. Quand un vrai tournage débarque dans la région, il y voit une chance de s’échapper... Et de révéler à Tom la nature de ses sentiments.",
+"affiche": "https://image.tmdb.org/t/p/w342/hBPLiChvzlmSJLlUgt8DHtCrwbL.jpg",
+"genres": [
+35,
+10749
+]
+},
+"t": "2026-12-28"
+},
 "movie|noel a la maison des surprises en cadeau|": {
 "r": {
 "id": 1359236,
@@ -958,20 +1213,6 @@
 },
 "t": "2026-12-25"
 },
-"movie|noel au chalet|": {
-"r": {
-"id": 1173912,
-"type": "movie",
-"resume": "Lex Riley, ex présentatrice télé récemment divorcée, rejoint son fils à Aspen pour Noël. Seulement, une fois sur place, elle découvre que la réservation de sa suite à l’hôtel n’a pas été enregistrée. Le gérant, Eric Tremblay, lui propose alors d’occuper une chambre du personnel et, en échange du gîte et du couvert, Lex accepte de devenir « gouvernante multifonction » ; une bonne occasion pour elle de se lancer sur les réseaux sociaux pour y partager son expérience…",
-"affiche": "https://image.tmdb.org/t/p/w342/2CqjRHvHfUCdRS1naTvFRElVpG9.jpg",
-"genres": [
-10770,
-10749,
-35
-]
-},
-"t": "2026-12-15"
-},
 "movie|noel chez les mitchell|": {
 "r": {
 "id": 746042,
@@ -998,18 +1239,19 @@
 },
 "t": "2026-12-26"
 },
-"movie|obsession|": {
+"movie|old guy|": {
 "r": {
-"id": 1339713,
+"id": 1077782,
 "type": "movie",
-"resume": "Et si vous pouviez réaliser votre rêve le plus fou ? Un jeune introverti met la main sur un objet magique capable d’exaucer n’importe quel souhait. Son crush de toujours tombe alors raide dingue de lui… jusqu’à l’obsession la plus totale. Faites attention à ce que vous souhaitez !",
-"affiche": "https://image.tmdb.org/t/p/w342/mDCR1frpUvGfIKksuM440VLb7X9.jpg",
+"resume": "Le tueur à gages vieillissant Danny Dolinski croit toujours être le meilleur dans son domaine. Coincé dans une impasse et rivalisant pour l'amour de la gérante de club Anata, Danny est emballé lorsque The Company le ramène sur le terrain, mais revient rapidement à la réalité lorsqu’il apprend que son mandat est d’entraîner Wihlborg, un nouveau venu de la génération Z et assassin prodige doté d’une attitude massacrante.",
+"affiche": "https://image.tmdb.org/t/p/w342/xL3uiv9mQiDipdAiUIvwrkMzlhP.jpg",
 "genres": [
-27,
-53
+28,
+35,
+80
 ]
 },
-"t": "2026-12-23"
+"t": "2026-12-28"
 },
 "movie|old guy|2024": {
 "r": {
@@ -1040,19 +1282,19 @@
 },
 "t": "2026-12-25"
 },
-"movie|paddington au perou|": {
+"movie|opus|": {
 "r": {
-"id": 516729,
+"id": 1202479,
 "type": "movie",
-"resume": "Alors que Paddington rend visite à sa tante Lucy bien-aimée, qui réside désormais à la Maison des ours retraités au Pérou, la famille Brown et notre ours préféré plongent dans un voyage inattendu et plein de mystères, à travers la forêt amazonienne et jusqu'aux sommets des montagnes du Machu Picchu.",
-"affiche": "https://image.tmdb.org/t/p/w342/95Fl3BgGgfJjTfnoJBoE0knUwSE.jpg",
+"resume": "Une jeune autrice est invitée à se rendre à la résidence recluse d’une star de la pop ayant mystérieusement disparu 30 ans auparavant. Entourée des membres du culte obsédés par la star et de journalistes imbus et complaisants, elle se retrouve malgré elle au centre du plan de vengeance tordu de la vedette.",
+"affiche": "https://image.tmdb.org/t/p/w342/1h7I0E9Bcqj2x033ud608kKrryI.jpg",
 "genres": [
-12,
-35,
-10751
+27,
+9648,
+53
 ]
 },
-"t": "2026-12-23"
+"t": "2026-12-28"
 },
 "movie|planetes|2025": {
 "r": {
@@ -1136,6 +1378,32 @@
 },
 "t": "2026-12-24"
 },
+"movie|retour a silent hill|2026": {
+"r": {
+"id": 680493,
+"type": "movie",
+"resume": "Lorsqu’il reçoit une mystérieuse lettre de Mary, son amour perdu, James est attiré vers Silent Hill, une ville autrefois familière, aujourd’hui engloutie par les ténèbres. En partant à sa recherche, James affronte des créatures monstrueuses et découvre une vérité terrifiante qui le poussera aux limites de la folie.",
+"affiche": "https://image.tmdb.org/t/p/w342/A0eYqBMVdcM6RLpDpLZuKMLpdKS.jpg",
+"genres": [
+27,
+9648
+]
+},
+"t": "2026-12-28"
+},
+"movie|rio bravo|1959": {
+"r": {
+"id": 301,
+"type": "movie",
+"resume": "Après un meurtre, le shériff John Grant arrête Joe Burdette et l'enferme dans une cellule en attendant l'arrivée du prévôt des États-Unis. La prison est gardée par ses deux adjoints, Dude, un alcoolique et Stumpy, un vieillard estropié. Mais dehors, Nathan Burdette, son frère, et sa bande se réunissent et attendent patiemment le moment favorable pour attaquer la prison et libérer Joe...",
+"affiche": "https://image.tmdb.org/t/p/w342/nzkY8mq34p5VFijUdDv0ysXBdeR.jpg",
+"genres": [
+37,
+18
+]
+},
+"t": "2026-12-28"
+},
 "movie|s w a t under siege|": {
 "r": {
 "id": 461053,
@@ -1177,6 +1445,21 @@
 },
 "t": "2026-12-24"
 },
+"movie|shakespeare in love|1998": {
+"r": {
+"id": 1934,
+"type": "movie",
+"resume": "En l'été 1593, le jeune poète et dramaturge au talent prometteur William Shakespeare, criblé de dettes et harcelé par son commanditaire Henslowe, promet de lui livrer bientôt une nouvelle pièce, « Roméo et Ethel, la fille du pirate », dont il ne possède en fait que le titre. Lady Viola, qui vénère les sonnets de Shakespeare, rêve de devenir actrice, ce qui est rigoureusement interdit aux femmes. Qu'à cela ne tienne, elle se déguise en garçon et décroche le rôle de Roméo. William découvre vite l'identité de son jeune premier et en tombe follement amoureux.",
+"affiche": "https://image.tmdb.org/t/p/w342/d0otqe2UBHGuzV673G92pjqqQMN.jpg",
+"genres": [
+10749,
+36,
+35,
+18
+]
+},
+"t": "2026-12-28"
+},
 "movie|sherlock holmes|2009": {
 "r": {
 "id": 10528,
@@ -1191,7 +1474,7 @@
 },
 "t": "2026-12-26"
 },
-"movie|silent night deadly night|": {
+"movie|silent night deadly night|2025": {
 "r": {
 "id": 801937,
 "type": "movie",
@@ -1202,7 +1485,34 @@
 53
 ]
 },
-"t": "2026-12-27"
+"t": "2026-12-28"
+},
+"movie|six jours ce printemps la|2025": {
+"r": {
+"id": 1154728,
+"type": "movie",
+"resume": "Malgré les dificultés, Sana tente d'offrir à ses jumeaux des vacances de printemps. Comme son projet tombe à l'eau, elle décide avec eux de séjourner sur la côte d'Azur dans la villa luxueuse de son ex belle-famille. En cachette. Six jours de soleil qui marqueront la fin de l'insouciance.",
+"affiche": "https://image.tmdb.org/t/p/w342/aBG3mjAD5gjYzRcyIBzIwc2Zyn0.jpg",
+"genres": [
+18,
+35
+]
+},
+"t": "2026-12-28"
+},
+"movie|smashing machine|2025": {
+"r": {
+"id": 760329,
+"type": "movie",
+"resume": "En 1997, Mark Kerr, champion poids lourd de combats d'arts martiaux mixtes, connaît une première défaite lors d'un tournoi au Japon. Poursuivant sa carrière avec une confiance ébranlée, le colosse développe une dépendance aux opioïdes, qui complique son existence déjà tumultueuse auprès de sa femme Dawn, dans leur maison en Arizona.",
+"affiche": "https://image.tmdb.org/t/p/w342/pUaavx7aSBnJEaF0lDFusIinivw.jpg",
+"genres": [
+18,
+36,
+28
+]
+},
+"t": "2026-12-28"
 },
 "movie|spartacus|": {
 "r": {
@@ -1218,16 +1528,6 @@
 },
 "t": "2026-12-24"
 },
-"movie|terre de sang|": {
-"r": {
-"id": 574812,
-"type": "movie",
-"resume": null,
-"affiche": "https://image.tmdb.org/t/p/w342/c4EtpOi2XmnFvzwBHPAjm5bazx.jpg",
-"genres": []
-},
-"t": "2026-12-15"
-},
 "movie|terre de sang|2025": {
 "r": {
 "id": 1305273,
@@ -1240,21 +1540,6 @@
 ]
 },
 "t": "2026-12-27"
-},
-"movie|terreur en haute mer|": {
-"r": {
-"id": 1244531,
-"type": "movie",
-"resume": "Après que leur navire a été coulé par l'ennemi, quelques jeunes soldats, tout juste sortis du camp d'entraînement, parviennent à embarquer à bord d'un radeau. Ils se retrouvent en pleine mer, sans ressources. Alors que la survie s'organise, la frêle embarcation est approchée par un grand requin blanc affamé.",
-"affiche": "https://image.tmdb.org/t/p/w342/qGrRA1eV5hBDO5flXvNFFAPfUVE.jpg",
-"genres": [
-53,
-28,
-10752,
-27
-]
-},
-"t": "2026-12-20"
 },
 "movie|terreur en haute mer|2025": {
 "r": {
@@ -1383,23 +1668,23 @@
 },
 "t": "2026-12-25"
 },
+"movie|trouble every day|2001": {
+"r": {
+"id": 40723,
+"type": "movie",
+"resume": "Au petit matin, une femme fardée est postée au bord d’une route de la banlieue parisienne. Un camion s’arrête. Le soir, un motard découvre le cadavre du camionneur horriblement mutilé. Bien que l’inconnue soit couverte de sang, il prend soin d’elle. Plus tard, dans la chambre d’un pavillon, elle veut faire l’amour avec lui, mais il la repousse avant de l’enfermer en lui laissant quelques gélules. Loin de là, un avion survole les États-Unis. À son bord, un couple en voyage de noces se dirige vers Paris. Saisi par une crise d’angoisse, l’homme a des visions du corps ensanglanté de sa jeune épouse. Arrivé à l’hôtel, il ne peut lui faire l’amour. Le lendemain, il cherche à prendre contact avec Léo Sémeneau, un chercheur devenu médecin…",
+"affiche": "https://image.tmdb.org/t/p/w342/30rGel8D22qKRvTdoO5AH1IQbcQ.jpg",
+"genres": [
+18,
+27,
+53
+]
+},
+"t": "2026-12-28"
+},
 "movie|un braquage d exception|2026": {
 "r": null,
 "t": "2026-12-24"
-},
-"movie|un cadeau royal pour noel|": {
-"r": {
-"id": 1028553,
-"type": "movie",
-"resume": "Le prince Edmond ne rentre pas souvent au château. Pour se faire pardonner, il souhaite offrir un corgi à sa mère, la reine. Mais le corgi n’est pas dressé. Il va donc faire appel à Cecily, une éducatrice canine qui a besoin de fonds pour financer son association.",
-"affiche": "https://image.tmdb.org/t/p/w342/vyodaf69cRhpOMiObnht6FkKpXk.jpg",
-"genres": [
-10770,
-35,
-10749
-]
-},
-"t": "2026-12-23"
 },
 "movie|un noel dans le montana|": {
 "r": {
@@ -1413,34 +1698,6 @@
 ]
 },
 "t": "2026-12-27"
-},
-"movie|un noel presque royal|": {
-"r": {
-"id": 1180747,
-"type": "movie",
-"resume": "Charlotte Collins, journaliste pour un média people, doit interviewer le comte de Sorhagen, que personne n'a vu depuis qu'il est adolescent, afin que son patron accepte de l'augmenter. Elle pense par erreur qu'il s'agit d'Adam, le jardinier, mais le conseil royal ne voulant pas divulguer le fait que le comte n'existe plus, il charge Adam de se faire passer pour lui. Le stratagème fonctionne. Charlotte, qui se fait elle-même passer pour une journaliste d'une revue prestigieuse, et le prétendu comte passent beaucoup de temps ensemble, notamment à une réunion d'organisation du bal. Lors de cette réunion, ils proposent tous les deux d'ouvrir le bal à la population. L'idée est refusée. Entre-temps, le patron de Charlotte intervient pour avoir son article à tout prix, poussant le conseil royal à mentir plus longtemps que prévu.",
-"affiche": "https://image.tmdb.org/t/p/w342/1OklGsqY6yRplPFnTJwd1fqK9Cl.jpg",
-"genres": [
-10770,
-35,
-10749
-]
-},
-"t": "2026-12-23"
-},
-"movie|un noel so british|": {
-"r": {
-"id": 974213,
-"type": "movie",
-"resume": "Anji est personal shopper à Londres et durant la période de Noël, elle est particulièrement active. En courant les magasins, elle rencontre David, un Américain installé depuis peu dans la capitale anglaise et qui vient d’acheter une carte cadeau pour sa copine, Charlotte. Cette dernière est la fille de Simon, son patron, ce qui constitue une situation un peu délicate. De plus, David tente de décrocher un premier gros contrat londonien et Simon entend ne pas être déçu par ses performances. Anji lui ayant fait remarquer que la carte cadeau n’était peut-être pas le choix le plus judicieux, il finit par lui demander de l’aider à trouver le cadeau idéal pour Charlotte. On est à la veille de Noël, aussi se lancent-ils tous les deux dans cette mission de dernière minute qui leur permet de faire connaissance... et ne tournera pas vraiment comme prévu. Et si c’était une bonne chose, finalement ?",
-"affiche": "https://image.tmdb.org/t/p/w342/26YADsX1ub5IhnYHIMoSAZBeRDR.jpg",
-"genres": [
-10749,
-35,
-18
-]
-},
-"t": "2026-12-23"
 },
 "movie|un noel top secret|": {
 "r": {
@@ -1566,39 +1823,17 @@
 },
 "t": "2026-12-15"
 },
-"tv|9 1 1|": {
-"r": {
-"id": 75219,
-"type": "tv",
-"resume": "Du service d'appels d'urgences 911 aux pompiers, secouristes ou policiers, tous ces intervenants sont constamment sous pression, confrontés quotidiennement à des situations stupéfiantes, effrayantes, et parfois même choquantes. S'ils ont pour mission de voler au secours des personnes en danger, ces héros de l'ombre doivent aussi trouver le temps de résoudre les problèmes de leurs propres vies…",
-"affiche": "https://image.tmdb.org/t/p/w342/u6HuWWohheyzAj5PUn4rBd0eH92.jpg",
-"genres": [
-18,
-80,
-10759
-]
-},
-"t": "2026-12-15"
-},
-"tv|alex hugo la fin des temps s7 2 4|": {
-"r": null,
-"t": "2026-12-23"
-},
 "tv|alex hugo les amants du levant s3 1 3|": {
 "r": null,
 "t": "2026-12-26"
 },
-"tv|alex hugo seuls au monde s7 3 4|": {
-"r": null,
-"t": "2026-12-23"
-},
-"tv|amour gloire et beaute s1 n 9711|": {
-"r": null,
-"t": "2026-12-23"
-},
 "tv|amour gloire et beaute s1 n 9713|": {
 "r": null,
 "t": "2026-12-27"
+},
+"tv|amour gloire et beaute s1 n 9714|": {
+"r": null,
+"t": "2026-12-28"
 },
 "tv|amour gloire et beaute|": {
 "r": {
@@ -1649,7 +1884,7 @@
 },
 "tv|beverly hills amis amants et enfants s8 9 32|": {
 "r": null,
-"t": "2026-12-21"
+"t": "2026-12-28"
 },
 "tv|beverly hills courrier du coeur s8 16 32|": {
 "r": null,
@@ -1677,15 +1912,47 @@
 },
 "tv|beverly hills mineures en danger s8 10 32|": {
 "r": null,
-"t": "2026-12-21"
+"t": "2026-12-28"
 },
 "tv|beverly hills premiere impression s8 12 32|": {
 "r": null,
 "t": "2026-12-22"
 },
-"tv|beverly hills prise de conscience s8 7 32|": {
+"tv|beverly hills ruptures et separations s8 17 32|": {
 "r": null,
-"t": "2026-12-27"
+"t": "2026-12-28"
+},
+"tv|beverly hills toute verite est bonne a dire s8 18 32|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|big bang theory s09e03|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|big bang theory s09e04|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|big bang theory s09e05|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|big bang theory s09e06|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|big bang theory s09e07|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|big bang theory s09e08|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|big bang theory s09e09|": {
+"r": null,
+"t": "2026-12-28"
 },
 "tv|big bang theory|": {
 "r": null,
@@ -1765,9 +2032,13 @@
 },
 "t": "2026-12-15"
 },
-"tv|candice renoir chacun dirige l eau vers son moulin|": {
+"tv|candice renoir a tout seigneur tout honneur s1 4 8|": {
 "r": null,
-"t": "2026-12-23"
+"t": "2026-12-28"
+},
+"tv|candice renoir est assez riche qui ne doit rien s1 6 8|": {
+"r": null,
+"t": "2026-12-28"
 },
 "tv|candice renoir il faut se mefier de l eau qui dort s1 1 8|": {
 "r": null,
@@ -1780,6 +2051,10 @@
 "tv|candice renoir pourvu qu on ait l ivresse s1 3 8|": {
 "r": null,
 "t": "2026-12-27"
+},
+"tv|candice renoir tel est pris qui croyait prendre s1 5 8|": {
+"r": null,
+"t": "2026-12-28"
 },
 "tv|capitaine marleau|": {
 "r": {
@@ -1833,10 +2108,6 @@
 },
 "t": "2026-12-25"
 },
-"tv|demain nous appartient s10 n 2369|": {
-"r": null,
-"t": "2026-12-23"
-},
 "tv|demain nous appartient s10 n 2370|": {
 "r": null,
 "t": "2026-12-24"
@@ -1844,6 +2115,10 @@
 "tv|demain nous appartient s10 n 2371|": {
 "r": null,
 "t": "2026-12-27"
+},
+"tv|demain nous appartient s10 n 2372|": {
+"r": null,
+"t": "2026-12-28"
 },
 "tv|dexter resurrection|": {
 "r": {
@@ -1867,6 +2142,10 @@
 "r": null,
 "t": "2026-12-27"
 },
+"tv|drop dead diva la taupe s4 6 13|": {
+"r": null,
+"t": "2026-12-28"
+},
 "tv|drop dead diva le dernier des dodos s4 3 13|": {
 "r": null,
 "t": "2026-12-27"
@@ -1878,10 +2157,6 @@
 "tv|dupere|": {
 "r": null,
 "t": "2026-12-22"
-},
-"tv|fais pas ci fais pas ca on va marcher sur la lune s1|": {
-"r": null,
-"t": "2026-12-23"
 },
 "tv|fbi portes disparus s05e12|": {
 "r": null,
@@ -1919,75 +2194,20 @@
 "r": null,
 "t": "2026-12-27"
 },
-"tv|flynn carson et les nouveaux aventuriers s02e05|": {
+"tv|fbi portes disparus|": {
 "r": {
-"id": 61599,
+"id": 2593,
 "type": "tv",
-"resume": "Dans le sous-sol de la Grande bibliothèque de New York, l'aventurier bibliothécaire Flynn Carsen a pour mission de protéger le secret d'objets aux pouvoirs extraordinaires. Il recrute quatre personnes parmi les plus grands cerveaux et les meilleurs talents pour lutter contre la Confrérie des serpents. Cette organisation malveillante veut contrôler la magie noire, et ce, même si la civilisation pourrait sombrer dans le chaos et la violence. Les bibliothécaires et leur protectrice, la colonelle Eve Baird, voyagent à travers le monde afin d'enquêter sur des phénomènes étranges.",
-"affiche": "https://image.tmdb.org/t/p/w342/zJz5otWqzCaSOMSMiyp6hkxMmn3.jpg",
+"resume": "Une brigade du FBI s'efforce de réunir témoignages et indices pour retrouver les personnes disparues. Le temps leur est compté car chaque heure qui passe réduit les chances de retrouver la victime.",
+"affiche": "https://image.tmdb.org/t/p/w342/nb8Je5893l6SpdRGBn68B2XABol.jpg",
 "genres": [
+80,
+9648,
 10759,
-18,
-35
+18
 ]
 },
-"t": "2026-12-21"
-},
-"tv|flynn carson et les nouveaux aventuriers s02e06|": {
-"r": {
-"id": 61599,
-"type": "tv",
-"resume": "Dans le sous-sol de la Grande bibliothèque de New York, l'aventurier bibliothécaire Flynn Carsen a pour mission de protéger le secret d'objets aux pouvoirs extraordinaires. Il recrute quatre personnes parmi les plus grands cerveaux et les meilleurs talents pour lutter contre la Confrérie des serpents. Cette organisation malveillante veut contrôler la magie noire, et ce, même si la civilisation pourrait sombrer dans le chaos et la violence. Les bibliothécaires et leur protectrice, la colonelle Eve Baird, voyagent à travers le monde afin d'enquêter sur des phénomènes étranges.",
-"affiche": "https://image.tmdb.org/t/p/w342/zJz5otWqzCaSOMSMiyp6hkxMmn3.jpg",
-"genres": [
-10759,
-18,
-35
-]
-},
-"t": "2026-12-22"
-},
-"tv|flynn carson et les nouveaux aventuriers s02e07|": {
-"r": {
-"id": 61599,
-"type": "tv",
-"resume": "Dans le sous-sol de la Grande bibliothèque de New York, l'aventurier bibliothécaire Flynn Carsen a pour mission de protéger le secret d'objets aux pouvoirs extraordinaires. Il recrute quatre personnes parmi les plus grands cerveaux et les meilleurs talents pour lutter contre la Confrérie des serpents. Cette organisation malveillante veut contrôler la magie noire, et ce, même si la civilisation pourrait sombrer dans le chaos et la violence. Les bibliothécaires et leur protectrice, la colonelle Eve Baird, voyagent à travers le monde afin d'enquêter sur des phénomènes étranges.",
-"affiche": "https://image.tmdb.org/t/p/w342/zJz5otWqzCaSOMSMiyp6hkxMmn3.jpg",
-"genres": [
-10759,
-18,
-35
-]
-},
-"t": "2026-12-22"
-},
-"tv|flynn carson et les nouveaux aventuriers s02e08|": {
-"r": {
-"id": 61599,
-"type": "tv",
-"resume": "Dans le sous-sol de la Grande bibliothèque de New York, l'aventurier bibliothécaire Flynn Carsen a pour mission de protéger le secret d'objets aux pouvoirs extraordinaires. Il recrute quatre personnes parmi les plus grands cerveaux et les meilleurs talents pour lutter contre la Confrérie des serpents. Cette organisation malveillante veut contrôler la magie noire, et ce, même si la civilisation pourrait sombrer dans le chaos et la violence. Les bibliothécaires et leur protectrice, la colonelle Eve Baird, voyagent à travers le monde afin d'enquêter sur des phénomènes étranges.",
-"affiche": "https://image.tmdb.org/t/p/w342/zJz5otWqzCaSOMSMiyp6hkxMmn3.jpg",
-"genres": [
-10759,
-18,
-35
-]
-},
-"t": "2026-12-23"
-},
-"tv|flynn carson et les nouveaux aventuriers s02e09|": {
-"r": {
-"id": 61599,
-"type": "tv",
-"resume": "Dans le sous-sol de la Grande bibliothèque de New York, l'aventurier bibliothécaire Flynn Carsen a pour mission de protéger le secret d'objets aux pouvoirs extraordinaires. Il recrute quatre personnes parmi les plus grands cerveaux et les meilleurs talents pour lutter contre la Confrérie des serpents. Cette organisation malveillante veut contrôler la magie noire, et ce, même si la civilisation pourrait sombrer dans le chaos et la violence. Les bibliothécaires et leur protectrice, la colonelle Eve Baird, voyagent à travers le monde afin d'enquêter sur des phénomènes étranges.",
-"affiche": "https://image.tmdb.org/t/p/w342/zJz5otWqzCaSOMSMiyp6hkxMmn3.jpg",
-"genres": [
-10759,
-18,
-35
-]
-},
-"t": "2026-12-23"
+"t": "2026-12-28"
 },
 "tv|flynn carson et les nouveaux aventuriers|": {
 "r": {
@@ -2064,6 +2284,26 @@
 },
 "t": "2026-12-27"
 },
+"tv|gossip girl s01e03|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|gossip girl s01e04|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|gossip girl s01e05|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|gossip girl s01e06|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|gossip girl s01e07|": {
+"r": null,
+"t": "2026-12-28"
+},
 "tv|gossip girl|": {
 "r": {
 "id": 1395,
@@ -2080,6 +2320,30 @@
 "r": null,
 "t": "2026-12-27"
 },
+"tv|grey s anatomy station 19 un dernier adieu s7 2 10|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|hawaii 5 0 s01e04|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|hawaii 5 0 s01e20|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|hawaii 5 0 s02e03|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|hawaii 5 0 s02e07|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|hawaii 5 0 s02e10|": {
+"r": null,
+"t": "2026-12-28"
+},
 "tv|hawaii 5 0|": {
 "r": {
 "id": 32798,
@@ -2094,10 +2358,6 @@
 },
 "t": "2026-12-15"
 },
-"tv|ici tout commence s7 n 1601|": {
-"r": null,
-"t": "2026-12-23"
-},
 "tv|ici tout commence s7 n 1602|": {
 "r": null,
 "t": "2026-12-24"
@@ -2105,6 +2365,10 @@
 "tv|ici tout commence s7 n 1603|": {
 "r": null,
 "t": "2026-12-27"
+},
+"tv|ici tout commence s7 n 1604|": {
+"r": null,
+"t": "2026-12-28"
 },
 "tv|immeuble partage le remplacant s1|": {
 "r": null,
@@ -2156,6 +2420,26 @@
 ]
 },
 "t": "2026-12-21"
+},
+"tv|l agence tous risques s01e11|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|l agence tous risques s01e12|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|l agence tous risques s02e08|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|l agence tous risques s02e14|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|l agence tous risques s02e15|": {
+"r": null,
+"t": "2026-12-28"
 },
 "tv|l agence tous risques|": {
 "r": {
@@ -2282,6 +2566,14 @@
 "r": null,
 "t": "2026-12-27"
 },
+"tv|les mysteres de l amour denouement fatal s30 n 1|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|les mysteres de l amour explosif s29 26 26|": {
+"r": null,
+"t": "2026-12-28"
+},
 "tv|les mysteres de l amour fin du jeu s29 25 26|": {
 "r": null,
 "t": "2026-12-27"
@@ -2290,21 +2582,21 @@
 "r": null,
 "t": "2026-12-27"
 },
+"tv|les mysteres de l amour les forces de la rue s30 n 3|": {
+"r": null,
+"t": "2026-12-28"
+},
 "tv|les mysteres de l amour quadruple jeu s29 n 21|": {
 "r": null,
 "t": "2026-12-24"
 },
-"tv|les mysteres de l amour rentree mouvementee s29 n 19|": {
-"r": null,
-"t": "2026-12-23"
-},
-"tv|les mysteres de l amour sous surveillance s29 n 20|": {
-"r": null,
-"t": "2026-12-23"
-},
 "tv|les mysteres de l amour troublante vision s29 24 26|": {
 "r": null,
 "t": "2026-12-27"
+},
+"tv|les mysteres de l amour un seul etre vous manque s30 n 2|": {
+"r": null,
+"t": "2026-12-28"
 },
 "tv|les plus belles comptines d okoo|": {
 "r": {
@@ -2343,14 +2635,6 @@
 ]
 },
 "t": "2026-12-27"
-},
-"tv|macgyver 2016 l union fait la force s2 18 23|": {
-"r": null,
-"t": "2026-12-23"
-},
-"tv|macgyver 2016 les faux monnayeurs s2 19 23|": {
-"r": null,
-"t": "2026-12-23"
 },
 "tv|macgyver deux ailes et une priere s4 4 19|": {
 "r": null,
@@ -2460,6 +2744,14 @@
 "r": null,
 "t": "2026-12-27"
 },
+"tv|monk monk est en observation s1 6 13|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|monk monk et le braqueur milliardaire s1 7 13|": {
+"r": null,
+"t": "2026-12-28"
+},
 "tv|monk monk n est pas dupe s1 3 13|": {
 "r": null,
 "t": "2026-12-27"
@@ -2527,6 +2819,30 @@
 },
 "t": "2026-12-15"
 },
+"tv|ncis s16e21|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|ncis s16e22|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|ncis s16e23|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|ncis s16e24|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|ncis s17e01|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|ncis s17e04|": {
+"r": null,
+"t": "2026-12-28"
+},
 "tv|ncis|": {
 "r": {
 "id": 4614,
@@ -2541,25 +2857,25 @@
 },
 "t": "2026-12-15"
 },
-"tv|new york section criminelle double dames s6 22 22|": {
+"tv|new york police judiciaire convictions mortelles s22 2 22|": {
 "r": null,
-"t": "2026-12-23"
+"t": "2026-12-28"
 },
-"tv|new york section criminelle le monde du silence s6 18 22|": {
+"tv|new york police judiciaire le bourreau des coeurs s22 7 22|": {
 "r": null,
-"t": "2026-12-23"
+"t": "2026-12-28"
 },
-"tv|new york section criminelle lourd heritage s6 20 22|": {
+"tv|new york police judiciaire protection a haut risque s22 1 22|": {
 "r": null,
-"t": "2026-12-23"
+"t": "2026-12-28"
+},
+"tv|new york police judiciaire qu importe les moyens s22 4 22|": {
+"r": null,
+"t": "2026-12-28"
 },
 "tv|new york section criminelle motus et bouche cousue s6 14 22|": {
 "r": null,
 "t": "2026-12-24"
-},
-"tv|new york section criminelle question de 7e ciel s6 19 22|": {
-"r": null,
-"t": "2026-12-23"
 },
 "tv|new york unite speciale bapteme du feu s21 18 20|": {
 "r": null,
@@ -2568,6 +2884,14 @@
 "tv|new york unite speciale danse mensonges et video s21 17 20|": {
 "r": null,
 "t": "2026-12-25"
+},
+"tv|new york unite speciale l horreur n attend pas le nombre des annees s3 13 23|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|new york unite speciale le couloir de la mort s3 15 23|": {
+"r": null,
+"t": "2026-12-28"
 },
 "tv|new york unite speciale les elfes mecaniques s21 8 20|": {
 "r": null,
@@ -2589,14 +2913,6 @@
 "r": null,
 "t": "2026-12-23"
 },
-"tv|notre belle famille al victime de sa naivete s7 11 19|": {
-"r": null,
-"t": "2026-12-21"
-},
-"tv|notre belle famille en route pour la chapelle s7 12 19|": {
-"r": null,
-"t": "2026-12-21"
-},
 "tv|notre belle famille la corvee s7 14 19|": {
 "r": null,
 "t": "2026-12-23"
@@ -2617,17 +2933,13 @@
 "r": null,
 "t": "2026-12-24"
 },
-"tv|notre belle famille pere noel en deroute s7 10 19|": {
-"r": null,
-"t": "2026-12-21"
-},
 "tv|notre belle famille strip tease s7 15 19|": {
 "r": null,
 "t": "2026-12-23"
 },
 "tv|notre belle famille un petit tour et puis s en vont s7 13 19|": {
 "r": null,
-"t": "2026-12-21"
+"t": "2026-12-28"
 },
 "tv|petits secrets en famille adoption impossible famille biron s8 n 17|": {
 "r": null,
@@ -2637,17 +2949,9 @@
 "r": null,
 "t": "2026-12-24"
 },
-"tv|petits secrets en famille braquage en bande organisee famille mougenot s9 n 453|": {
-"r": null,
-"t": "2026-12-23"
-},
 "tv|petits secrets en famille complot dans l entreprise familiale famille demaison s9 n 438|": {
 "r": null,
-"t": "2026-12-21"
-},
-"tv|petits secrets en famille evjf fatal famille andrieux s9 n 441|": {
-"r": null,
-"t": "2026-12-23"
+"t": "2026-12-28"
 },
 "tv|petits secrets en famille famille albaret s6 n 6|": {
 "r": null,
@@ -2666,14 +2970,6 @@
 "t": "2026-12-24"
 },
 "tv|petits secrets en famille famille bonneville s6 n 14|": {
-"r": null,
-"t": "2026-12-23"
-},
-"tv|petits secrets en famille famille bruyere s6 n 31|": {
-"r": null,
-"t": "2026-12-23"
-},
-"tv|petits secrets en famille famille daurier s6 n 30|": {
 "r": null,
 "t": "2026-12-23"
 },
@@ -2701,17 +2997,33 @@
 "r": null,
 "t": "2026-12-23"
 },
+"tv|petits secrets en famille famille lerollin s6 n 10|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|petits secrets en famille famille micloux s6 n 18|": {
+"r": null,
+"t": "2026-12-28"
+},
 "tv|petits secrets en famille famille montgallet s6 n 11|": {
 "r": null,
 "t": "2026-12-23"
 },
+"tv|petits secrets en famille famille mottet s6 n 17|": {
+"r": null,
+"t": "2026-12-28"
+},
 "tv|petits secrets en famille famille ogawa s6 n 8|": {
 "r": null,
-"t": "2026-12-21"
+"t": "2026-12-28"
 },
 "tv|petits secrets en famille famille robert s6 n 32|": {
 "r": null,
 "t": "2026-12-24"
+},
+"tv|petits secrets en famille famille roger s6 n 12|": {
+"r": null,
+"t": "2026-12-28"
 },
 "tv|petits secrets en famille famille roy s6 n 2|": {
 "r": null,
@@ -2725,10 +3037,6 @@
 "r": null,
 "t": "2026-12-24"
 },
-"tv|petits secrets en famille harcelee par ma famille famille celin s8 n 29|": {
-"r": null,
-"t": "2026-12-23"
-},
 "tv|petits secrets en famille le mysterieux voyage de ma fille famille duplessis s8 n 14|": {
 "r": null,
 "t": "2026-12-24"
@@ -2741,10 +3049,6 @@
 "r": null,
 "t": "2026-12-25"
 },
-"tv|petits secrets en famille les mauvaises frequentations de mon fils famille reverdi s8 n 41|": {
-"r": null,
-"t": "2026-12-23"
-},
 "tv|petits secrets en famille liaisons dangereuses famille brisset s8 n 31|": {
 "r": null,
 "t": "2026-12-24"
@@ -2755,27 +3059,31 @@
 },
 "tv|petits secrets en famille mamie menacee famille chamon s9 n 429|": {
 "r": null,
-"t": "2026-12-21"
+"t": "2026-12-28"
 },
 "tv|petits secrets en famille menaces a l ecole de danse famille tapira s9 n 436|": {
 "r": null,
 "t": "2026-12-24"
 },
-"tv|petits secrets en famille mon fils a tue son harceleur famille brunois s9 n 435|": {
+"tv|petits secrets en famille ombre meurtriere famille leduro s9 n 449|": {
 "r": null,
-"t": "2026-12-23"
+"t": "2026-12-28"
 },
-"tv|petits secrets en famille panique au bout du fil famille larnicol s8 n 32|": {
+"tv|petits secrets en famille qui a fait disparaitre mon pere famille armado pernault s8 n 6|": {
 "r": null,
-"t": "2026-12-23"
-},
-"tv|petits secrets en famille pronostic vital engage famille cherard s8 n 4|": {
-"r": null,
-"t": "2026-12-23"
+"t": "2026-12-28"
 },
 "tv|petits secrets en famille qui harcele ma mere famille lagardine s8 n 16|": {
 "r": null,
 "t": "2026-12-25"
+},
+"tv|petits secrets en famille qui squatte ma maison famille malisandre s9 n 437|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|petits secrets en famille secrets et amnesie famille auble s9 n 454|": {
+"r": null,
+"t": "2026-12-28"
 },
 "tv|petits secrets en famille un couffin devant ma porte famille marois s9 n 442|": {
 "r": null,
@@ -2797,6 +3105,10 @@
 "r": null,
 "t": "2026-12-27"
 },
+"tv|plus belle la vie encore plus belle s4 n 741|": {
+"r": null,
+"t": "2026-12-28"
+},
 "tv|s w a t 2017 black lives matters s4 1 18|": {
 "r": null,
 "t": "2026-12-26"
@@ -2812,6 +3124,14 @@
 "tv|s w a t 2017|": {
 "r": null,
 "t": "2026-12-24"
+},
+"tv|safe s01e01|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|safe s01e02|": {
+"r": null,
+"t": "2026-12-28"
 },
 "tv|scenes de menages|": {
 "r": {
@@ -2869,14 +3189,6 @@
 },
 "t": "2026-12-26"
 },
-"tv|theodosia brouillard s2 17 26|": {
-"r": null,
-"t": "2026-12-23"
-},
-"tv|theodosia face a face s2 18 26|": {
-"r": null,
-"t": "2026-12-23"
-},
 "tv|theodosia la prophetie s2 20 26|": {
 "r": null,
 "t": "2026-12-24"
@@ -2884,6 +3196,22 @@
 "tv|theodosia le test d heka s2 19 26|": {
 "r": null,
 "t": "2026-12-24"
+},
+"tv|tom et lola le dernier evangile s3 12 12|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|tom et lola le syndrome du super heros s1 12 12|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|tom et lola mystere en mer s1 11 12|": {
+"r": null,
+"t": "2026-12-28"
+},
+"tv|tom et lola obsession s3 11 12|": {
+"r": null,
+"t": "2026-12-28"
 },
 "tv|un gars une fille|": {
 "r": {
@@ -2899,10 +3227,6 @@
 },
 "t": "2026-12-15"
 },
-"tv|un si grand soleil s9 n 2086|": {
-"r": null,
-"t": "2026-12-22"
-},
 "tv|un si grand soleil s9 n 2087|": {
 "r": null,
 "t": "2026-12-23"
@@ -2914,6 +3238,10 @@
 "tv|un si grand soleil s9 n 2089|": {
 "r": null,
 "t": "2026-12-27"
+},
+"tv|un si grand soleil s9 n 2090|": {
+"r": null,
+"t": "2026-12-28"
 },
 "tv|un village francais|": {
 "r": {
